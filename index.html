@@ -186,7 +186,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .tag{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;padding:4px 10px;border-radius:9px;font-weight:800;font-size:13px;white-space:nowrap;z-index:31;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);box-shadow:0 3px 10px rgba(0,0,0,.5);pointer-events:none}
 .tag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .tag.win{background:#1e8a4b}.tag.lose{background:#8e2424}.tag.push{background:#4d5864}.tag.bj{background:linear-gradient(#eef0f4,#9ea4ad);color:#0e0f12}
-.spot{margin-top:14px;width:66px;height:40px;border-radius:50%;border:2px solid rgba(226,230,236,.6);position:relative;box-shadow:inset 0 0 0 4px rgba(226,230,236,.08),inset 0 0 12px rgba(0,0,0,.35)}
+.spot{margin-top:14px;width:66px;height:40px;border-radius:50%;border:2px solid var(--vsp,rgba(226,230,236,.6));position:relative;box-shadow:inset 0 0 0 4px rgba(226,230,236,.08),inset 0 0 12px rgba(0,0,0,.35)}
 .seat.n3 .spot,.seat.n4 .spot{width:52px;height:32px}
 .spot.sel{border-color:#eef0f4;box-shadow:0 0 0 3px rgba(226,230,236,.28),0 0 18px rgba(226,230,236,.45),inset 0 0 12px rgba(0,0,0,.35)}
 .seat.pick .spot{cursor:pointer}
@@ -1139,7 +1139,7 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
 const APPV='2026-12-09b';
-const WHATSNEW=[['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal. Les récompenses en jetons baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const WHATSNEW=[['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en jetons baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -1533,11 +1533,17 @@ const svMin=()=>10*(1+Math.floor(((R.tn&&R.tn.n)||0)/5));
 const VIPS=[{n:'Salon privé',at:0,min:10},{n:'Salon Argent',at:5000,min:50},{n:'Salon Or',at:20000,min:200},{n:'Salon Platine',at:100000,min:1000},{n:'Salon Royal',at:500000,min:5000}];
 const vipOn=()=>!TOUR&&!TRN;
 function vipI(){if(!vipOn())return 0;const b=S.bal+(R&&R.bet||0);let k=0;VIPS.forEach((v,i)=>{if(b>=v.at)k=i});return k}
+/* style de chaque salon : filets (ac), bois du rebord (r), textes du tapis (tx), emblème */
+const VST=[{ac:'#b9bfc8',r:['#2e2f33','#161719','#050506'],tx:'#e4e7ec'},
+ {ac:'#eef2f7',r:['#4a4e56','#23252a','#0a0b0d'],tx:'#f1f4f8',em:'sp',dbl:1},
+ {ac:'#d8b25c',r:['#3d3020','#1a140b','#070503'],tx:'#ecd49a',em:'sp',dbl:1},
+ {ac:'#bcdcec',r:['#2c3a44','#121a20','#04080b'],tx:'#d8ecf6',em:'di',dbl:1},
+ {ac:'#e2bd62',r:['#3a1f52','#1a0d27','#08040c'],tx:'#f0d690',em:'crown',dbl:1}];
 /* récompenses en jetons réduites quand tu es déjà riche */
 const bonusK=b=>b<2e4?1:b<1e5?.5:.25;
 const bk=(n,b=prof().bal)=>Math.max(1,Math.round(n*bonusK(b)));
 function vipCheck(){if(!vipOn()||R.phase!=='bet'||busy)return;const k=vipI(),P=S;if(P.vt==null){P.vt=k;return}if(k===P.vt)return;
- const up=k>P.vt;P.vt=k;save();const v=VIPS[k];toast(up?`Bienvenue au ${v.n}`:`Retour au ${v.n}`,`Mise minimum : ${fmt(v.min)} jetons`,up?'ach':'tip')}
+ const up=k>P.vt;P.vt=k;save();drawFelt();const v=VIPS[k];toast(up?`Bienvenue au ${v.n}`:`Retour au ${v.n}`,`Mise minimum : ${fmt(v.min)} jetons`,up?'ach':'tip')}
 const T=()=>({...TABLE,...THEMES[S.opt.th||0],...(vipOn()?{min:VIPS[vipI()].min,vip:vipI()}:{}),...(TOUR&&R.tn&&R.tn.sv?{min:svMin()}:{})});
 const DEALER={el:$('#dealer'),cardsEl:$('#dealer .cards'),badge:$('#dealer .badge'),dealer:true};
 let shoe=[],cut=234,disc=0,busy=false,shown=S.bal,balRaf=0,bT=0,TRN=false,TOUR=false,REAL=null;
@@ -1742,7 +1748,7 @@ const mix=(a,b,t)=>{const A=hx2(a),B=hx2(b);return'#'+A.map((v,i)=>Math.round(v+
 /* ---- le tapis en perspective : bord du croupier étroit, accoudoir en cuir côté joueur ---- */
 function drawFelt(){
  const rim=$('#rim'),W=rim.clientWidth,H=rim.clientHeight;if(!W||!H)return;
- const t=T(),rb=Math.round(clamp(W*.055,16,24)),i0=W*.05,s=$('#felt');
+ const t=T(),V=VST[t.vip||0],rb=Math.round(clamp(W*.055,16,24)),i0=W*.05,s=$('#felt');
  rim.style.setProperty('--rb',(rb+2)+'px');
  const sh=(ins,open)=>{const sy=H*.34,x0=i0+ins*.4,xs=ins+.5,yb=H-ins,cy=H*.8-ins*.3,F=v=>v.toFixed(1);
   const b=`L${F(W-xs)} ${F(sy)}C${F(W-xs)} ${F(cy)} ${F(W*.79-ins*.15)} ${F(yb)} ${F(W/2)} ${F(yb)}C${F(W*.21+ins*.15)} ${F(yb)} ${F(xs)} ${F(cy)} ${F(xs)} ${F(sy)}L${F(x0)} 0`;
@@ -1750,12 +1756,13 @@ function drawFelt(){
  const rr=rim.getBoundingClientRect(),dz=$('.dealer').getBoundingClientRect(),se=$('#seat').getBoundingClientRect(),ys=se.top-rr.top,yd=dz.bottom-rr.top+Math.max(0,(se.top-dz.bottom)*.22),fs=clamp(W*.044,12,19),sag=H*.09;
  const arc=(y,x1,x2,dy)=>`M${(W*x1).toFixed(1)} ${y.toFixed(1)}Q${W/2} ${(y+dy).toFixed(1)} ${(W*x2).toFixed(1)} ${y.toFixed(1)}`;
  const a1=arc(yd-fs*.6,.1,.9,sag*2),a2=arc(yd+fs*.55,.16,.84,sag*1.8),a3=arc(yd+fs*1.55,.22,.78,sag*1.6),a4=arc(yd+fs*2.6,.26,.74,sag*1.5),a5=arc(yd+fs*3.45,.28,.72,sag*1.45);
- const yA=yd+fs*3.45+sag*.75,room=ys-yA,cr=Math.min(30,room*.3),cyy=yA+room*.5;
- const crest=room>78?`<g transform="translate(${(W/2).toFixed(1)} ${cyy.toFixed(1)})" opacity=".28"><circle r="${cr.toFixed(1)}" fill="none" stroke="#e4e7ec" stroke-width="1.2"/><circle r="${(cr-4).toFixed(1)}" fill="none" stroke="#e4e7ec" stroke-width=".6"/><use href="#sp" x="${(-cr*.4).toFixed(1)}" y="${(-cr*.44).toFixed(1)}" width="${(cr*.8).toFixed(1)}" height="${(cr*.8).toFixed(1)}" fill="#e4e7ec"/></g>`:'';
+ const yA=yd+fs*3.45+sag*.75,room=ys-yA,cr=t.vip?clamp((H*.86-yA)*.2,16,28):Math.min(30,room*.3),cyy=t.vip?yA+(H*.86-yA)*.4:yA+room*.5;
+ const em=V.em==='crown'?`<g transform="scale(${(cr*.42).toFixed(1)})"><path d="M-1 .55L-1.1 -.55L-.55 -.05L0 -.75L.55 -.05L1.1 -.55L1 .55Z" fill="${V.tx}"/><rect x="-1" y=".68" width="2" height=".22" fill="${V.tx}"/></g>`:`<use href="#${V.em||'sp'}" x="${(-cr*.4).toFixed(1)}" y="${(-cr*.44).toFixed(1)}" width="${(cr*.8).toFixed(1)}" height="${(cr*.8).toFixed(1)}" fill="${V.tx}"/>`;
+ const crest=(room>78||t.vip)?`<g transform="translate(${(W/2).toFixed(1)} ${cyy.toFixed(1)})" opacity="${t.vip?.5:.28}"><circle r="${cr.toFixed(1)}" fill="none" stroke="${V.tx}" stroke-width="1.2"/><circle r="${(cr-4).toFixed(1)}" fill="none" stroke="${V.tx}" stroke-width=".6"/>${em}${t.vip?`<text y="${(cr+fs*.95).toFixed(1)}" font-size="${(fs*.6).toFixed(1)}" letter-spacing="2" text-anchor="middle" fill="${V.tx}">${VIPS[t.vip].n.toUpperCase()}</text>`:''}</g>`:'';
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
  s.innerHTML=`<defs>
  <radialGradient id="flG" cx=".5" cy=".42" r=".78"><stop offset="0" stop-color="${mix(t.f1,'#ffffff',.1)}"/><stop offset=".45" stop-color="${t.f1}"/><stop offset="1" stop-color="${t.f2}"/></radialGradient>
- <linearGradient id="woR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2f33"/><stop offset=".5" stop-color="#161719"/><stop offset="1" stop-color="#050506"/></linearGradient>
+ <linearGradient id="woR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${V.r[0]}"/><stop offset=".5" stop-color="${V.r[1]}"/><stop offset="1" stop-color="${V.r[2]}"/></linearGradient>
  <pattern id="grn" width="140" height="7" patternUnits="userSpaceOnUse"><path d="M0 2Q35 1 70 2.6T140 2" stroke="#000" stroke-opacity=".22" fill="none"/><path d="M0 5Q45 6 90 4.4T140 5" stroke="#fff" stroke-opacity=".05" fill="none"/></pattern>
  <pattern id="flP" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" stroke="#fff" stroke-opacity=".04" stroke-width="1"/></pattern>
  <linearGradient id="dsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
@@ -1765,16 +1772,18 @@ function drawFelt(){
  <path id="pa1" d="${a1}"/><path id="pa2" d="${a2}"/><path id="pa4" d="${a4}"/>
  </defs>
  <path d="${sh(0)} ${sh(rb)}" fill-rule="evenodd" fill="url(#woR)"/><path d="${sh(0)} ${sh(rb)}" fill-rule="evenodd" fill="url(#grn)"/>
- <path d="${sh(rb*.55,1)}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="${(rb*.3).toFixed(1)}"/><path d="${sh(1.2,1)}" fill="none" stroke="#8d939c" stroke-opacity=".35" stroke-width="1.2"/>
+ <path d="${sh(rb*.55,1)}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="${(rb*.3).toFixed(1)}"/><path d="${sh(1.2,1)}" fill="none" stroke="${t.vip?V.ac:'#8d939c'}" stroke-opacity="${t.vip?.55:.35}" stroke-width="1.2"/>
  <path d="${sh(rb)}" fill="url(#flG)"/>
  <g clip-path="url(#flC)"><rect width="${W}" height="${H}" fill="url(#flP)"/><rect width="${W}" height="${H}" filter="url(#flN)" style="mix-blend-mode:multiply"/><ellipse cx="${W/2}" cy="${H*.44}" rx="${W*.5}" ry="${H*.36}" fill="url(#lpG)"/><rect width="${W}" height="${Math.min(60,H*.16)}" fill="url(#dsG)"/>
  ${crest}
- <g class="ftx" fill="none" stroke="#e4e7ec" stroke-opacity=".4" stroke-width="1.1"><path d="${a3}"/><path d="${a5}"/></g>
- <g class="ftx" fill="#e4e7ec" fill-opacity=".6"><text font-size="${fs}" letter-spacing=".5"><textPath href="#pa1" startOffset="50%" text-anchor="middle">BLACKJACK PAIE 3 CONTRE 2</textPath></text><text font-size="${(fs*.56).toFixed(1)}" font-weight="600" fill-opacity=".8"><textPath href="#pa2" startOffset="50%" text-anchor="middle">${RU.eu?'Le croupier reste sur tous les 17':'Le croupier tire sur 17 souple'}</textPath></text><text font-size="${(fs*.54).toFixed(1)}"><textPath href="#pa4" startOffset="50%" text-anchor="middle">ASSURANCE PAIE 2 CONTRE 1</textPath></text></g>
+ <g class="ftx" fill="none" stroke="${V.tx}" stroke-opacity=".4" stroke-width="1.1"><path d="${a3}"/><path d="${a5}"/></g>
+ <g class="ftx" fill="${V.tx}" fill-opacity=".6"><text font-size="${fs}" letter-spacing=".5"><textPath href="#pa1" startOffset="50%" text-anchor="middle">BLACKJACK PAIE 3 CONTRE 2</textPath></text><text font-size="${(fs*.56).toFixed(1)}" font-weight="600" fill-opacity=".8"><textPath href="#pa2" startOffset="50%" text-anchor="middle">${RU.eu?'Le croupier reste sur tous les 17':'Le croupier tire sur 17 souple'}</textPath></text><text font-size="${(fs*.54).toFixed(1)}"><textPath href="#pa4" startOffset="50%" text-anchor="middle">ASSURANCE PAIE 2 CONTRE 1</textPath></text></g>
  </g>
- <path d="${sh(rb-2.5)}" fill="none" stroke="#b9bfc8" stroke-opacity=".75" stroke-width="1.3"/>
+ <path d="${sh(rb-2.5)}" fill="none" stroke="${V.ac}" stroke-opacity=".75" stroke-width="1.3"/>${V.dbl?`<path d="${sh(rb-5)}" fill="none" stroke="${V.ac}" stroke-opacity=".35" stroke-width=".7"/>`:''}
  <path d="${sh(rb)}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/>
- <path d="M${i0} 0H${W-i0}L${W-i0-2} 10H${i0+2}Z" fill="url(#woR)"/><path d="M${i0+2} 10H${W-i0-2}" stroke="#b9bfc8" stroke-opacity=".7" stroke-width="1.2"/>`;
+ <path d="M${i0} 0H${W-i0}L${W-i0-2} 10H${i0+2}Z" fill="url(#woR)"/><path d="M${i0+2} 10H${W-i0-2}" stroke="${V.ac}" stroke-opacity=".7" stroke-width="1.2"/>`;
+ const sg=$('#sign');if(sg){sg.style.borderColor=t.vip?V.ac:'';sg.style.color=t.vip?V.tx:''}
+ rim.style.setProperty('--vsp',t.vip?V.ac+'aa':'rgba(226,230,236,.6)');
 }
 
 
