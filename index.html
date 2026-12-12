@@ -526,36 +526,75 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 </section>
 <style>
 /* ---------- Envol ---------- */
-.crs{--mgt:rgba(90,52,140,.38)}
-.crhist{display:flex;gap:5px;overflow:hidden;min-height:26px;align-items:center;-webkit-mask:linear-gradient(90deg,#000 80%,transparent)}
-.crhist span{flex:none;font-size:12px;font-weight:800;padding:3px 7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-variant-numeric:tabular-nums}
-.crhist span.lo{color:#ff8a8a}.crhist span.md{color:#f2d68e}.crhist span.hi{color:#7fe0a8}
-.crhist span.nw{border-color:currentColor}
+.crs{--mgt:rgba(70,40,130,.45);gap:8px}
+.crhist{display:flex;gap:5px;overflow:hidden;min-height:24px;align-items:center;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
+.crhist span{flex:none;display:flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:800;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-variant-numeric:tabular-nums}
+.crhist span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.crhist span.lo{color:#ff7d7d}.crhist span.md{color:#f2d68e}.crhist span.hi{color:#6fe3a5}
+.crhist span.nw{background:rgba(255,255,255,.1);border-color:currentColor}
 .crhist em{font-style:normal;font-size:12px;color:var(--dim)}
-.crgraph{position:relative;flex:1;min-height:180px;border:1px solid rgba(226,230,236,.14);background:radial-gradient(120% 90% at 20% 100%,rgba(217,180,95,.08),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.25));overflow:hidden;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
-.crgraph svg{position:absolute;inset:0;width:100%;height:100%}
-.crgrid line{stroke:rgba(255,255,255,.08);stroke-dasharray:3 5}
-.crgrid text{fill:rgba(232,235,240,.45);font:700 10px Manrope,sans-serif;text-anchor:end}
-.crout line{stroke:#7fe0a8;stroke-dasharray:4 4;opacity:.7}.crout circle{fill:#7fe0a8}
-.crcoin{position:absolute;left:0;top:0;width:32px;height:32px;z-index:2;filter:drop-shadow(0 0 8px rgba(242,214,142,.7));transition:opacity .3s}
+.crgraph{position:relative;flex:1;min-height:200px;overflow:hidden;background:#05040c;
+ box-shadow:inset 0 0 0 1px rgba(217,180,95,.55),inset 0 0 0 3px #05040c,inset 0 0 0 4px rgba(217,180,95,.25),inset 0 0 60px rgba(0,0,0,.8);
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.crsky{position:absolute;inset:0;background:radial-gradient(90% 70% at 0% 100%,rgba(217,160,70,.28),transparent 60%),radial-gradient(70% 60% at 100% 0%,rgba(110,70,190,.35),transparent 65%),linear-gradient(180deg,#0c0820,#07050f 70%,#0b0706)}
+.crsky::before{content:"";position:absolute;left:-30%;bottom:-60%;width:120%;aspect-ratio:1;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(242,214,142,.09) 0 3deg,transparent 3deg 12deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:crrays 60s linear infinite}
+@keyframes crrays{to{rotate:360deg}}
+.crsky i{position:absolute;inset:-50% 0 0 0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 42%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fff8d0,transparent),radial-gradient(1px 1px at 72% 36%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 22%,#fff,transparent),radial-gradient(1px 1px at 22% 66%,#fff,transparent),radial-gradient(1.3px 1.3px at 47% 78%,#fff8d0,transparent),radial-gradient(1px 1px at 81% 64%,#fff,transparent),radial-gradient(1px 1px at 64% 90%,#fff,transparent),radial-gradient(1.2px 1.2px at 6% 88%,#fff,transparent);background-size:100% 50%;opacity:.6}
+.crsky i+i{background-size:60% 35%;opacity:.35}
+.crgraph.fly .crsky i{animation:crstars 7s linear infinite}.crgraph.fly .crsky i+i{animation-duration:4s}
+@keyframes crstars{to{transform:translate(-8%,33%)}}
+.crgraph svg,.crgraph canvas{position:absolute;inset:0;width:100%;height:100%}
+.crgrid line{stroke:rgba(255,255,255,.07)}
+.crgrid text{fill:rgba(232,235,240,.42);font:700 10px Manrope,sans-serif;text-anchor:end}
+.crout line{stroke:#6fe3a5;stroke-dasharray:4 4;opacity:.8}.crout circle{fill:#6fe3a5;stroke:#05040c;stroke-width:2}
+.crcoin{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;filter:drop-shadow(0 0 10px rgba(242,214,142,.85));will-change:transform}
 .crcoin svg{display:block;width:100%;height:100%}
-.crcoin.fall{animation:crfall .9s cubic-bezier(.5,0,1,1) forwards}
-@keyframes crfall{to{margin-top:220px;opacity:0;rotate:200deg}}
-.crcen{position:absolute;left:0;right:0;top:22%;text-align:center;pointer-events:none;z-index:1}
-.crm{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(46px,15vw,64px);line-height:1;color:#e6e9ee;text-shadow:0 4px 18px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
-.crm.fly{color:#f2d68e}.crm.boom{color:#e0505e}.crm.won{color:#7fe0a8}
-.crsub{margin-top:8px;font-size:13.5px;font-weight:700;color:#d8dce2;text-shadow:0 2px 8px #000}.crsub b{color:#7fe0a8}
+.crgraph.fly .crcoin svg{animation:crspin 1.1s linear infinite}
+@keyframes crspin{to{rotate:360deg}}
+.crcoin.gone{opacity:0;transition:opacity .15s}
+.crcen{position:absolute;left:0;right:0;top:17%;text-align:center;pointer-events:none;z-index:2}
+.crlab{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(232,235,240,.6);padding:3px 10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.35)}
+.crm{margin-top:6px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(50px,16vw,70px);line-height:1;font-variant-numeric:tabular-nums;
+ background:linear-gradient(180deg,#fff,#d8dce2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 16px rgba(0,0,0,.8))}
+.crm.fly{background-image:linear-gradient(180deg,#fff7d6,#f2d68e 55%,#c99a3e)}
+.crm.t5{background-image:linear-gradient(180deg,#fff1c2,#ffb547 55%,#e07b1e);filter:drop-shadow(0 0 16px rgba(255,170,60,.45)) drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.crm.t10{background-image:linear-gradient(180deg,#e8fff2,#6fe3a5 55%,#21a463);filter:drop-shadow(0 0 20px rgba(80,230,150,.5)) drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.crm.won{background-image:linear-gradient(180deg,#e8fff2,#6fe3a5 60%,#21a463)}
+.crm.boom{background-image:linear-gradient(180deg,#ffd0d0,#ff5a5a 60%,#b0182a);animation:crshake .45s}
+.crm.pop{animation:crpop .35s}
+@keyframes crpop{40%{transform:scale(1.14)}}
+.crsub{margin-top:8px;font-size:13.5px;font-weight:700;color:#d8dce2;text-shadow:0 2px 8px #000}.crsub b{color:#6fe3a5}
+.crflash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0}
+.crflash.red{animation:crfl .6s ease-out}.crflash.green{animation:crflg .6s ease-out}
+@keyframes crfl{0%{opacity:1;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(255,70,70,.55),rgba(120,0,20,.35) 40%,transparent 70%)}100%{opacity:0}}
+@keyframes crflg{0%{opacity:1;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(110,230,160,.45),transparent 55%)}100%{opacity:0}}
+.crgraph.shake{animation:crshake .45s}
+@keyframes crshake{20%{translate:-5px 2px}40%{translate:5px -2px}60%{translate:-3px 1px}80%{translate:2px 0}}
+.crplus{position:absolute;z-index:5;font-weight:800;font-size:16px;color:#6fe3a5;text-shadow:0 2px 8px #000;pointer-events:none;animation:crplus 1.3s ease-out forwards}
+@keyframes crplus{to{translate:0 -46px;opacity:0}}
+.crstats{display:flex;justify-content:center;gap:14px;font-size:11.5px;color:var(--dim)}.crstats b{color:#eef0f3}
 .crctl{display:flex;flex-direction:column;gap:8px}
-.crrow{display:flex;flex-direction:column;gap:5px}
-.crrow>span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9aa0a8;font-weight:800}
-.crbets,.crauto{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.crbets button,.crauto button{height:36px;border:1px solid rgba(226,230,236,.2);background:rgba(255,255,255,.04);color:#eef0f3;font:inherit;font-weight:800;font-size:13px;cursor:pointer;padding:0}
-.crbets button.on,.crauto button.on{border-color:#d9b45f;background:rgba(217,180,95,.16);color:#f2d68e}
-.crbets button:disabled,.crauto button:disabled{opacity:.35}
-.crgo{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
-.crgo small{font-weight:600}
-.crgo.cash{border-image:none;border:0;color:#062312;background:linear-gradient(180deg,#9df0c0,#38b873);box-shadow:0 0 22px rgba(80,220,140,.45);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
-.crgo.cash b{font-size:19px}
+.crchips{display:flex;justify-content:space-between;gap:4px;padding:2px 2px 0}
+.crchips button{position:relative;width:min(52px,14vw);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s,filter .15s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6)) brightness(.78)}
+.crchips button svg{display:block;width:100%;height:100%}
+.crchips button.on{transform:translateY(-6px);filter:drop-shadow(0 0 10px rgba(242,214,142,.7)) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.crchips button.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #f2d68e}
+.crchips button:disabled{opacity:.3;filter:grayscale(1)}
+.crautow{display:flex;align-items:center;gap:8px}
+.crautow>span{flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0a8;font-weight:800}
+.crauto{flex:1;display:flex;gap:4px}
+.crauto button{flex:1;height:32px;padding:0;border-radius:16px;border:1px solid rgba(226,230,236,.18);background:rgba(255,255,255,.04);color:#d8dce2;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.crauto button.on{border-color:#d9b45f;background:rgba(217,180,95,.18);color:#f2d68e}
+.crauto button:disabled{opacity:.35}
+.crgo{position:relative;height:62px;width:100%;border:0;border-radius:31px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;color:#1a1306;
+ background:linear-gradient(180deg,#fbe7a6,#d9b45c 55%,#a8822f);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 18px rgba(217,180,95,.35)}
+.crgo b{font-size:18px;letter-spacing:.06em;text-transform:uppercase}.crgo small{font-size:12px;font-weight:700;opacity:.8}
+.crgo:active{transform:translateY(1px)}
+.crgo.cash{color:#03200f;background:linear-gradient(180deg,#b6f6d2,#4fd08a 55%,#1f9a5b);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25),0 0 26px rgba(80,220,140,.55);animation:crcash 1s ease-in-out infinite}
+.crgo.cash b{font-size:20px}
+@keyframes crcash{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25),0 0 40px 6px rgba(80,220,140,.7)}}
+.crgo.off{color:#9aa0a8;background:linear-gradient(180deg,#2a2b30,#16171a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.crgo:disabled{cursor:default}
 .gt-cr{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23a98ae0' stroke-opacity='.75'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#3d2363,#180d2a 55%,#08050d)}
 .crart{right:6px;top:8px;width:124px;height:82px}
 .crart svg{position:absolute;inset:0;width:100%;height:100%}
@@ -674,11 +713,19 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 <section class="mgs crs" id="cr" aria-label="Envol" aria-hidden="true">
  <header class="shd"><button class="ib mgback" data-mg="cr" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="cr" aria-label="Règles d’Envol"></button></header>
  <div class="crhist" id="crHist" aria-label="Derniers vols"></div>
- <div class="crgraph" id="crG"><svg id="crSvg" aria-hidden="true"></svg><i class="crcoin" id="crCoin"></i><div class="crcen"><div class="crm" id="crM">1,00×</div><div class="crsub" id="crSub"></div></div></div>
+ <div class="crgraph" id="crG">
+  <div class="crsky" aria-hidden="true"><i></i><i></i></div>
+  <svg id="crSvg" aria-hidden="true"></svg>
+  <canvas id="crFx" aria-hidden="true"></canvas>
+  <i class="crcoin" id="crCoin"></i>
+  <div class="crcen"><small class="crlab" id="crLab">Prêt au décollage</small><div class="crm" id="crM">1,00×</div><div class="crsub" id="crSub"></div></div>
+  <div class="crflash" id="crFlash"></div>
+ </div>
+ <div class="crstats" id="crStats"></div>
  <div class="crctl">
-  <div class="crrow"><span>Ta mise</span><div class="crbets" id="crBets"></div></div>
-  <div class="crrow"><span>Encaisser tout seul à</span><div class="crauto" id="crAuto"></div></div>
-  <button class="btn pri crgo" id="crGo"><b>Miser</b><small></small></button>
+  <div class="crchips" id="crBets" aria-label="Ta mise"></div>
+  <div class="crautow"><span>Encaisser seul à</span><div class="crauto" id="crAuto"></div></div>
+  <button class="crgo" id="crGo"><b>Miser</b><small></small></button>
  </div>
 </section>
 <section class="mgs lcs" id="lc" aria-label="Dernière Carte" aria-hidden="true">
@@ -4139,64 +4186,86 @@ addEventListener('resize',()=>{if(MG.k==='lc'&&!LC.over)lcDraw()});
    Point de chute tiré au départ : la chance de dépasser ×x vaut 0,95 / x (le casino garde 5 %).
    5 % des vols chutent tout de suite à ×1,00. */
 const CRE=.95,CRK=.14,CRAUTO=[0,1.5,2,3,5,10];
-const CR={fly:false,t0:0,crash:1,m:1,out:0,bet:100,auto:0,raf:0,W:0,H:0};
+const CR={fly:false,t0:0,crash:1,m:1,out:0,bet:100,auto:0,raf:0,W:0,H:0,ex:0,ey:0,pt:[],fx:0,mile:1};
 function crP(){const P=S;if(!P.cr)P.cr={n:0,bet:0,won:0,best:0,bx:0,h:[]};if(!Array.isArray(P.cr.h))P.cr.h=[];return P.cr}
 const crF=m=>m.toFixed(2).replace('.',',')+'×';
 function crPoint(){const u=Math.random();return Math.min(1000,Math.max(1,Math.floor(100*CRE/(1-u))/100))}
-function crIdle(){CR.fly=false;cancelAnimationFrame(CR.raf);const cc=$('#crCoin');if(!cc.firstChild)cc.innerHTML=coinSVG();cc.classList.remove('fall');const ok=MGB.filter(v=>v<=S.bal);if(CR.bet>S.bal||!MGB.includes(CR.bet))CR.bet=ok.pop()||MGB[0];
- $('#crM').textContent='1,00×';$('#crM').className='crm';$('#crSub').textContent='Mise, puis encaisse avant la chute';crSize();crPlot(0,1,false);crHist();crCtl()}
-function crSize(){const g=$('#crG').getBoundingClientRect();CR.W=Math.max(200,g.width);CR.H=Math.max(140,g.height);$('#crSvg').setAttribute('viewBox',`0 0 ${CR.W} ${CR.H}`)}
+function crIdle(){CR.fly=false;cancelAnimationFrame(CR.raf);const cc=$('#crCoin');if(!cc.firstChild)cc.innerHTML=coinSVG();cc.classList.remove('gone');$('#crG').classList.remove('fly');
+ const ok=MGB.filter(v=>v<=S.bal);if(CR.bet>S.bal||!MGB.includes(CR.bet))CR.bet=ok.pop()||MGB[0];
+ $('#crM').textContent='1,00×';$('#crM').className='crm';$('#crLab').textContent='Prêt au décollage';$('#crSub').textContent='Mise, puis encaisse avant la chute';
+ crSize();crPlot(0,1,false);crHist();crStats();crCtl()}
+function crSize(){const g=$('#crG').getBoundingClientRect(),c=$('#crFx'),r=Math.min(2,devicePixelRatio||1);CR.W=Math.max(200,g.width);CR.H=Math.max(160,g.height);
+ $('#crSvg').setAttribute('viewBox',`0 0 ${CR.W} ${CR.H}`);c.width=CR.W*r;c.height=CR.H*r;CR.dpr=r}
 function crHist(){$('#crHist').innerHTML=crP().h.slice(-14).reverse().map((x,i)=>`<span class="${x<2?'lo':x<10?'md':'hi'}${i?'':' nw'}">${crF(x)}</span>`).join('')||'<em>Les derniers vols s’affichent ici</em>'}
+function crStats(){const P=crP(),net=P.won-P.bet;$('#crStats').innerHTML=P.n?`<span>Vols <b>${fmt(P.n)}</b></span><span>Record <b>${P.bx?crF(P.bx):'—'}</b></span><span>Bilan <b style="color:${net>=0?'#6fe3a5':'#ff8a8a'}">${net>=0?'+':'−'}${fmt(Math.abs(net))}</b></span>`:''}
 function crCtl(){
- $('#crBets').innerHTML=MGB.map(v=>`<button data-b="${v}" class="${v===CR.bet?'on':''}" ${CR.fly||v>S.bal?'disabled':''}>${fmt(v)}</button>`).join('');
- $('#crAuto').innerHTML=CRAUTO.map(v=>`<button data-a="${v}" class="${v===CR.auto?'on':''}" ${CR.fly?'disabled':''}>${v?crF(v):'Non'}</button>`).join('');
+ $('#crBets').innerHTML=MGB.map(v=>`<button data-b="${v}" class="${v===CR.bet?'on':''}" ${CR.fly||CR.cool||v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('');
+ $('#crAuto').innerHTML=CRAUTO.map(v=>`<button data-a="${v}" class="${v===CR.auto?'on':''}" ${CR.fly?'disabled':''}>${v?crF(v).replace(',00',''):'Non'}</button>`).join('');
  const b=$('#crGo');
- if(CR.cool){b.className='btn crgo';b.innerHTML='<b>Chute !</b><small>nouveau vol dans un instant</small>';b.disabled=true}
- else if(CR.fly&&!CR.out){b.className='btn crgo cash';b.innerHTML=`<b>Encaisser</b><small>+${fmt(Math.floor(CR.bet*CR.m))} coins</small>`;b.disabled=false}
- else if(CR.fly){b.className='btn crgo';b.innerHTML='<b>Encaissé</b><small>le vol continue…</small>';b.disabled=true}
- else{b.className='btn pri crgo';b.innerHTML=`<b>Miser ${fmt(CR.bet)}</b><small>${CR.auto?'Encaisse tout seul à '+crF(CR.auto):'Encaisse quand tu veux'}</small>`;b.disabled=S.bal<CR.bet}}
-/* la courbe : axe du temps qui s'allonge, axe du multiplicateur qui s'agrandit */
+ if(CR.cool){b.className='crgo off';b.innerHTML='<b>Chute !</b><small>nouveau vol dans un instant</small>';b.disabled=true}
+ else if(CR.fly&&!CR.out){b.className='crgo cash';b.innerHTML=`<b>Encaisser</b><small>+${fmt(Math.floor(CR.bet*CR.m))} coins</small>`;b.disabled=false}
+ else if(CR.fly){b.className='crgo off';b.innerHTML=`<b>Encaissé à ${crF(CR.out)}</b><small>le vol continue…</small>`;b.disabled=true}
+ else{b.className='crgo';b.innerHTML=`<b>Miser ${fmt(CR.bet)}</b><small>${CR.auto?'Encaisse tout seul à '+crF(CR.auto):'Tu encaisses quand tu veux'}</small>`;b.disabled=S.bal<CR.bet}}
+/* la courbe : l'axe du temps s'allonge, l'axe du multiplicateur s'agrandit */
 function crPlot(t,m,crashed){
- const W=CR.W,H=CR.H,pl=34,pb=22,pt=16,pr=16,iw=W-pl-pr,ih=H-pb-pt;
+ const W=CR.W,H=CR.H,pl=34,pb=22,pt=16,pr=22,iw=W-pl-pr,ih=H-pb-pt;
  const tx=Math.max(8,t*1.12),my=Math.max(2,m*1.18);
  const X=s=>pl+s/tx*iw,Y=v=>pt+ih-(v-1)/(my-1)*ih;
  let grid='';const steps=my<=3?[1,1.5,2,2.5,3]:my<=6?[1,2,3,4,5,6]:my<=12?[1,2,4,6,8,10,12]:[1,...[5,10,20,50,100,200,500,1000].filter(v=>v<=my)];
  steps.forEach(v=>{const y=Y(v).toFixed(1);grid+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${(+y+4).toFixed(1)}">${String(v).replace('.',',')}×</text>`});
- let d='';const n=60;for(let i=0;i<=n;i++){const s=t*i/n,v=Math.exp(CRK*s);d+=(i?'L':'M')+X(s).toFixed(1)+' '+Y(Math.min(v,m)).toFixed(1)}
- const ex=X(t),ey=Y(m),col=crashed?'#e0505e':'#f2d68e';
- let mk='';if(CR.out){const ts=Math.log(CR.out)/CRK;mk=`<g class="crout"><line x1="${X(ts).toFixed(1)}" x2="${X(ts).toFixed(1)}" y1="${pt}" y2="${pt+ih}"/><circle cx="${X(ts).toFixed(1)}" cy="${Y(CR.out).toFixed(1)}" r="5"/></g>`}
- $('#crSvg').innerHTML=`<defs><linearGradient id="crFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><filter id="crGlow"><feGaussianBlur stdDeviation="3"/></filter></defs>
- <g class="crgrid">${grid}</g>${t>0?`<path d="${d}L${ex.toFixed(1)} ${pt+ih}L${pl} ${pt+ih}Z" fill="url(#crFill)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="6" opacity=".35" filter="url(#crGlow)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`:''}${mk}`;
- const c=$('#crCoin');c.style.transform=`translate(${(ex-16).toFixed(1)}px,${(ey-16).toFixed(1)}px)`;c.classList.toggle('fall',crashed)}
+ let d='';const n=70;for(let i=0;i<=n;i++){const s=t*i/n,v=Math.exp(CRK*s);d+=(i?'L':'M')+X(s).toFixed(1)+' '+Y(Math.min(v,m)).toFixed(1)}
+ const ex=X(t),ey=Y(m);CR.ex=ex;CR.ey=ey;
+ const c1=crashed?'#7a1a26':'#8d6420',c2=crashed?'#ff5a5a':'#fff3c4';
+ let mk='';if(CR.out){const ts=Math.log(CR.out)/CRK;mk=`<g class="crout"><line x1="${X(ts).toFixed(1)}" x2="${X(ts).toFixed(1)}" y1="${pt}" y2="${pt+ih}"/><circle cx="${X(ts).toFixed(1)}" cy="${Y(CR.out).toFixed(1)}" r="6"/></g>`}
+ $('#crSvg').innerHTML=`<defs><linearGradient id="crLn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="crFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity=".32"/><stop offset="1" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity="0"/></linearGradient><filter id="crGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <g class="crgrid">${grid}</g>${t>0?`<path d="${d}L${ex.toFixed(1)} ${pt+ih}L${pl} ${pt+ih}Z" fill="url(#crFill)"/><path d="${d}" fill="none" stroke="${c2}" stroke-width="9" opacity=".35" filter="url(#crGlow)"/><path d="${d}" fill="none" stroke="url(#crLn)" stroke-width="3.5" stroke-linecap="round"/>`:''}${mk}`;
+ $('#crCoin').style.transform=`translate(${(ex-17).toFixed(1)}px,${(ey-17).toFixed(1)}px)`}
+/* étincelles : traînée pendant le vol, éclats à la chute, gerbe à l'encaissement */
+function crSpark(x,y,n,o){for(let i=0;i<n;i++){const a=(o.a??Math.PI)+(Math.random()-.5)*(o.sp??1),v=(o.v??1.5)*(.4+Math.random());CR.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.g??0,l:1,d:o.d??.025,r:(o.r??2)*(.6+Math.random()*.8),c:o.c[Math.floor(Math.random()*o.c.length)]})}if(!CR.fx)CR.fx=requestAnimationFrame(crFxLoop)}
+function crFxLoop(){const c=$('#crFx'),x=c.getContext('2d'),r=CR.dpr||1;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,CR.W,CR.H);x.globalCompositeOperation='lighter';
+ CR.pt=CR.pt.filter(p=>(p.l-=p.d)>0);for(const p of CR.pt){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r*(.5+p.l*.5),0,6.283);x.fill()}
+ x.globalAlpha=1;CR.fx=CR.pt.length?requestAnimationFrame(crFxLoop):0;if(!CR.fx)x.clearRect(0,0,CR.W,CR.H)}
+function crFlash(k){const f=$('#crFlash');f.style.setProperty('--fx',CR.ex+'px');f.style.setProperty('--fy',CR.ey+'px');f.className='crflash';void f.offsetWidth;f.className='crflash '+k}
 function crGo(){
  if(CR.cool)return;
  if(CR.fly){if(!CR.out)crCash(CR.m);return}
  if(S.bal<CR.bet){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
  const P=crP();S.bal-=CR.bet;P.n++;P.bet+=CR.bet;save();mgBal();
- CR.crash=crPoint();CR.fly=true;CR.out=0;CR.m=1;CR.t0=performance.now();MG.play=true;MG.k='cr';
- $('#crM').className='crm fly';$('#crSub').textContent='Ça monte…';$('#crCoin').classList.remove('fall');crSize();crCtl();SFX.chip();
+ CR.crash=crPoint();CR.fly=true;CR.out=0;CR.m=1;CR.mile=1;CR.t0=performance.now();MG.play=true;MG.k='cr';
+ $('#crM').className='crm fly';$('#crLab').textContent='En vol';$('#crSub').textContent='';$('#crCoin').classList.remove('gone');$('#crG').classList.add('fly');crSize();crCtl();SFX.chip();
  const step=now=>{if(!CR.fly)return;const t=(now-CR.t0)/1000;let m=Math.exp(CRK*t);
   if(m>=CR.crash){CR.m=CR.crash;crBoom(Math.log(CR.crash)/CRK);return}
   CR.m=m;if(CR.auto&&!CR.out&&m>=CR.auto)crCash(CR.auto);
-  $('#crM').textContent=crF(m);crPlot(t,m,false);if(!CR.out)$('#crGo small').textContent=`+${fmt(Math.floor(CR.bet*m))} coins`;
+  const e=$('#crM');e.textContent=crF(m);crPlot(t,m,false);
+  if(!CR.out)e.className='crm fly'+(m>=10?' t10':m>=5?' t5':'');
+  const ms=[2,3,5,10,20,50,100].find(v=>m>=v&&CR.mile<v);if(ms){CR.mile=ms;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');crSpark(CR.ex,CR.ey,14,{a:0,sp:6.3,v:2.4,d:.03,c:['#fff3c4','#f2d68e']})}
+  if(!RM)crSpark(CR.ex-6,CR.ey+4,2,{a:Math.PI*.82,sp:.7,v:1.4,d:.035,r:2.2,c:['#fff3c4','#f2d68e','#ffb547']});
+  if(!CR.out)$('#crGo small').textContent=`+${fmt(Math.floor(CR.bet*m))} coins`;
   CR.raf=requestAnimationFrame(step)};
  if(CR.crash<=1){CR.m=1;setTimeout(()=>crBoom(0),D(350));return}
  CR.raf=requestAnimationFrame(step)}
 function crCash(m){
  if(!CR.fly||CR.out)return;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
  S.bal+=win;S.best=Math.max(S.best,S.bal);P.won+=win;P.best=Math.max(P.best,win-CR.bet);P.bx=Math.max(P.bx,Math.round(m*100)/100);
- save();mgBal();SFX.coins(m);$('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · +${fmt(win)} coins`;$('#crM').classList.add('won');crCtl()}
+ save();mgBal();SFX.coins(m);
+ $('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · +${fmt(win)} coins`;$('#crM').className='crm won';$('#crLab').textContent='Encaissé';
+ crFlash('green');crSpark(CR.ex,CR.ey,30,{a:0,sp:6.3,v:3,g:.04,d:.02,r:2.4,c:['#b6f6d2','#6fe3a5','#fff3c4']});
+ const p=document.createElement('div');p.className='crplus';p.textContent='+'+fmt(win);p.style.left=Math.min(CR.W-70,Math.max(4,CR.ex-24))+'px';p.style.top=Math.max(4,CR.ey-30)+'px';$('#crG').appendChild(p);setTimeout(()=>p.remove(),1400);
+ crCtl()}
 function crBoom(t){
- cancelAnimationFrame(CR.raf);const P=crP();CR.fly=false;MG.play=false;
+ cancelAnimationFrame(CR.raf);const P=crP();CR.fly=false;MG.play=false;$('#crG').classList.remove('fly');
  P.h.push(CR.crash);if(P.h.length>14)P.h=P.h.slice(-14);
  S.bh.push(S.bal);if(S.bh.length>400)S.bh=S.bh.filter((_,i)=>i%2===0||i===S.bh.length-1);
- $('#crM').textContent=crF(CR.crash);$('#crM').className='crm boom'+(CR.out?' won':'');crPlot(t,CR.crash,true);
+ crPlot(t,CR.crash,true);
+ const e=$('#crM');e.textContent=crF(CR.crash);e.className='crm boom';$('#crLab').textContent='Chute';
+ $('#crCoin').classList.add('gone');crFlash('red');const g=$('#crG');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
+ crSpark(CR.ex,CR.ey,46,{a:-Math.PI/2,sp:6.3,v:3.6,g:.12,d:.018,r:2.6,c:['#fff3c4','#f2d68e','#ff7a5a','#ff4d5e']});
  if(!CR.out){$('#crSub').textContent=`Chute à ${crF(CR.crash)} · −${fmt(CR.bet)} coins`;SFX.lose()}
- else $('#crSub').innerHTML=`Chute à ${crF(CR.crash)} · tu avais encaissé à <b>${crF(CR.out)}</b>`;
- CR.cool=true;crCtl();addXp(3);dcAdd('crash');if(CR.out&&CR.out>=2)dcAdd('crx');progress();save();crHist();
+ else $('#crSub').innerHTML=`Tu avais encaissé à <b>${crF(CR.out)}</b>`;
+ CR.cool=true;crCtl();addXp(3);dcAdd('crash');if(CR.out&&CR.out>=2)dcAdd('crx');progress();save();crHist();crStats();
  setTimeout(()=>{CR.cool=false;if(MG.k!=='cr'||CR.fly)return;CR.out=0;crCtl();
-  if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,600)},D(900))}
-$('#crBets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||CR.fly)return;CR.bet=+b.dataset.b;SFX.chip();crCtl()});
+  if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,600)},D(1300))}
+$('#crBets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||CR.fly||CR.cool)return;CR.bet=+b.dataset.b;SFX.chip();crCtl()});
 $('#crAuto').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||CR.fly)return;CR.auto=+b.dataset.a;crCtl()});
 $('#crGo').onclick=crGo;
 addEventListener('resize',()=>{if(MG.k==='cr'&&!CR.fly){crSize();crPlot(0,1,false)}});
