@@ -337,6 +337,16 @@ body.trn .bank{border-color:#8fd3ff;color:#bfe6ff;font-size:14px}
 .pkart{left:12px;right:0;top:4px;height:90px}
 .pkart .c{width:46px;height:64px;top:8px}
 .pkart .k0{left:0;transform:rotate(-18deg);top:16px}.pkart .k1{left:26px;transform:rotate(-9deg);top:10px}.pkart .k2{left:52px;top:7px}.pkart .k3{left:78px;transform:rotate(9deg);top:10px}.pkart .k4{left:104px;transform:rotate(18deg);top:16px}
+
+.gt-lc{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%234fc1b8' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#0f5a60,#062a2e 55%,#031113)}
+.lcart{right:-2px;top:0;width:124px;height:84px}
+.lcart>div{position:absolute;width:42px;height:59px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.55))}
+.lcart .a0{left:6px;top:18px;transform:rotate(-16deg)}.lcart .a1{left:38px;top:4px;transform:rotate(-2deg)}.lcart .a2{left:70px;top:12px;transform:rotate(13deg)}
+.gt-q4{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%236f9be8' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#1f3f7a,#0d1c3a 55%,#050a16)}
+.q4art{right:8px;top:8px;width:90px;height:66px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;background:linear-gradient(160deg,#2a4f94,#132a5a);border:1.5px solid #d9b45f;transform:rotate(-6deg);box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.q4art i{border-radius:50%;background:#071022;box-shadow:inset 0 2px 3px rgba(0,0,0,.8)}
+.q4art i.a{background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a53c 55%,#7a5418);box-shadow:none}
+.q4art i.b{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8323a 55%,#6a0d14);box-shadow:none}
 .gt-soon{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e6e9ee' stroke-opacity='.28'%20stroke-dasharray='3%203'/%3E%3C/svg%3E");background:rgba(255,255,255,.03);cursor:default}
 .gt-soon .gtx{opacity:.6}
 .gsoon{position:absolute;left:12px;top:12px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.2em;color:#d9b45f;border:1px solid rgba(217,180,95,.5);padding:2px 6px}
@@ -491,6 +501,127 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <div class="rlchips" id="rlChips" role="group" aria-label="Valeur du jeton"></div>
  <div class="rlctl"><button class="btn" id="rlUndo"><b>Annuler</b></button><button class="btn" id="rlRep"><b>Rejouer</b></button><button class="rlspin" id="rlSpin"><b>SPIN</b></button></div>
  <p id="rlMsg"></p>
+</section>
+<style>
+/* ---------- mini-jeux : écran commun ---------- */
+.mgs{position:absolute;inset:0;z-index:32;display:flex;flex-direction:column;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow:hidden;
+ background:radial-gradient(90% 50% at 50% 30%,var(--mgt,rgba(31,63,122,.32)),transparent 70%),radial-gradient(120% 70% at 50% 0,#17181c,#050506 70%)}
+.mgs.on{opacity:1;visibility:visible}
+.mgs>*{position:relative}
+.mgs .shd{z-index:7}.mgs .shd>*{min-width:0}
+.mgmsg{margin:0;min-height:20px;text-align:center;font-size:13.5px;font-weight:700;color:#e6e9ee}
+.mgbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mgpl{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid rgba(226,230,236,.16);background:rgba(255,255,255,.04);font-size:14px;transition:border-color .2s,box-shadow .2s;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.mgpl.on{border-color:#d9b45f;box-shadow:inset 0 0 0 1px rgba(217,180,95,.5),inset 0 0 18px rgba(217,180,95,.18)}
+.mgpl b{white-space:nowrap}
+.mgstake{font-size:12px;color:var(--dim);text-align:center}.mgstake b,.lcinfo small b{color:#f2d68e}
+/* lobby : mise et niveau */
+.mglob{position:absolute!important;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:rgba(4,4,5,.72);backdrop-filter:blur(3px)}
+.mglob[hidden]{display:none}
+.mgcard{width:min(100%,380px);padding:20px 18px 16px;background:linear-gradient(180deg,#1b1c21,#0d0d10);border:1px solid rgba(226,230,236,.18);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.mgcard h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:24px;color:#f2d68e}
+.mgdesc{margin:6px 0 4px;font-size:13px;color:var(--dim);line-height:1.45}
+.mgcard h3{margin:14px 0 7px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9aa0a8;font-weight:800}
+.mgseg{display:flex;width:100%}
+.mgseg button{flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.mgseg button b{font-size:13.5px}.mgseg button small{font-size:12px;color:#f2d68e;font-weight:800}.mgseg button.on small{color:#7a5418}
+.mgbets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mgbets button{height:40px;border:1px solid rgba(226,230,236,.2);background:rgba(255,255,255,.04);color:#eef0f3;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.mgbets button.on{border-color:#d9b45f;background:rgba(217,180,95,.16);color:#f2d68e}
+.mgbets button:disabled{opacity:.35}
+.mggain{margin:12px 0 10px;font-size:13.5px;color:var(--dim)}.mggain b{color:#7fe0a8;font-size:15px}
+.mggo{width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mggo small{font-weight:600}
+.mgrec{margin:10px 0 0;font-size:12px;color:var(--dim)}
+.mgres{padding:4px 0 2px}.mgres b{display:block;font-family:Cinzel,Georgia,serif;font-size:30px;line-height:1.15}
+.mgres span{font-size:15px;font-weight:800}.mgres.w b{color:#f2d68e}.mgres.w span{color:#7fe0a8}.mgres.l b{color:#e6e9ee}.mgres.l span{color:#ff8a8a}.mgres.d span{color:#e6e9ee}
+/* ---------- Quatre en ligne ---------- */
+.q4s{--mgt:rgba(31,63,122,.38)}
+.q4d{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none}
+.q4d.p1{background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a53c 55%,#7a5418)}
+.q4d.p2{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8323a 55%,#6a0d14)}
+.q4wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.q4b{--g:clamp(4px,1.4vw,7px);display:grid;grid-template-columns:repeat(7,1fr);gap:var(--g);width:min(100%,430px,calc((100vh - 260px)*1.13));padding:calc(var(--g)*1.6);position:relative;
+ background:linear-gradient(160deg,#1f3f7a,#0f2148 60%,#0a1631);border:2px solid #d9b45f;box-shadow:0 0 0 4px #0b0b0d,0 0 0 5px rgba(217,180,95,.45),0 18px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12)}
+.q4c{display:grid;grid-template-rows:repeat(6,1fr);gap:var(--g);cursor:pointer;border-radius:8px;transition:background .15s}
+.q4c:active{background:rgba(255,255,255,.08)}
+.q4b.wait .q4c{cursor:default}.q4b.wait .q4c:active{background:none}
+.q4c i{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#04070f,#0b1222 70%);box-shadow:inset 0 3px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.q4c .dk{position:absolute;inset:4%;border-radius:50%;z-index:2;display:block}
+.q4c .dk svg{display:block;width:100%;height:100%}
+.q4c .dk.p1{filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.q4c .dk.p2{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8323a 45%,#7d1219 80%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.14),inset 0 -3px 6px rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.6)}
+.q4c .dk.p2::after{content:"";position:absolute;inset:26%;border-radius:50%;border:2px solid rgba(255,220,220,.35)}
+.q4c i.win .dk{animation:q4w 1s ease-in-out infinite;z-index:3}
+@keyframes q4w{50%{transform:scale(1.12);filter:drop-shadow(0 0 10px #ffe7a0)}}
+/* ---------- Dernière Carte ---------- */
+.lcs{--mgt:rgba(14,74,80,.4)}
+.lcops{display:flex;gap:6px;justify-content:center;min-height:62px}
+.lcop{position:relative;flex:1;max-width:150px;display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid rgba(226,230,236,.14);background:rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s;min-width:0}
+.lcop.on{border-color:#d9b45f;box-shadow:inset 0 0 14px rgba(217,180,95,.25)}
+.lcop .pav{width:34px;height:34px}.lcop .pav svg{display:block;width:100%;height:100%}
+.lcop>div:not(.lcfan){min-width:0;line-height:1.15}.lcop b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lcop small{font-size:11.5px;color:var(--dim)}
+.lcfan{display:none}
+.lcop em{position:absolute;top:-9px;right:4px;font-style:normal;font-size:10px;font-weight:800;color:#1a1306;background:#f2d68e;padding:1px 6px;animation:q4w 1.2s ease-in-out infinite}
+.lcop.last{border-color:#c8323a}
+.lcmid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:18px}
+.lcpile,.lcdisc{width:min(112px,26vw);aspect-ratio:5/7;position:relative;padding:0;border:0;background:none}
+.lcpile{cursor:pointer}.lcpile::before{content:"";position:absolute;inset:0;transform:translate(4px,4px);border-radius:9px;background:#0b0b0d;border:1px solid rgba(217,180,95,.35)}
+.lcpile.can .lcc{box-shadow:0 0 0 2px #d9b45f,0 0 18px rgba(217,180,95,.55)}
+.lcdisc .lcc{box-shadow:0 10px 22px rgba(0,0,0,.6)}
+.lcinfo{display:flex;flex-direction:column;align-items:center;gap:8px;width:64px;text-align:center}
+.lccol{width:30px;height:30px;border-radius:50%;border:3px solid #0b0b0d;box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 14px currentColor;transition:background .3s}
+.lcinfo span svg{width:26px;height:26px;color:#d9dde3}
+.lcinfo small{font-size:11px;color:var(--dim);line-height:1.3}
+/* une carte */
+.lcc{position:absolute;inset:0;border-radius:9px;overflow:hidden;display:grid;place-items:center;container-type:inline-size;
+ background:linear-gradient(160deg,#fbf7ec,#ece4d0);box-shadow:inset 0 0 0 3px var(--lc),inset 0 0 0 5px #fbf7ec,inset 0 0 0 6.5px var(--lc),0 4px 10px rgba(0,0,0,.45);color:var(--lc)}
+.lcc::before{content:"";position:absolute;inset:16% 12%;transform:skewX(-14deg);background:linear-gradient(160deg,var(--lc),var(--ld));border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.lcbig{position:relative;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:46cqw;line-height:1;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.lcbig.ic{width:50cqw;height:50cqw;display:block}.lcbig svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.lccn{position:absolute;left:8%;top:5%;font-style:normal;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:17cqw;line-height:1;width:20cqw;height:20cqw}
+.lccn svg{display:block;width:100%;height:100%}
+.lccn.b{left:auto;top:auto;right:8%;bottom:5%;transform:rotate(180deg)}
+.lcc.w{background:linear-gradient(160deg,#1c1d22,#08080a);box-shadow:inset 0 0 0 3px #d9b45f,inset 0 0 0 5px #111,inset 0 0 0 6px rgba(217,180,95,.5),0 4px 10px rgba(0,0,0,.45);color:#f2d68e}
+.lcc.w::before{display:none}
+.lcq{position:absolute;width:58cqw;aspect-ratio:1;transform:rotate(45deg);display:grid;grid-template-columns:1fr 1fr;gap:2px;border:2px solid #d9b45f;background:#d9b45f}
+.lcq i{display:block}
+.lcc.w .lcbig{font-size:26cqw;color:#fff;z-index:1}.lcc.w .lcbig.lcj{font-size:15cqw;letter-spacing:.04em;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:3px}
+.lcc.w .lccn{color:#f2d68e;font-size:15cqw}
+.lcc.bk{background:radial-gradient(circle at 50% 50%,#24252b,#0b0b0d);box-shadow:inset 0 0 0 3px #d9b45f,inset 0 0 0 6px #0b0b0d,inset 0 0 0 7px rgba(217,180,95,.45),0 4px 10px rgba(0,0,0,.45)}
+.lcc.bk::before{inset:12%;transform:none;border-radius:4px;background:repeating-linear-gradient(45deg,rgba(217,180,95,.12) 0 2px,transparent 2px 9px);box-shadow:none}
+.lcc.bk span{position:relative;width:52cqw;height:52cqw}.lcc.bk span svg{display:block;width:100%;height:100%}
+/* ta main */
+.lchand{position:relative;height:calc(var(--cw,64px)*1.4 + 22px);flex:none}
+.lchc{position:absolute;bottom:0;width:var(--cw,64px);aspect-ratio:5/7;padding:0;border:0;background:none;cursor:pointer;transition:transform .18s,filter .18s}
+.lchc.ok{transform:translateY(-16px)}
+.lchc.ok .lcc{box-shadow:inset 0 0 0 3px var(--lc,#d9b45f),inset 0 0 0 5px #fbf7ec,inset 0 0 0 6.5px var(--lc,#d9b45f),0 0 0 2px #f2d68e,0 6px 14px rgba(0,0,0,.5)}
+.lchc.ok .lcc.w{box-shadow:inset 0 0 0 3px #d9b45f,inset 0 0 0 5px #111,0 0 0 2px #f2d68e,0 6px 14px rgba(0,0,0,.5)}
+.lchc.no{filter:brightness(.55)}
+.lcctl{display:flex;gap:8px}
+.lcctl .btn{flex:1;height:48px}
+.lcctl .btn[hidden]{display:none}
+.lclast b{color:#f2d68e}.lclast.said b{color:#7fe0a8}
+.lcfly{position:fixed;z-index:90;pointer-events:none}
+.lccolp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.lccolp button{height:72px;border:0;color:#fff;font:inherit;font-size:16px;cursor:pointer;background:linear-gradient(160deg,var(--lc),var(--ld));box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.lccolp button:active{filter:brightness(1.2)}
+</style>
+<section class="mgs q4s" id="q4" aria-label="Quatre en ligne" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="q4" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="q4" aria-label="Règles de Quatre en ligne"></button></header>
+ <div class="mgbar"><div class="mgpl me" id="q4Me"><span class="q4d p1"></span><b>Toi</b></div><div class="mgstake" id="q4Stake"></div><div class="mgpl bot" id="q4Bot"><b id="q4BotN">Bot</b><span class="q4d p2"></span></div></div>
+ <div class="q4wrap"><div class="q4b" id="q4B" role="grid" aria-label="Plateau"></div></div>
+ <p class="mgmsg" id="q4Msg"></p>
+ <div class="mglob" id="q4Lob"></div>
+</section>
+<section class="mgs lcs" id="lc" aria-label="Dernière Carte" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="lc" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="lc" aria-label="Règles de Dernière Carte"></button></header>
+ <div class="lcops" id="lcOps"></div>
+ <div class="lcmid"><button class="lcpile" id="lcDraw" aria-label="Piocher"></button><div class="lcdisc" id="lcDisc"></div><div class="lcinfo"><i class="lccol" id="lcCol"></i><span id="lcDir"></span><small id="lcStake"></small></div></div>
+ <p class="mgmsg" id="lcMsg"></p>
+ <div class="lchand" id="lcHand" aria-label="Tes cartes"></div>
+ <div class="lcctl"><button class="btn" id="lcPick"><b>Piocher</b></button><button class="btn" id="lcKeep" hidden><b>Garder</b></button><button class="btn lclast" id="lcLast"><b>Dernière carte !</b></button></div>
+ <div class="mglob" id="lcLob"></div>
 </section>
 <section class="slots" id="slots" aria-label="Machines à sous" aria-hidden="true">
  <header class="shd">
@@ -1213,8 +1344,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-12';
-const WHATSNEW=[['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-12b';
+const WHATSNEW=[['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -1594,6 +1725,7 @@ function merge(d){
   if(Array.isArray(L.b))f.sl.b=[0,1].map(i=>Math.min(6,Math.max(0,(+L.b[i])|0)));
   const F=L.fs;if(F&&typeof F==='object'&&[0,1].includes(F.m)&&+F.bet>0&&+F.left>0)f.sl.fs={m:F.m,bet:Math.floor(+F.bet),left:Math.min(200,Math.floor(+F.left)),tot:Math.floor(+F.tot)||Math.floor(+F.left),won:Math.max(0,Math.floor(+F.won)||0)}}
  if(Number.isInteger(+d.vt)&&+d.vt>=0&&+d.vt<5)f.vt=+d.vt;
+ if(d.mg&&typeof d.mg==='object'){f.mg={};for(const g of ['q4','lc'])if(d.mg[g]&&typeof d.mg[g]==='object'){const o={};for(const k of ['n','w','d','bet','won','best'])o[k]=Math.max(0,Math.floor(+d.mg[g][k]||0));f.mg[g]=o}}
  f.bal=Math.max(0,Math.floor(f.bal));f.unl=Math.min(4,Math.max(0,f.unl|0));f.table=Math.min(Math.max(0,f.table|0),f.unl);
  if(f.av<2){for(const a of ACH)a.s.forEach((st,k)=>{if(a.v(f)>=st[2])f.ach[a.id+'.'+k]=f.ach[a.id+'.'+k]||1});f.av=2}
  return f;
@@ -3014,6 +3146,8 @@ const GAMES=[
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · la partage',art:()=>`<div class="ga rlart">${rlWheelSVG()}</div>`,go:()=>rlOpen()},
  {id:'vp',n:'Poker',k:'pk',sub:()=>'5 cartes · jusqu’à ×800',art:()=>`<div class="ga pkart">${['10','J','Q','K','A'].map((r,i)=>`<div class="c k${i}">${face({r,s:1})}</div>`).join('')}</div>`,go:()=>openVP()},
+ {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,6',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
+ {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>'Contre un bot · jusqu’à ×3',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
  {id:'horse',n:'Courses',k:'soon',soon:1,sub:()=>'Parie sur un cheval',art:()=>`<div class="ga soart">${HSHOE}</div>`}
 ];
 function hubGames(){
@@ -3682,6 +3816,258 @@ $('#tDots').onclick=e=>{const b=e.target.closest('button');if(b)tutGo(+b.dataset
  b.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){if(dx<0&&tutI<TUT.length-1)tutGo(tutI+1);else if(dx>0&&tutI)tutGo(tutI-1)}});
  b.addEventListener('pointercancel',()=>{x0=null})}
 document.addEventListener('keydown',e=>{if($('#tut').hidden)return;if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight'&&tutI<TUT.length-1)tutGo(tutI+1);else if(e.key==='ArrowLeft'&&tutI)tutGo(tutI-1)});
+
+/* =====================================================================
+   MINI-JEUX D'ADRESSE : tu mises avant la partie, ta mise est multipliée si tu gagnes.
+   Quatre en ligne (contre un bot, 3 niveaux) et Dernière Carte (contre 1 à 3 bots).
+   ===================================================================== */
+const MGB=[10,50,100,500,1000,5000];
+const MGDEF={
+ q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.2,d:1,r:.35},{n:'Moyen',m:1.8,d:3,r:.08},{n:'Expert',m:3,d:7,r:0}],lvT:'Niveau du bot',
+  desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
+ lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.9,o:1},{n:'2 bots',m:2.8,o:2},{n:'3 bots',m:3.6,o:3}],lvT:'Adversaires',
+  desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne.'}
+};
+const MG={k:null,bet:10,lv:{q4:1,lc:0},play:false};
+function mgP(k){const P=S;if(!P.mg)P.mg={};if(!P.mg[k])P.mg[k]={n:0,w:0,d:0,bet:0,won:0,best:0};return P.mg[k]}
+const mgX=m=>'×'+String(m).replace('.',',');
+const mgEl=k=>$('#'+k);
+function mgBal(){document.querySelectorAll('.mgbal').forEach(e=>e.textContent=fmt(S.bal))}
+function mgOpen(k){
+ if(busy||R.phase!=='bet'){toast('Termine la main en cours','Le jeu sera accessible juste après','tip');return}
+ refundBets();if(TOUR)tourEnd(false);exitTrain();
+ const el=mgEl(k);
+ if(!el.dataset.ok){el.dataset.ok=1;el.querySelector('.mgback').innerHTML=$('#slBack').innerHTML;el.querySelector('.mginfo').innerHTML=$('#slInfo').innerHTML;el.querySelector('.mgbi').innerHTML=coinSVG();
+  el.querySelector('.mgback').onclick=()=>mgBack(k);el.querySelector('.mginfo').onclick=()=>mgRules(k)}
+ MG.k=k;MG.play=false;el.classList.add('on');el.removeAttribute('aria-hidden');document.body.classList.add('slon');hideMenu();
+ if(k==='q4')q4Idle();else lcIdle();
+ mgBal();mgLobby(k)}
+function mgClose(k){MG.play=false;MG.k=null;clearTimeout(LC.t);const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
+function mgBack(k){
+ if(!MG.play){mgClose(k);return}
+ openSheet('Abandonner la partie ?',`<p class="q" style="margin-bottom:14px">Si tu quittes maintenant, la partie est perdue et ta mise de ${fmt(MG.bet)} coins aussi.</p><div class="stack-btns"><button class="btn" id="mgStay">Continuer</button><button class="btn danger" id="mgQuit">Abandonner</button></div>`);
+ $('#mgStay').onclick=()=>closeSheet();$('#mgQuit').onclick=()=>{closeSheet(true);mgEnd('l',true);mgClose(k)}}
+function mgLobby(k,res){
+ const D0=MGDEF[k],lv=D0.lv[MG.lv[k]],box=$('#'+k+'Lob');
+ const ok=MGB.filter(v=>v<=S.bal);if(MG.bet>S.bal||!MGB.includes(MG.bet))MG.bet=ok.pop()||MGB[0];
+ const P=mgP(k);
+ box.innerHTML=`<div class="mgcard">${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}
+ <h3>${D0.lvT}</h3><div class="seg mgseg">${D0.lv.map((x,i)=>`<button data-lv="${i}" class="${i===MG.lv[k]?'on':''}"><b>${x.n}</b><small>${mgX(x.m)}</small></button>`).join('')}</div>
+ <h3>Ta mise</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===MG.bet?'on':''}" ${v>S.bal?'disabled':''}>${fmt(v)}</button>`).join('')}</div>
+ <p class="mggain">Si tu gagnes : <b>+${fmt(Math.floor(MG.bet*lv.m))}</b> coins</p>
+ <button class="btn pri mggo" ${S.bal<MGB[0]?'disabled':''}><b>${res?'Rejouer':'Jouer'}</b><small>Mise ${fmt(MG.bet)} coins</small></button>
+ ${P.n?`<p class="mgrec">${fmt(P.n)} partie${P.n>1?'s':''} · ${fmt(P.w)} gagnée${P.w>1?'s':''}</p>`:''}</div>`;
+ box.hidden=false;
+ box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{MG.lv[k]=+b.dataset.lv;mgLobby(k,res)});
+ box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{MG.bet=+b.dataset.b;SFX.chip();mgLobby(k,res)});
+ box.querySelector('.mggo').onclick=()=>mgStart(k)}
+function mgStart(k){
+ if(MG.bet>S.bal){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
+ const P=mgP(k);S.bal-=MG.bet;P.n++;P.bet+=MG.bet;MG.play=true;MG.k=k;MG.m=MGDEF[k].lv[MG.lv[k]].m;save();mgBal();
+ $('#'+k+'Lob').hidden=true;
+ if(k==='q4')q4New();else lcNew()}
+function mgEnd(r,quit){
+ const k=MG.k;if(!k||!MG.play)return;MG.play=false;const P=mgP(k);let pay=0;
+ if(r==='w'){pay=Math.floor(MG.bet*MG.m);P.w++;P.won+=pay;P.best=Math.max(P.best,pay-MG.bet)}else if(r==='d'){pay=MG.bet;P.d++}
+ S.bal+=pay;S.best=Math.max(S.best,S.bal);S.bh.push(S.bal);if(S.bh.length>400)S.bh=S.bh.filter((_,i)=>i%2===0||i===S.bh.length-1);
+ if(!quit){addXp(5+(r==='w'?10:0));progress()}
+ save();mgBal();
+ if(quit)return;
+ if(r==='w'){SFX.coins(MG.m);if(prof().opt.fx!==false&&MG.m>=2.5)chipRain(24)}else if(r==='l')SFX.lose();
+ const t=r==='w'?'Gagné !':r==='d'?'Égalité':'Perdu';
+ const sub=r==='w'?`+${fmt(pay)} coins`:r==='d'?`Ta mise de ${fmt(MG.bet)} coins t’est rendue`:`−${fmt(MG.bet)} coins`;
+ setTimeout(()=>{if(MG.k!==k)return;mgLobby(k,`<div class="mgres ${r}"><b>${t}</b><span>${sub}</span></div>`);
+  if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,700)},D(r==='w'?1300:1000))}
+function mgRules(k){
+ const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
+ const body=k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Tu commences toujours.</p>
+ <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>`
+ :`<p><b>Le jeu</b> : chacun reçoit 7 cartes. À ton tour, pose une carte de la même couleur ou du même chiffre ou symbole que la carte du dessus. Sinon, pioche une carte : si elle se pose, tu peux la jouer tout de suite.</p>
+ <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse (à deux, ça fait passer le tour) · <b>Joker</b> tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur et le suivant pioche 4 cartes et passe son tour.</p>
+ <p><b>Dernière carte</b> : quand il te reste 2 cartes, touche « Dernière carte ! » avant de poser l’avant-dernière. Si tu oublies, tu pioches 2 cartes de pénalité.</p>
+ <p><b>Victoire</b> : le premier qui pose sa dernière carte gagne la partie.</p>`;
+ openSheet(MGDEF[k].n,`<div class="rules">${body}<p><b>Gains</b> : tu mises avant la partie. Si tu gagnes, tu touches :</p><table class="ptab">${tb}</table><p>Si tu quittes une partie en cours, ta mise est perdue.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
+
+/* ---------------- Quatre en ligne ---------------- */
+const Q4={b:[],h:[],turn:1,over:false,busy:false};
+const Q4W=7,Q4H=6;
+function q4Idle(){Q4.b=Array(42).fill(0);Q4.h=Array(7).fill(0);Q4.over=true;q4Draw();$('#q4Msg').textContent='';$('#q4Stake').textContent='';q4Turn(0)}
+function q4New(){
+ Q4.b=Array(42).fill(0);Q4.h=Array(7).fill(0);Q4.turn=1;Q4.over=false;Q4.busy=false;const lv=MGDEF.q4.lv[MG.lv.q4];
+ $('#q4BotN').textContent='Bot '+lv.n.toLowerCase();$('#q4Stake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;
+ q4Draw();q4Turn(1);$('#q4Msg').textContent='À toi : touche une colonne'}
+function q4Turn(t){$('#q4Me').classList.toggle('on',t===1);$('#q4Bot').classList.toggle('on',t===2)}
+function q4Draw(){
+ const B=$('#q4B');if(!B.firstChild){let h='';for(let c=0;c<7;c++){h+=`<div class="q4c" data-c="${c}" role="button" aria-label="Colonne ${c+1}">`;for(let r=0;r<6;r++)h+=`<i data-r="${r}"></i>`;h+='</div>'}B.innerHTML=h;
+  B.onclick=e=>{const c=e.target.closest('.q4c');if(c)q4Play(+c.dataset.c)}}
+ B.querySelectorAll('.q4c').forEach(col=>{const c=+col.dataset.c;col.classList.toggle('full',Q4.h[c]>=6);col.querySelectorAll('i').forEach(i=>{const r=+i.dataset.r,v=Q4.b[r*7+c];if((+i.dataset.v||0)===v)return;i.dataset.v=v;i.classList.remove('win');i.innerHTML=v?`<span class="dk p${v}">${v===1?coinSVG():''}</span>`:''})});
+ B.classList.toggle('wait',Q4.over||Q4.turn!==1||Q4.busy)}
+function q4Win(b,p){
+ const at=(r,c)=>r>=0&&r<6&&c>=0&&c<7?b[r*7+c]:0;
+ for(let r=0;r<6;r++)for(let c=0;c<7;c++){if(b[r*7+c]!==p)continue;
+  for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){if(at(r+dr,c+dc)===p&&at(r+2*dr,c+2*dc)===p&&at(r+3*dr,c+3*dc)===p)return[[r,c],[r+dr,c+dc],[r+2*dr,c+2*dc],[r+3*dr,c+3*dc]]}}
+ return null}
+async function q4Drop(c,p){
+ const r=5-Q4.h[c];Q4.b[r*7+c]=p;Q4.h[c]++;q4Draw();
+ const cell=$(`#q4B .q4c[data-c="${c}"] i[data-r="${r}"]`),dk=cell&&cell.querySelector('.dk');
+ if(dk&&!RM){const step=cell.offsetHeight+parseFloat(getComputedStyle(cell.parentElement).rowGap||0);
+  dk.animate([{transform:`translateY(${-(r+1)*step}px)`},{transform:'translateY(0)',offset:.72},{transform:`translateY(${-step*.18}px)`,offset:.86},{transform:'translateY(0)'}],{duration:D(260+r*55),easing:'cubic-bezier(.4,0,1,1)'})}
+ SFX.chip();await wait(260+r*55);return r}
+async function q4Play(c){
+ if(!MG.play||Q4.over||Q4.busy||Q4.turn!==1||Q4.h[c]>=6)return;
+ Q4.busy=true;await q4Drop(c,1);
+ if(q4Check(1)){Q4.busy=false;return}
+ Q4.turn=2;q4Turn(2);$('#q4Msg').textContent='Le bot réfléchit…';q4Draw();
+ await wait(420);
+ const lv=MGDEF.q4.lv[MG.lv.q4];const mv=q4Bot(lv);
+ await q4Drop(mv,2);
+ if(q4Check(2)){Q4.busy=false;return}
+ Q4.turn=1;q4Turn(1);Q4.busy=false;$('#q4Msg').textContent='À toi';q4Draw()}
+function q4Check(p){
+ const w=q4Win(Q4.b,p);
+ if(w){Q4.over=true;w.forEach(([r,c])=>{const e=$(`#q4B .q4c[data-c="${c}"] i[data-r="${r}"]`);e&&e.classList.add('win')});q4Turn(0);
+  $('#q4Msg').textContent=p===1?'4 alignés : tu gagnes !':'Le bot a aligné 4 pions';mgEnd(p===1?'w':'l');return true}
+ if(Q4.h.every(h=>h>=6)){Q4.over=true;q4Turn(0);$('#q4Msg').textContent='Plateau plein : égalité';mgEnd('d');return true}
+ return false}
+/* bot : recherche minimax (négamax avec élagage) sur quelques coups d'avance */
+const Q4ORD=[3,2,4,1,5,0,6];
+function q4Eval(b,p){
+ const o=3-p;let s=0;
+ for(let r=0;r<6;r++){if(b[r*7+3]===p)s+=3;else if(b[r*7+3]===o)s-=3}
+ const win=(a,b2,c,d)=>{let mp=0,mo=0,e=0;for(const v of[a,b2,c,d]){if(v===p)mp++;else if(v===o)mo++;else e++}
+  if(mp&&mo)return 0;if(mp===3&&e===1)return 6;if(mp===2&&e===2)return 2;if(mo===3&&e===1)return-8;if(mo===2&&e===2)return-2;return 0};
+ for(let r=0;r<6;r++)for(let c=0;c<7;c++){const i=r*7+c;
+  if(c<=3)s+=win(b[i],b[i+1],b[i+2],b[i+3]);
+  if(r<=2)s+=win(b[i],b[i+7],b[i+14],b[i+21]);
+  if(r<=2&&c<=3)s+=win(b[i],b[i+8],b[i+16],b[i+24]);
+  if(r<=2&&c>=3)s+=win(b[i],b[i+6],b[i+12],b[i+18])}
+ return s}
+function q4Neg(b,h,d,al,be,p){
+ if(q4Win(b,3-p))return-100000-d;
+ if(h.every(x=>x>=6))return 0;
+ if(d===0)return q4Eval(b,p);
+ let best=-1e9;
+ for(const c of Q4ORD){if(h[c]>=6)continue;const r=5-h[c];b[r*7+c]=p;h[c]++;
+  const v=-q4Neg(b,h,d-1,-be,-al,3-p);b[r*7+c]=0;h[c]--;
+  if(v>best)best=v;if(v>al)al=v;if(al>=be)break}
+ return best}
+function q4Bot(lv){
+ const b=Q4.b.slice(),h=Q4.h.slice(),ok=Q4ORD.filter(c=>h[c]<6);
+ /* gagner tout de suite, sinon bloquer (même en facile, sauf parfois) */
+ for(const c of ok){const r=5-h[c];b[r*7+c]=2;const w=q4Win(b,2);b[r*7+c]=0;if(w)return c}
+ if(Math.random()>lv.r*.6)for(const c of ok){const r=5-h[c];b[r*7+c]=1;const w=q4Win(b,1);b[r*7+c]=0;if(w)return c}
+ if(Math.random()<lv.r)return ok[Math.floor(Math.random()*ok.length)];
+ let best=-1e9,mv=ok[0];const sc=[];
+ for(const c of ok){const r=5-h[c];b[r*7+c]=2;h[c]++;const v=-q4Neg(b,h,lv.d-1,-1e9,1e9,1);b[r*7+c]=0;h[c]--;sc.push([c,v]);if(v>best){best=v;mv=c}}
+ const top=sc.filter(x=>x[1]>=best-(lv.d<=1?3:0));return top[Math.floor(Math.random()*top.length)][0]}
+
+/* ---------------- Dernière Carte ---------------- */
+const LCC=[{n:'Rouge',h:'#c8323a',d:'#7d1219'},{n:'Bleu',h:'#2f63c9',d:'#16336f'},{n:'Vert',h:'#169063',d:'#0a4d33'},{n:'Or',h:'#d9a53c',d:'#7a5418'}];
+const LCBOT=['Victor','Lina','Hugo','Maya','Sacha','Nora','Félix','Jade'];
+const LC={deck:[],disc:[],hands:[],col:0,dir:1,turn:0,n:2,over:true,drawn:null,said:false,ops:[],t:0,busy:false};
+const LCI={
+ skip:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.5 17.5l11-11" stroke="currentColor" stroke-width="2.6"/></svg>',
+ rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg>'};
+function lcDeck(){const d=[];for(let c=0;c<4;c++){d.push({c,v:'0'});for(let k=0;k<2;k++){for(let n=1;n<=9;n++)d.push({c,v:String(n)});d.push({c,v:'+2'},{c,v:'skip'},{c,v:'rev'})}}
+ for(let k=0;k<4;k++)d.push({c:4,v:'wild'},{c:4,v:'+4'});
+ for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+function lcLab(cd){return cd.v==='skip'?LCI.skip:cd.v==='rev'?LCI.rev:cd.v==='wild'?'':cd.v}
+function lcCard(cd,cls=''){
+ if(!cd)return'';
+ if(cd.c===4){const q=LCC.map((x,i)=>`<i style="background:${x.h}"></i>`).join('');
+  return`<div class="lcc w ${cls}"><span class="lcq">${q}</span>${cd.v==='+4'?'<b class="lcbig">+4</b>':'<b class="lcbig lcj">Joker</b>'}<em class="lccn">${cd.v==='+4'?'+4':'★'}</em><em class="lccn b">${cd.v==='+4'?'+4':'★'}</em></div>`}
+ const C=LCC[cd.c],l=lcLab(cd);
+ return`<div class="lcc ${cls}" style="--lc:${C.h};--ld:${C.d}"><b class="lcbig${cd.v.length>2?' ic':''}">${l}</b><em class="lccn">${l}</em><em class="lccn b">${l}</em></div>`}
+const lcBack=()=>`<div class="lcc bk"><span>${coinSVG()}</span></div>`;
+function lcOk(cd){const top=LC.disc[LC.disc.length-1];return cd.c===4||cd.c===LC.col||(top&&cd.v===top.v&&top.c!==4)}
+function lcPick(i){if(!LC.deck.length){const top=LC.disc.pop();LC.deck=LC.disc.map(x=>x.c===4?{c:4,v:x.v}:x);for(let k=LC.deck.length-1;k>0;k--){const j=rnd(k+1);[LC.deck[k],LC.deck[j]]=[LC.deck[j],LC.deck[k]]}LC.disc=[top];if(!LC.deck.length)return null}
+ const cd=LC.deck.pop();LC.hands[i].push(cd);return cd}
+function lcIdle(){LC.over=true;clearTimeout(LC.t);LC.hands=[[]];LC.n=2;LC.ops=[];LC.disc=[];$('#lcOps').innerHTML='';$('#lcHand').innerHTML='';$('#lcDisc').innerHTML='';$('#lcDraw').innerHTML=lcBack();$('#lcMsg').textContent='';$('#lcStake').textContent='';$('#lcCol').style.background='transparent';$('#lcDir').textContent='';lcCtl()}
+function lcNew(){
+ const lv=MGDEF.lc.lv[MG.lv.lc];LC.n=lv.o+1;LC.deck=lcDeck();LC.disc=[];LC.hands=Array.from({length:LC.n},()=>[]);LC.dir=1;LC.turn=0;LC.over=false;LC.drawn=null;LC.said=false;LC.busy=false;
+ const nm=[...LCBOT].sort(()=>Math.random()-.5),av=[...Array(AVAS.length).keys()].filter(i=>i!==(prof().opt.ava|0)).sort(()=>Math.random()-.5);
+ LC.ops=Array.from({length:lv.o},(_,i)=>({n:nm[i],a:av[i]}));
+ for(let k=0;k<7;k++)for(let i=0;i<LC.n;i++)lcPick(i);
+ let top;do{top=LC.deck.pop();if(top.c===4){LC.deck.unshift(top);top=null}}while(!top);LC.disc.push(top);LC.col=top.c;
+ $('#lcStake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;$('#lcDraw').innerHTML=lcBack();
+ lcDraw();SFX.shuffle&&SFX.shuffle();
+ lcMsg('À toi de jouer');lcCtl()}
+function lcMsg(t){$('#lcMsg').textContent=t}
+function lcDraw(){
+ const top=LC.disc[LC.disc.length-1];$('#lcDisc').innerHTML=lcCard(top);$('#lcCol').style.background=LCC[LC.col]?LCC[LC.col].h:'transparent';$('#lcCol').title=LCC[LC.col]?LCC[LC.col].n:'';
+ $('#lcDir').innerHTML=LC.n>2?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:scaleX(${LC.dir})"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>`:'';
+ $('#lcOps').innerHTML=LC.ops.map((o,i)=>{const h=LC.hands[i+1].length;return`<div class="lcop${LC.turn===i+1&&!LC.over?' on':''}${h===1?' last':''}" data-i="${i+1}"><span class="pav">${avaSVG(o.a)}</span><div><b>${esc(o.n)}</b><small>${h} carte${h>1?'s':''}</small></div><div class="lcfan">${Array.from({length:Math.min(h,8)},()=>'<i></i>').join('')}</div>${h===1?'<em>Dernière !</em>':''}</div>`}).join('');
+ const H=LC.hands[0];H.sort((a,b)=>a.c-b.c||String(a.v).localeCompare(String(b.v),'fr',{numeric:true}));
+ const my=LC.turn===0&&!LC.over&&!LC.busy;
+ const box=$('#lcHand'),W=box.clientWidth||340,cw=Math.min(70,W/4.6),n=H.length,step=n>1?Math.min(cw*.82,(W-cw-8)/(n-1)):0,x0=(W-(cw+step*(n-1)))/2;
+ box.style.setProperty('--cw',cw+'px');
+ box.innerHTML=H.map((cd,i)=>{const ok=my&&lcOk(cd)&&(!LC.drawn||cd===LC.drawn);return`<button class="lchc${ok?' ok':my?' no':''}" data-i="${i}" style="left:${(x0+i*step).toFixed(1)}px;z-index:${i+1}" aria-label="${cd.c===4?(cd.v==='+4'?'Joker +4':'Joker'):LCC[cd.c].n+' '+(cd.v==='skip'?'Passe':cd.v==='rev'?'Sens':cd.v)}">${lcCard(cd)}</button>`}).join('');
+ lcCtl()}
+function lcCtl(){const my=LC.turn===0&&!LC.over&&!LC.busy&&MG.play;
+ $('#lcPick').hidden=!!LC.drawn;$('#lcPick').disabled=!my;$('#lcKeep').hidden=!LC.drawn||!my;
+ const last=$('#lcLast');last.disabled=!my||LC.hands[0].length!==2||LC.said;last.classList.toggle('said',LC.said);last.querySelector('b').textContent=LC.said?'Annoncé !':'Dernière carte !';
+ $('#lcDraw').classList.toggle('can',my&&!LC.drawn)}
+const lcNext=(i,k=1)=>((i+LC.dir*k)%LC.n+LC.n)%LC.n;
+async function lcFly(fromEl,toEl,html,dur=320){
+ if(RM||!fromEl||!toEl)return;
+ const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect(),d=$('#lcDisc').getBoundingClientRect(),w=d.width||70,h=d.height||100;
+ const sx=a.left+a.width/2-w/2,sy=a.top+a.height/2-h/2,tx=b.left+b.width/2-w/2,ty=b.top+b.height/2-h/2,f=document.createElement('div');
+ f.className='lcfly';f.innerHTML=html;f.style.cssText=`left:${sx}px;top:${sy}px;width:${w}px;height:${h}px`;document.body.appendChild(f);
+ const an=f.animate([{transform:`translate(0,0) scale(${Math.min(1,a.width/w).toFixed(2)})`},{transform:`translate(${tx-sx}px,${ty-sy}px) scale(1)`}],{duration:D(dur),easing:'cubic-bezier(.3,.7,.3,1)'});
+ await an.finished.catch(()=>{});f.remove()}
+async function lcPlay(i,idx,chosen){
+ const H=LC.hands[i],cd=H[idx];if(!cd)return;
+ const from=i===0?$(`#lcHand [data-i="${idx}"]`):$(`#lcOps [data-i="${i}"] .pav`);
+ H.splice(idx,1);LC.drawn=null;
+ await lcFly(from,$('#lcDisc'),lcCard(cd));SFX.card&&SFX.card();
+ LC.disc.push(cd);LC.col=cd.c===4?chosen:cd.c;
+ if(i===0&&H.length===1&&!LC.said){lcDraw();toast('Tu as oublié de dire « Dernière carte ! »','+2 cartes de pénalité','tip');lcPick(0);lcPick(0)}
+ LC.said=false;
+ const nm=k=>k===0?'Tu':LC.ops[k-1].n;
+ if(!H.length){LC.over=true;lcDraw();lcMsg(i===0?'Plus de cartes : tu gagnes !':`${nm(i)} n’a plus de cartes`);mgEnd(i===0?'w':'l');return}
+ let nx=lcNext(i),msg='';
+ if(cd.v==='rev'){LC.dir*=-1;nx=LC.n===2?i:lcNext(i);msg=LC.n===2?(i===0?'Le bot passe son tour':'Tu passes ton tour'):'Le sens du jeu change'}
+ else if(cd.v==='skip'){const v=lcNext(i);nx=lcNext(i,2);msg=v===0?'Tu passes ton tour':`${nm(v)} passe son tour`}
+ else if(cd.v==='+2'||cd.v==='+4'){const v=lcNext(i),k=cd.v==='+2'?2:4;for(let j=0;j<k;j++)lcPick(v);nx=lcNext(i,2);msg=v===0?`Tu pioches ${k} cartes et tu passes ton tour`:`${nm(v)} pioche ${k} cartes`}
+ if(cd.c===4)msg=(msg?msg+' · ':'')+'couleur : '+LCC[LC.col].n;
+ if(i>0&&H.length===1)msg=`${nm(i)} : « Dernière carte ! »`+(msg?' · '+msg:'');
+ lcGo(nx,msg)}
+function lcGo(nx,msg=''){LC.turn=nx;LC.drawn=null;lcDraw();
+ if(LC.over||!MG.play)return;
+ if(nx===0){lcMsg(msg?msg+' · à toi':'À toi de jouer');lcCtl();return}
+ lcMsg(msg||`Au tour de ${LC.ops[nx-1].n}`);
+ LC.busy=true;lcCtl();LC.t=setTimeout(()=>lcBot(nx),D(820))}
+function lcBest(i){
+ const H=LC.hands[i],ok=H.map((c,k)=>[c,k]).filter(([c])=>lcOk(c));if(!ok.length)return null;
+ const nx=lcNext(i),danger=LC.hands[nx].length<=2,cnt=[0,0,0,0];H.forEach(c=>{if(c.c<4)cnt[c.c]++});
+ const sc=([c])=>{let s=0;if(c.c===4)s=danger?50:(H.length<=2?30:-40);else{s=cnt[c.c]*2;if(c.v==='+2')s+=danger?40:6;if(c.v==='skip'||c.v==='rev')s+=danger?30:4;if(/^\d$/.test(c.v))s+=+c.v*.3}if(c.v==='+4')s+=danger?20:-10;return s+Math.random()*2};
+ ok.sort((a,b)=>sc(b)-sc(a));return ok[0]}
+function lcBotCol(i){const cnt=[0,0,0,0];LC.hands[i].forEach(c=>{if(c.c<4)cnt[c.c]++});let m=0;cnt.forEach((v,k)=>{if(v>cnt[m])m=k});return cnt[m]?m:rnd(4)}
+async function lcBot(i){
+ if(LC.over||!MG.play||MG.k!=='lc')return;
+ let mv=lcBest(i);
+ if(!mv){const cd=lcPick(i);lcDraw();await lcFly($('#lcDraw'),$(`#lcOps [data-i="${i}"] .pav`),lcBack(),260);
+  if(cd&&lcOk(cd)){await wait(380);mv=[cd,LC.hands[i].length-1]}else{LC.busy=false;lcGo(lcNext(i),`${LC.ops[i-1].n} pioche`);return}}
+ LC.busy=false;await lcPlay(i,mv[1],mv[0].c===4?lcBotCol(i):undefined)}
+function lcColor(){return new Promise(res=>{
+ openSheet('Choisis une couleur',`<div class="lccolp">${LCC.map((c,i)=>`<button data-c="${i}" style="--lc:${c.h};--ld:${c.d}"><b>${c.n}</b></button>`).join('')}</div>`,true);
+ $('#shB').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{closeSheet(true);res(+b.dataset.c)})})}
+async function lcTap(idx){
+ if(LC.turn!==0||LC.over||LC.busy||!MG.play)return;const cd=LC.hands[0][idx];if(!cd)return;
+ if(LC.drawn&&cd!==LC.drawn){toast('Pose la carte piochée','ou touche Garder pour passer ton tour','tip');return}
+ if(!lcOk(cd)){toast('Cette carte ne se pose pas',`Il faut du ${LCC[LC.col].n.toLowerCase()} ou le même symbole`,'tip');return}
+ LC.busy=true;let col;if(cd.c===4){col=await lcColor()}LC.busy=false;
+ await lcPlay(0,idx,col)}
+async function lcPickMe(){
+ if(LC.turn!==0||LC.over||LC.busy||LC.drawn||!MG.play)return;
+ const cd=lcPick(0);if(!cd)return;LC.busy=true;await lcFly($('#lcDraw'),$('#lcHand'),lcCard(cd),280);LC.busy=false;
+ if(lcOk(cd)){LC.drawn=cd;lcDraw();lcMsg('Tu peux poser la carte piochée, ou la garder')}
+ else{lcDraw();lcMsg('Elle ne se pose pas : tu la gardes');LC.busy=true;lcCtl();setTimeout(()=>{LC.busy=false;lcGo(lcNext(0))},D(750))}}
+$('#lcHand').addEventListener('click',e=>{const b=e.target.closest('.lchc');if(b)lcTap(+b.dataset.i)});
+$('#lcDraw').onclick=lcPickMe;$('#lcPick').onclick=lcPickMe;
+$('#lcKeep').onclick=()=>{if(!LC.drawn)return;LC.drawn=null;lcGo(lcNext(0))};
+$('#lcLast').onclick=()=>{if(LC.turn!==0||LC.hands[0].length!==2)return;LC.said=true;toast('Dernière carte !','Tu peux poser ton avant-dernière carte','ok');lcCtl()};
+addEventListener('resize',()=>{if(MG.k==='lc'&&!LC.over)lcDraw()});
 
 /* ---------- la pièce « coin » : émail noir, rayons or, pique noir sur or ---------- */
 let coinN=0;
