@@ -150,6 +150,27 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .insSpot.on{opacity:1}
 .insSpot .stk{bottom:5px}
 </style>
+<style>
+/* ---------- table à 4 places (prête pour le multijoueur) ---------- */
+.seat.arc{justify-content:center;gap:2px}
+.seat.arc .hand{flex:1 1 0;min-width:0;max-width:25%}
+.seat.arc .hand.sp{max-width:none}
+.seat.arc .hand[data-s="0"],.seat.arc .hand[data-s="3"]{translate:0 -16px}
+.seat.arc .hand[data-s="0"] .spot{rotate:9deg}.seat.arc .hand[data-s="3"] .spot{rotate:-9deg}
+.seat.arc .hand[data-s="1"] .spot{rotate:3deg}.seat.arc .hand[data-s="2"] .spot{rotate:-3deg}
+.seat.arc:has(>.hand:nth-child(5)){--cw:calc(var(--cwb)*.6)}
+.seat.arc:has(>.hand:nth-child(6)){--cw:calc(var(--cwb)*.52)}
+.seat.arc .spot{margin-top:10px}
+.hand.idle{opacity:.38;pointer-events:none}
+.hand.idle .spot{border-style:dashed}
+.plate{display:flex;align-items:center;gap:4px;margin-top:21px;height:22px;max-width:100%;padding:0 8px 0 2px;border-radius:11px;background:rgba(0,0,0,.38);border:1px solid rgba(226,230,236,.14);font-size:10.5px;font-weight:700;color:rgba(232,235,240,.55);white-space:nowrap}
+.plate .pav{width:18px;height:18px;flex:none;background:rgba(255,255,255,.08)}
+.plate .pav svg{display:block;width:100%;height:100%}
+.plate b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.plate.me{border-color:rgba(217,180,95,.6);color:#f2d68e;background:rgba(30,22,8,.6)}
+.plate.free .pav{display:grid;place-items:center}.plate.free .pav svg{width:12px;height:12px;fill:none;stroke:rgba(232,235,240,.5);stroke-width:2}
+.hand.sp .plate{visibility:hidden}
+</style>
 <div class="rim" id="rim">
 <svg id="felt" aria-hidden="true"></svg>
 <main class="table" id="table">
@@ -676,8 +697,8 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
   <button class="ib" id="slInfo" aria-label="Table des gains"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></svg></button>
  </header>
  <div class="seg slpick" id="slPick"><button data-k="0">Classique 777</button><button data-k="1">Joyaux royaux</button></div>
- <div class="cabw" id="cabw"><div class="cab cl" id="cab">
-  <div class="marq"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="slName">Classique 777</b><small id="slSub"></small></div>
+ <div class="cabw" id="cabw"><div class="cab cl" id="cab"><i class="cside l"></i><i class="cside r"></i>
+  <div class="marq"><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="slName">Classique 777</b><small id="slSub"></small><div class="jpot"><span>JACKPOT</span><b id="slJp">0</b></div></div>
   <div class="rwin" id="rw"><div class="reels" id="reels"></div></div>
   <div class="lcd" aria-live="polite"><span id="slMsg">Bonne chance</span><b id="slGain"></b></div>
   <div class="console">
@@ -1382,8 +1403,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-12c';
-const WHATSNEW=[['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-12d';
+const WHATSNEW=[['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -2099,17 +2120,22 @@ function showCut(){
 /* ---------- mains ---------- */
 function handDom(h){
  const e=document.createElement('div');e.className='hand';
- e.innerHTML='<div class="cw"><div class="cards"></div><div class="badge"></div><div class="tag"></div></div><div class="spot"><div class="stk pay"></div><div class="stk main"></div><div class="stk dbl"></div><span class="amt"></span></div>';
- Object.assign(h,{el:e,cardsEl:e.querySelector('.cards'),badge:e.querySelector('.badge'),tag:e.querySelector('.tag'),spot:e.querySelector('.spot'),sMain:e.querySelector('.stk.main'),sDbl:e.querySelector('.stk.dbl'),sPay:e.querySelector('.stk.pay'),amtEl:e.querySelector('.amt')});
+ e.innerHTML='<div class="cw"><div class="cards"></div><div class="badge"></div><div class="tag"></div></div><div class="spot"><div class="stk pay"></div><div class="stk main"></div><div class="stk dbl"></div><span class="amt"></span></div><div class="plate free"><span class="pav"></span><b>Libre</b></div>';
+ Object.assign(h,{el:e,cardsEl:e.querySelector('.cards'),badge:e.querySelector('.badge'),tag:e.querySelector('.tag'),spot:e.querySelector('.spot'),plate:e.querySelector('.plate'),sMain:e.querySelector('.stk.main'),sDbl:e.querySelector('.stk.dbl'),sPay:e.querySelector('.stk.pay'),amtEl:e.querySelector('.amt')});
  return e;
 }
 function chipsOn(h,main,dbl,pay){setStk(h.sMain,main);setStk(h.sDbl,dbl||0);setStk(h.sPay,pay||0);h.amtEl.textContent=main+(dbl||0)?fmt(main+(dbl||0)):''}
 function seatEmpty(){
  if(R.bet){S.bal+=R.bet;R.bet=0;showBal()}
- const seat=$('#seat'),n=S.opt.seats||1;seat.innerHTML='';seat.className='zone seat n'+n+(n>1?' pick':'');R.seats=[];
- for(let i=0;i<n;i++){const h={cards:[],bet:0,seat:i};seat.appendChild(handDom(h));h.spot.dataset.seat=i;R.seats.push(h);chipsOn(h,0)}
- R.sel=Math.min(R.sel||0,n-1);markSel();
+ const seat=$('#seat'),n=4;seat.innerHTML='';seat.className='zone seat n4 pick arc';R.seats=[];
+ for(let i=0;i<n;i++){const h={cards:[],bet:0,seat:i};seat.appendChild(handDom(h));h.el.dataset.s=i;h.spot.dataset.seat=i;R.seats.push(h);chipsOn(h,0)}
+ if(!R.selOk){R.sel=1;R.selOk=1}R.sel=Math.min(R.sel||0,n-1);markSel();plateUpd();
 }
+const CHAIR='<svg viewBox="0 0 24 24"><path d="M7 11V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V11M5 11h14v5H5zM7 16v4M17 16v4"/></svg>';
+/* plaques des joueurs sous chaque place : toi, ou « Libre » (les autres joueurs viendront s'y asseoir) */
+function plateUpd(){const me=$('#mPav')?$('#mPav').innerHTML:'',nm=esc(nickOf()||'Toi');
+ R.seats.forEach(h=>{if(!h.plate)return;const mine=h.bet>0||R.hands.includes(h);h.plate.classList.toggle('me',mine);h.plate.classList.toggle('free',!mine);
+  const k=mine?'me':'free';if(h.plate.dataset.k===k)return;h.plate.dataset.k=k;h.plate.innerHTML=mine?`<span class="pav">${me}</span><b>${nm}</b>`:`<span class="pav">${CHAIR}</span><b>Libre</b>`})}
 function markSel(){R.seats.forEach((h,i)=>h.spot.classList.toggle('sel',R.seats.length>1&&R.phase==='bet'&&!TRN&&i===R.sel))}
 function refundBets(){if(!R.bet)return;S.bal+=R.bet;R.bet=0;R.seats.forEach(h=>{h.bet=0;chipsOn(h,0)});showBal();setCtl()}
 function setSeats(n){n=clamp(n|0,1,3);if(n===S.opt.seats)return;if(busy||R.phase!=='bet'){toast('Termine la main en cours','Tu pourras changer juste après','tip');return}refundBets();S.opt.seats=n;if(!R.dirty)seatEmpty();setCtl();save()}
@@ -2189,7 +2215,7 @@ async function deal(){
  busy=true;R.phase='deal';markSel();setCtl();
  if(R.cutOut)await reshuffle();
  const seat=$('#seat'),out=R.seats.filter(h=>!h.bet);
- if(out.length)flipAll(seat,()=>{out.forEach(h=>h.el.remove());seat.className='zone seat n'+act.length});
+ out.forEach(h=>h.el.classList.add('idle'));
  for(const h of act)Object.assign(h,{cards:[],base:h.bet,split:false,aces:false,done:false,dbl:false,bust:false,res:'',pay:0});
  if(!TRN){S.last=R.bet;S.lb=R.seats.map(h=>h.bet)}
  R.start=S.bal+R.bet;R.devs=[];R.side=null;R.sbRes=null;R.hands=act.slice();R.nAct=act.length;R.bet=0;R.act=0;R.dealer=[];R.ins=0;R.insPay=0;R.hole=null;R.holeUp=false;R.dirty=true;
@@ -2237,7 +2263,7 @@ async function bust(h){h.bust=true;h.res='lose';h.pay=0;showTag(h);await wait(30
 async function split(h){
  S.bal-=h.bet;save();showBal();
  const c=h.cards.pop(),nh={cards:[c],bet:h.bet,base:h.bet,split:true,aces:c.r==='A',done:false,dbl:false,bust:false,res:'',pay:0};
- h.split=true;h.aces=nh.aces;R.hands.splice(R.act+1,0,nh);handDom(nh);
+ h.split=true;h.aces=nh.aces;R.hands.splice(R.act+1,0,nh);handDom(nh);nh.el.classList.add('sp');
  const seat=$('#seat'),node=h.cardsEl.lastElementChild;
  flipAll(seat,()=>{h.el.after(nh.el);nh.cardsEl.appendChild(node);seat.className='zone seat n'+Math.min(4,seat.children.length);R.hands.forEach(lay)});
  updBadge(h);updBadge(nh);markActive();
@@ -2344,6 +2370,7 @@ async function addChip(v,btn){
  if(busy||R.phase!=='bet'||TRN)return;
  if(R.dirty){busy=true;setCtl();await sweep();busy=false;btn=document.querySelector(`#ctl [data-v="${v}"]`)||btn}
  const t=T(),h=R.seats[R.sel];if(!h||v>S.bal||h.bet+v>t.max)return setCtl();
+ if(!h.bet&&R.seats.filter(x=>x.bet>0).length>=3){toast('3 places au plus','Les autres places sont gardées pour les autres joueurs','tip');return setCtl()}
  const r=btn.getBoundingClientRect();h.bet+=v;R.bet+=v;S.bal-=v;SFX.chip();showBal();setCtl();
  await fly(r,h.sMain,v);if(R.seats.includes(h))chipsOn(h,h.bet);
 }
@@ -2373,7 +2400,7 @@ async function sideBets(act){
 }
 function clearBet(){if(busy||!R.bet)return;const bank=$('.bank');R.seats.forEach(h=>{if(h.bet){flyAmount(h.spot,bank,h.bet);h.bet=0;chipsOn(h,0)}});S.bal+=R.bet;R.bet=0;setTimeout(showBal,D(500));setCtl()}
 /* rejouer les mêmes mises, place par place */
-function rebet(m=1){const t=T(),n=R.seats.length,lb=((S.lb&&S.lb.length===n&&S.lb.some(v=>v>0))?S.lb.map(v=>Math.min(v,t.max)):[Math.min(S.last,t.max),0,0].slice(0,n)).map(v=>v*m);const ok=lb.every(v=>!v||(v>=t.min&&v<=t.max))&&lb.some(v=>v>0);const tot=lb.reduce((a,b)=>a+b,0);return ok&&tot<=S.bal?{lb,tot}:null}
+function rebet(m=1){const t=T(),n=R.seats.length,lb=((S.lb&&S.lb.length===n&&S.lb.some(v=>v>0))?S.lb.map(v=>Math.min(v,t.max)):R.seats.map((_,i)=>i===R.sel?Math.min(S.last,t.max):0)).map(v=>v*m);const ok=lb.every(v=>!v||(v>=t.min&&v<=t.max))&&lb.some(v=>v>0);const tot=lb.reduce((a,b)=>a+b,0);return ok&&tot<=S.bal?{lb,tot}:null}
 async function replay(m=1){
  if(busy||R.phase!=='bet'||TRN)return;let rb=rebet(m);if(!rb)return;
  busy=true;setCtl();if(R.dirty)await sweep();rb=rebet(m);if(!rb){busy=false;return setCtl()}
@@ -2410,7 +2437,7 @@ async function tDeal(){
 
 /* ---------- commandes ---------- */
 function signUpd(){const t=T(),e=$('#sign'),nb=n=>fmt(n).replace(/\u202f/g,'\u00a0'),h=`<span>${t.vip?VIPS[t.vip].n:'Mises'}</span>${nb(t.min)} – ${nb(t.max)}`;if(e&&e.innerHTML!==h)e.innerHTML=h}
-function setCtl(){signUpd();vipCheck();
+function setCtl(){signUpd();vipCheck();plateUpd();
  const c=$('#ctl'),t=T(),sbOn=!TRN&&S.opt.side&&RU.dk>=6;c.classList.toggle('sbon',sbOn);
  if(R.phase==='bet'){
   if(TRN&&R.cAsk&&S.opt.cnt===2){c.innerHTML=`<p class="q">Quel est le compte courant ?</p><div class="row"><button class="btn" data-a="cm" aria-label="Moins un">−</button><div class="cval" id="cval">${sgn(R.cGuess||0)}</div><button class="btn" data-a="cp" aria-label="Plus un">+</button></div><div class="row"><button class="btn pri" data-a="cok">Valider</button></div>`;return}
@@ -2645,7 +2672,7 @@ function openRules(){
  <li><b>Assurance</b> : quand le croupier montre un As, tu peux miser la moitié de ta mise. Elle est payée 2 contre 1 s’il a blackjack.</li></ul>
  <p><b>Le croupier</b> : il tire chaque carte d’un sabot de ${RU.dk} paquet${RU.dk>1?'s':''} et te la donne face visible. ${RU.eu?'Règles européennes : il ne prend qu’une carte au début et tire la seconde après toi. S’il a blackjack, tu perds toutes tes mises, y compris celles doublées ou séparées. Il reste sur tous les 17.':'Règles américaines : il se donne une carte cachée. Avec un As ou une figure visible, il soulève le coin de sa carte cachée pour vérifier s’il a blackjack. Il tire jusqu’à 16, et tire aussi sur un 17 souple (un 17 où l’As compte 11, comme As + 6). Il reste sur les autres 17.'} Tu peux changer ces règles dans les options.</p>
  <p><b>Le sabot</b> : quand la carte de coupe rouge sort, c’est la dernière main. Le croupier remélange et brûle la première carte. Doubler après une séparation est autorisé.</p>
- <p><b>Plusieurs places</b> : tu peux jouer 1, 2 ou 3 mains à la fois. Touche une place pour la choisir, puis mise dessus. Elles sont jouées de gauche à droite. Il peut y avoir 4 mains au plus sur la table, séparations comprises.</p>
+ <p><b>Les places</b> : la table a 4 places. Touche une place pour la choisir, puis mise dessus : tu peux jouer jusqu’à 3 places à la fois. Elles sont jouées de gauche à droite. Les places libres accueilleront bientôt d’autres joueurs.</p>
 
  <p><b>Équité</b> : les règles sont un peu plus dures qu’un vrai casino : blackjack payé 6 contre 5, roulette sans la partage, machines à sous qui rendent 90 %. Même en suivant toujours le conseil, le casino garde environ ${edgeTxt()} de ce que tu mises au blackjack, contre 0,5 à 0,7 % dans un vrai casino. Sur quelques mains tu peux gagner gros, mais sur la durée le casino reprend un peu. Les succès rapportent de petits bonus, pas de quoi faire fortune.</p>
  <p><b>Paris annexes</b> (à activer dans les options, avec 6 ou 8 paquets) : ils se jouent à côté de ta mise et se règlent dès la distribution. <i>Paires parfaites</i> : tes deux premières cartes font une paire. Mixte paie 6 contre 1, de même couleur 12 contre 1, parfaite (même enseigne) 25 contre 1. <i>21+3</i> : tes deux cartes et la carte visible du croupier. Couleur 5 contre 1, suite 10 contre 1, brelan 30 contre 1, quinte flush 40 contre 1, brelan assorti 100 contre 1. Ils rapportent gros mais rarement : le casino y garde environ 6 % (paires) et 4,6 % (21+3) avec 6 paquets, bien plus qu’au blackjack.</p>
@@ -3627,6 +3654,7 @@ function slBuild(){
 }
 function slCtl(){
  const M=SLOTS[SL.m],P=slP(),bet=slBet(),fs=SL.fsOn(),lock=SL.busy||fs;
+ {const lb=(fs?P.fs.bet:bet)/M.lines.length,top=M.reels===3?M.pay.S:M.pay.W[5],e=$('#slJp');if(e)e.textContent=fmt(Math.floor(top*lb*(fs?2:1)))}
  $('#slBet').textContent=fmt(fs?P.fs.bet:bet);
  $('#slBetL').textContent=fs?'Tours gratuits':`Mise · ${fmt(bet/M.lines.length)}/ligne`;
  $('#slMinus').disabled=lock||P.b[SL.m]<=0;
@@ -4297,6 +4325,55 @@ PZ.h0=S.st.h;PZ.b0=S.bal;newsCheck();
 .rz:active{background:rgba(246,227,161,.35)}
 .rz.win{background:rgba(246,227,161,.55);box-shadow:0 0 10px rgba(246,227,161,.8)}
 .rz .rchip{min-width:18px;height:18px;font-size:9px}
+</style>
+<style>
+/* =================== machines à sous : look de vraie machine de casino =================== */
+.cab,.cab.cl,.cab.jw{position:relative}
+.slots .cab.cl{--cb:linear-gradient(170deg,#4a0c14,#22050a 45%,#0e0204)}
+.slots .cab.jw{--cb:linear-gradient(170deg,#2c1650,#140a26 45%,#07040e)}
+.slots .cab{box-shadow:inset 0 1px 0 rgba(246,227,161,.25),inset 0 0 40px rgba(0,0,0,.6),0 24px 40px rgba(0,0,0,.65)}
+/* fronton lumineux avec ampoules qui clignotent */
+.slots .marq{position:relative;margin:-2px -2px 8px;padding:16px 14px 10px;border-radius:44% 44% 10px 10px / 30px 30px 10px 10px;overflow:hidden;
+ background:radial-gradient(120% 120% at 50% 0,var(--mq1,#7a1420),var(--mq2,#22050a) 70%);box-shadow:inset 0 0 0 2px #d9b45c,inset 0 0 0 4px #1a0d02,inset 0 0 0 5px rgba(246,227,161,.5),inset 0 -10px 24px rgba(0,0,0,.5)}
+.slots .cab.jw .marq{--mq1:#4b2a8a;--mq2:#140a26}
+.slots .marq::before,.slots .marq::after{content:"";position:absolute;inset:6px;pointer-events:none;border-radius:inherit;padding:5px;
+ background:radial-gradient(circle,#fff8dc 0 1.6px,rgba(255,200,90,.85) 2.4px,rgba(255,170,40,.25) 3.6px,transparent 4.2px) 0 0/12px 12px;
+ -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:bulb 1s steps(1) infinite}
+.slots .marq::after{background-position:6px 6px;animation-delay:-.5s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.25}}
+.slots .cab.won .marq::before,.slots .cab.won .marq::after{animation-duration:.24s}
+.slots .marq .lights{display:none}
+.slots .marq b{font-size:clamp(20px,6vw,28px);letter-spacing:.12em;filter:drop-shadow(0 0 8px rgba(255,200,80,.55)) drop-shadow(0 2px 0 #3a2404)}
+.slots .marq small{color:rgba(255,232,190,.75)}
+.jpot{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:3px 10px;background:#070302;border:1px solid rgba(246,227,161,.45);box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 12px rgba(255,170,40,.18)}
+.jpot span{font-size:9.5px;font-weight:800;letter-spacing:.24em;color:#ff7a5a}
+.jpot b{font-family:'Courier New',monospace;font-size:17px!important;letter-spacing:.06em!important;color:#ffb547!important;background:none!important;-webkit-text-fill-color:#ffb547!important;filter:none!important;text-shadow:0 0 8px rgba(255,150,30,.8)}
+/* bandes lumineuses sur les côtés */
+.cside{position:absolute;top:16%;bottom:24%;width:5px;border-radius:3px;z-index:3;pointer-events:none;
+ background:linear-gradient(#fff3c4,#d9b45c 20%,rgba(217,180,92,.15) 40%,rgba(217,180,92,.15) 60%,#d9b45c 80%,#fff3c4) 0 0/100% 200%;box-shadow:0 0 10px rgba(255,200,90,.6);animation:strip 2.4s linear infinite}
+.cside.l{left:-6px}.cside.r{right:-6px}
+@keyframes strip{to{background-position:0 200%}}
+.slots .cab.won .cside{animation-duration:.6s}
+/* fenêtre des rouleaux : bord chromé, verre bombé, rouleaux cylindriques */
+.slots .rwin{clip-path:none;border-radius:10px;padding:8px;background:#030303;box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #c9ced6,0 0 0 5px #6b7078,0 0 0 7px #17171a,inset 0 8px 16px rgba(0,0,0,.9)}
+.slots .rwin::before{display:none}
+.slots .reels::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.08) 20%,transparent 34%,transparent 66%,rgba(0,0,0,.08) 80%,rgba(0,0,0,.72))}
+.slots .rwin::after{z-index:6;border-radius:10px;background:linear-gradient(170deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 30%,transparent 45%),linear-gradient(90deg,transparent 3%,rgba(255,255,255,.05) 6%,transparent 12%)}
+/* écran à LED */
+.slots .lcd{border-image:none!important;border:1px solid rgba(246,227,161,.35);border-radius:6px;background:#060302;background-image:radial-gradient(rgba(255,170,40,.09) 1px,transparent 1.3px);background-size:4px 4px;box-shadow:inset 0 3px 10px rgba(0,0,0,.95)}
+.slots .lcd span{color:#ffb547;text-shadow:0 0 6px rgba(255,150,30,.55);font-weight:800}
+.slots .lcd b{font-family:'Courier New',monospace;letter-spacing:.04em;color:#ffcf6a;text-shadow:0 0 10px rgba(255,170,40,.8)}
+/* pupitre : métal brossé, boutons lumineux */
+.slots .console{background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(#2a2a2f,#0f0f12);border-top:1px solid rgba(246,227,161,.4);box-shadow:inset 0 10px 18px rgba(0,0,0,.45)}
+.slots .console .betbox .btn{background:radial-gradient(circle at 50% 30%,#d8ecff,#4aa3ff 45%,#174a8a);color:#04162e;border:1px solid #9cd0ff;box-shadow:0 0 10px rgba(74,163,255,.45),inset 0 1px 0 #fff,0 3px 0 #0b2a52}
+.slots .console #slAuto{background:radial-gradient(circle at 50% 30%,#fff1c9,#ffb547 50%,#9a5a08);color:#2a1503;border:1px solid #ffd58a;box-shadow:0 0 10px rgba(255,170,40,.4),inset 0 1px 0 #fff,0 3px 0 #5a3204}
+.slots .console #slAuto small{color:rgba(42,21,3,.75)}
+.slots:not(.busy) .console #slSpin:not(:disabled){animation:spinglow 1.8s ease-in-out infinite}
+@keyframes spinglow{50%{box-shadow:0 0 0 3px #2a2a2e,0 0 0 5px #8a6a24,0 6px 0 2px #4a3208,0 0 30px 8px rgba(255,200,80,.55)}}
+/* bac à pièces */
+.slots .cfoot{position:relative;height:30px;width:calc(100% - 26px);margin-top:0;clip-path:none;border-radius:0 0 14px 14px;background:linear-gradient(#0a0a0b,#1c1c20 60%,#2c2c31);box-shadow:inset 0 8px 12px rgba(0,0,0,.9),0 0 0 2px #6b7078,0 0 0 3px #17171a,0 10px 18px rgba(0,0,0,.6)}
+.slots .cfoot::before{left:0;right:0;top:auto;bottom:3px;height:20px;background:radial-gradient(ellipse 9px 4px at 38% 72%,#fff3c4,#d9a53c 55%,#7a5418 90%,transparent 100%),radial-gradient(ellipse 9px 4px at 45% 58%,#fff3c4,#d9a53c 55%,#7a5418 90%,transparent 100%),radial-gradient(ellipse 9px 4px at 52% 75%,#fff3c4,#d9a53c 55%,#7a5418 90%,transparent 100%),radial-gradient(ellipse 9px 4px at 60% 62%,#fff3c4,#d9a53c 55%,#7a5418 90%,transparent 100%),radial-gradient(ellipse 9px 4px at 48% 45%,#fff3c4,#d9a53c 55%,#7a5418 90%,transparent 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+.slots .cab{overflow:visible}
 </style>
 </body>
 </html>
