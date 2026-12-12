@@ -1758,7 +1758,7 @@ const prof=()=>(TRN||TOUR)?REAL:S;
 
 /* ---------- sauvegarde (appareil + compte) ---------- */
 let ref=null,wr=false,pend=null,cloud=false;
-function snap(){const P=prof(),d=JSON.parse(JSON.stringify(P));d.bal=(TRN||TOUR)?P.bal:((R.phase==='bet'||!R.start)?P.bal+R.bet:R.start);return d}
+function snap(){const P=prof(),d=JSON.parse(JSON.stringify(P));d.bal=(TRN||TOUR)?P.bal:P.bal+(R.phase==='bet'?R.bet:0);return d}
 try{const hot=window.claude&&window.claude.hot;if(hot&&typeof hot.snapshot==='function')hot.snapshot(()=>snap())}catch(e){}
 function save(){prof().t=Date.now();const d=snap();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}push(d)}
 function push(d){if(!ref)return;pend=d;if(!wr)flush()}
@@ -2130,8 +2130,8 @@ function record(a,adv,h){
  const st=S.st,ok=a===adv;st.dec++;
  if(!ok){if(h){const P=prof(),k=sitKey(h);P.errs[k]=(P.errs[k]||0)+1}if(!TRN)R.devs.push({t:h?explain(h,adv).split(' : ')[0]:'Assurance',a,b:adv})}
  if(ok){st.good++;st.grun++;st.bgood=Math.max(st.bgood,st.grun);dcAdd(TRN?'trgood':'good')}
- if(TRN&&h){const k=sitKey(h)[0],t=REAL.tr;if(k==='H'){t.ht++;if(ok)t.hg++}else if(k==='S'){t.sn++;if(ok)t.sg++}else{t.pn++;if(ok)t.pg++}}
  else{st.grun=0;if(S.opt.warn&&!TRN)toast('Le meilleur coup était : '+NAMES[adv],'Tu as choisi : '+NAMES[a],'tip')}
+ if(TRN&&h){const k=sitKey(h)[0],t=REAL.tr;if(k==='H'){t.ht++;if(ok)t.hg++}else if(k==='S'){t.sn++;if(ok)t.sg++}else{t.pn++;if(ok)t.pg++}}
  if(TRN){const t=REAL.tr;t.dec++;R.tses.dec++;if(ok){t.good++;t.run++;R.tses.good++;t.best=Math.max(t.best,t.run)}else t.run=0;feedback(ok,adv,h);showBal()}
 }
 /* entraînement : la correction et son explication */
@@ -2159,6 +2159,7 @@ async function deal(){
  R.start=S.bal+R.bet;R.devs=[];R.side=null;R.sbRes=null;R.hands=act.slice();R.nAct=act.length;R.bet=0;R.act=0;R.dealer=[];R.ins=0;R.insPay=0;R.hole=null;R.holeUp=false;R.dirty=true;
  if(!TRN&&S.opt.side&&RU.dk>=6){const sb=S.opt.sb,per=(sb.pp||0)+(sb.t3||0),cost=per*act.length;
   if(per>0){if(S.bal>=cost){S.bal-=cost;R.side={pp:sb.pp||0,t3:sb.t3||0,cost};S.st.sb+=cost;showBal();flyAmount($('.bank'),$('#rack'),cost)}else toast('Pas assez pour les paris annexes','Ils ne sont pas joués cette main','tip')}}
+ save();
  if(R.rig){if(shoe.length>30)rigDeal(act.length,R.rig);R.rig=null}
  banner('Rien ne va plus',1000);await wait(300);
  for(const h of act)await pCard(h);
@@ -2193,12 +2194,12 @@ async function act(a){
  record(a,advice(h),h);busy=true;R.phase='wait';setCtl();
  if(a==='S')return next();
  if(a==='H'){await pCard(h);const s=score(h.cards).t;if(s>21)return bust(h);if(s===21){await wait(300);return next()}R.phase='play';busy=false;return setCtl()}
- if(a==='D'){h.d11=score(h.cards).t===11;S.bal-=h.bet;showBal();await flyAmount($('.bank'),h.sDbl,h.bet);h.bet*=2;h.dbl=true;chipsOn(h,h.base,h.base);await pCard(h);if(score(h.cards).t>21)return bust(h);await wait(350);return next()}
+ if(a==='D'){h.d11=score(h.cards).t===11;S.bal-=h.bet;save();showBal();await flyAmount($('.bank'),h.sDbl,h.bet);h.bet*=2;h.dbl=true;chipsOn(h,h.base,h.base);await pCard(h);if(score(h.cards).t>21)return bust(h);await wait(350);return next()}
  if(a==='P')return split(h);
 }
 async function bust(h){h.bust=true;h.res='lose';h.pay=0;showTag(h);await wait(300);await flyAmount(h.spot,$('#rack'),h.bet);chipsOn(h,0);await wait(250);return next()}
 async function split(h){
- S.bal-=h.bet;showBal();
+ S.bal-=h.bet;save();showBal();
  const c=h.cards.pop(),nh={cards:[c],bet:h.bet,base:h.bet,split:true,aces:c.r==='A',done:false,dbl:false,bust:false,res:'',pay:0};
  h.split=true;h.aces=nh.aces;R.hands.splice(R.act+1,0,nh);handDom(nh);
  const seat=$('#seat'),node=h.cardsEl.lastElementChild;
@@ -2880,7 +2881,7 @@ function vpGo(){
  if(P.bal<Math.min(VPB[0],TABLE.min)&&P.bal<SLMIN)setTimeout(gameOver,900);
 }
 function openVP(){
- exitTrain();if(TOUR)return;VP.ph='bet';VP.hand=[];VP.res=-1;VP.tip='';if(VP.bet>S.bal)VP.bet=VPB[0];
+ exitTrain();if(TOUR)return;if(VP.ph!=='draw'){VP.ph='bet';VP.hand=[];VP.res=-1;VP.tip='';if(VP.bet>S.bal)VP.bet=VPB[0]}
  openSheet('Poker 5 cartes',`<button class="vphelp" id="vpHelp">Règles</button><div id="vpBox"></div><p class="save">Une paire de valets ou mieux pour gagner. Les gains du tableau sont calculés pour ta mise.</p>`);
  vpRender();$('#vpHelp').onclick=()=>{openModes('Poker 5 cartes');const x=$('#shB');if(x){const b=document.createElement('div');b.className='stack-btns';b.innerHTML='<button class="btn pri" id="vpBack">Retour au poker</button>';x.appendChild(b);$('#vpBack').onclick=openVP}};
 }
