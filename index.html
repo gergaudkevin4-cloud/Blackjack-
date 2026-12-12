@@ -64,7 +64,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 <body>
 <div id="splash" aria-hidden="true"><style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 40%,#2a2c33,#060607 70%);animation:spOut .55s ease 1.15s forwards}#splash>div{text-align:center;animation:spIn .8s cubic-bezier(.2,.7,.3,1) both}#splash b{display:block;font:700 clamp(44px,13vw,76px)/1 Cinzel,Georgia,serif;letter-spacing:.04em;background:linear-gradient(100deg,#b8912e 20%,#fff2b8 45%,#e2b84f 55%,#8a6418 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spShine 1.6s ease .2s both}#splash span{display:block;margin-top:10px;font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.42em;text-transform:uppercase;color:#aab0ba}#splash i{display:block;width:120px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#e9cf7a,transparent)}@keyframes spIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}@keyframes spShine{from{background-position:100% 0}to{background-position:0 0}}@keyframes spOut{to{opacity:0;visibility:hidden}}</style><div><b>Royal 21</b><span>Salon privé</span><i></i></div></div>
 <div id="rot" role="alert" aria-live="polite"><style>#rot{display:none}@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:flex;position:fixed;inset:0;z-index:100000;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(80% 70% at 50% 45%,#2a2c33,#060607 72%);text-align:center;padding:24px}#rot svg{width:64px;height:64px;animation:rotT 2.4s ease-in-out infinite}#rot b{font:700 24px/1.1 Cinzel,Georgia,serif;color:#e9cf7a;letter-spacing:.03em}#rot span{font:600 14px/1.4 Manrope,system-ui,sans-serif;color:#aab0ba}@keyframes rotT{0%,25%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}}</style><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#e9cf7a" stroke-width="3"/><circle cx="32" cy="50" r="2.5" fill="#e9cf7a"/></svg><b>Tourne ton téléphone</b><span>Royal 21 se joue en vertical</span></div>
-<div id="age" hidden><style>#age{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(80% 60% at 50% 35%,#24262c,#060607 72%);overflow:auto}#age[hidden]{display:none}#age .ag{width:min(100%,360px);text-align:center}#age h1{margin:0;font:700 40px/1 Cinzel,Georgia,serif;letter-spacing:.04em;color:#e9cf7a}#age h2{margin:10px 0 22px;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:#aab0ba}#age ul{list-style:none;margin:0 0 24px;padding:0;text-align:left;display:grid;gap:14px}#age li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#d9dde3}#age li b{color:#fff}#age li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(233,207,122,.5);color:#e9cf7a;font:800 11px/1 Manrope,system-ui,sans-serif;font-style:normal}#age .btn{width:100%;flex:none}#age .agno{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;background:none;border:0;color:#aab0ba;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px}#age .aghelp{margin:18px 0 0;font-size:12px;line-height:1.5;color:#8d939c}#age .aghelp a{color:#c9ced6}</style><div class="ag" id="agIn"><h1>Royal 21</h1><h2>Avant de jouer</h2><ul><li><i>0 €</i><span><b>Jeu gratuit, sans argent réel.</b> Les jetons et les billets n’ont aucune valeur : rien à gagner, rien à payer.</span></li><li><i>18+</i><span><b>Réservé aux 18 ans et plus</b>, comme les jeux de casino.</span></li><li><i>✓</i><span>Ta partie reste sur ton téléphone : rien n’est envoyé ni revendu.</span></li></ul><button class="btn pri" id="agOk">J’ai 18 ans ou plus · Jouer</button><button class="agno" id="agNo">J’ai moins de 18 ans</button><p class="aghelp">Les jeux d’argent réels peuvent créer une dépendance. Besoin d’aide ? <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">Joueurs Info Service</a> · 09 74 75 13 13 (appel non surtaxé).<br>Informations légales et confidentialité : menu › Options.</p></div></div>
+<div id="age" hidden><style>#age{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(80% 60% at 50% 35%,#24262c,#060607 72%);overflow:auto}#age[hidden]{display:none}#age .ag{width:min(100%,360px);text-align:center}#age h1{margin:0;font:700 40px/1 Cinzel,Georgia,serif;letter-spacing:.04em;color:#e9cf7a}#age h2{margin:10px 0 22px;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:#aab0ba}#age ul{list-style:none;margin:0 0 24px;padding:0;text-align:left;display:grid;gap:14px}#age li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#d9dde3}#age li b{color:#fff}#age li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(233,207,122,.5);color:#e9cf7a;font:800 11px/1 Manrope,system-ui,sans-serif;font-style:normal}#age .btn{width:100%;flex:none}#age .agno{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;background:none;border:0;color:#aab0ba;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px}#age .aghelp{margin:18px 0 0;font-size:12px;line-height:1.5;color:#8d939c}#age .aghelp a{color:#c9ced6}</style><div class="ag" id="agIn"><h1>Royal 21</h1><h2>Avant de jouer</h2><ul><li><i>0 €</i><span><b>Jeu gratuit, sans argent réel.</b> Les coins et les billets n’ont aucune valeur : rien à gagner, rien à payer.</span></li><li><i>18+</i><span><b>Réservé aux 18 ans et plus</b>, comme les jeux de casino.</span></li><li><i>✓</i><span>Ta partie reste sur ton téléphone : rien n’est envoyé ni revendu.</span></li></ul><button class="btn pri" id="agOk">J’ai 18 ans ou plus · Jouer</button><button class="agno" id="agNo">J’ai moins de 18 ans</button><p class="aghelp">Les jeux d’argent réels peuvent créer une dépendance. Besoin d’aide ? <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">Joueurs Info Service</a> · 09 74 75 13 13 (appel non surtaxé).<br>Informations légales et confidentialité : menu › Options.</p></div></div>
 <script>(function(){var K='royal21-age',g=document.getElementById('age');try{if(localStorage.getItem(K))return}catch(e){}g.hidden=false;document.getElementById('agOk').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}g.hidden=true};document.getElementById('agNo').onclick=function(){document.getElementById('agIn').innerHTML='<h1>Royal 21</h1><h2>À bientôt</h2><p style="color:#d9dde3;font-size:15px;line-height:1.5">Royal 21 est réservé aux adultes. Tu pourras y jouer à tes 18 ans.</p>'}})();</script>
 <script>try{if(screen.orientation&&screen.orientation.lock&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))screen.orientation.lock('portrait').catch(function(){})}catch(e){}</script>
 <script>setTimeout(function(){var e=document.getElementById('splash');if(e)e.remove()},1900)</script>
@@ -83,7 +83,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 </style>
 <header class="top">
   <button class="ib" id="bMenu" aria-label="Menu principal"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="bank" aria-label="Tes jetons"><span id="bankIc"></span><b id="bal">1 000</b></div>
+  <div class="bank" aria-label="Tes coins"><span id="bankIc"></span><b id="bal">1 000</b></div>
   <nav class="icons">
     <button class="ib" id="bChat" aria-label="Discussion" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg><i class="cbadge" id="chBadge" hidden></i></button>
     <button class="ib" id="bAch" aria-label="Succès"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></svg></button>
@@ -277,33 +277,107 @@ body.trn .bank{border-color:#8fd3ff;color:#bfe6ff;font-size:14px}
 .bank{max-width:100%;overflow:hidden}.bank b{overflow:hidden;text-overflow:ellipsis}
 .seat.n3 .tag,.seat.n4 .tag{font-size:11.5px;padding:3px 7px}
 </style>
-<section class="menu" id="menu" aria-label="Menu principal">
+<style>
+/* =========================== ACCUEIL « PLATEAU » =========================== */
+.menu.hub{display:block!important;padding:0!important;gap:0!important;grid-template-columns:none!important;grid-template-areas:none!important;overflow:hidden}
+.menu.hub>.hscroll{position:absolute;inset:0 0 calc(62px + env(safe-area-inset-bottom)) 0;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 16px 18px;-webkit-overflow-scrolling:touch}
+.hscroll>*{width:min(100%,440px);margin-left:auto;margin-right:auto}
+.hub .mtitle h1{font-size:clamp(30px,8.5vw,40px)!important}
+.hub .mtitle p{margin-top:4px;font-size:10.5px;letter-spacing:.38em;text-transform:uppercase}
+.hub .mtitle p::before,.hub .mtitle p::after{content:"◆";font-size:7px;margin:0 10px;color:#d9b45f;vertical-align:2px}
+.hrow{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hub .mpro{margin:0;height:46px;padding:0 14px 0 6px;max-width:58%;background:rgba(10,10,12,.55)}
+.hpn{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+.hpn b{font-size:14.5px;color:#eef0f3;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hpn small{font-size:11px;color:var(--dim)}
+.hcoin{margin-left:auto;display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 7px;border-radius:999px;border:1px solid rgba(226,230,236,.22);background:rgba(10,10,12,.55)}
+.hcoin .ic{width:32px;height:32px}.hcoin .ic svg{display:block;width:100%;height:100%}
+.hcoin b{font-size:19px;font-weight:800;color:#f2f4f7;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hub .mlvl{width:min(100%,440px);margin-top:10px}
+.hrk{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;flex:none;max-width:40%}
+.hrk small{font-size:11px;color:var(--dim)}.hrk b{font-family:Cinzel,Georgia,serif;font-size:13.5px;color:#f2d68e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hub .mwe{margin-top:12px}
+.hgift{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:58px;margin-top:12px;padding:0 10px 0 14px;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(90deg,#2a2210,#15110a 75%);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.hgift::after,.gt::after{content:"";position:absolute;inset:0;pointer-events:none;border:10px solid transparent;border-image:var(--fr) 10 / 10px stretch}
+.hgift{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23d9b45f' stroke-opacity='.75'/%3E%3C/svg%3E")}
+.hgift svg{width:30px;height:30px;flex:none}
+.hgift b{display:block;font-family:Cinzel,Georgia,serif;font-size:15px;color:#f2d68e;line-height:1.15}.hgift small{display:block;font-size:12px;color:rgba(242,214,142,.78)}
+.hgift i{margin-left:auto;flex:none;font-style:normal;display:grid;place-items:center;height:36px;padding:0 16px;font-weight:800;font-size:14px;color:#1a1306;background:linear-gradient(180deg,#f2d68e,#c99a3e);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.hgift.off i{background:rgba(255,255,255,.08);color:var(--dim)}.hgift.off b{color:#d8dce2}.hgift.off small{color:var(--dim)}.hgift.off{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e6e9ee' stroke-opacity='.25'/%3E%3C/svg%3E");background:rgba(255,255,255,.035)}.hgift.off svg{opacity:.45;filter:grayscale(1)}
+.hgift:active,.gt:active{filter:brightness(1.25)}
+.hsec{display:flex;align-items:center;gap:12px;margin-top:20px!important;margin-bottom:10px!important;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.24em;color:#e6e9ee;text-transform:uppercase}
+.hsec::before,.hsec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,95,.6))}.hsec::after{background:linear-gradient(90deg,rgba(217,180,95,.6),transparent)}
+.hgames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gt{position:relative;height:150px;padding:12px;overflow:hidden;cursor:pointer;color:#eef0f3;-webkit-user-select:none;user-select:none;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.gt.big{grid-column:1/-1;height:140px;padding:16px}
+.gtx{position:absolute;left:12px;right:8px;bottom:11px;z-index:2}
+.gt.big .gtx{left:16px;top:14px;bottom:auto;right:46%}
+.gtx b{display:block;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px;line-height:1.08;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.gt.big .gtx b{font-size:25px}
+.gtx small{display:block;margin-top:3px;font-size:11.5px;color:var(--dim);line-height:1.3}.gtx small .lk{width:12px;height:12px;vertical-align:-2px;margin-right:3px;fill:none;stroke:currentColor;stroke-width:2}
+.gm{position:absolute;left:16px;bottom:14px;z-index:3;display:flex;gap:6px}
+.gm button{height:30px;padding:0 10px;font:inherit;font-size:12px;font-weight:700;color:#d6f0e2;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);cursor:pointer}
+.gm button:active{background:rgba(103,195,154,.25)}
+.ga{position:absolute;pointer-events:none}
+.ga svg{display:block;width:100%;height:100%}
+.ga .c{position:absolute;filter:drop-shadow(0 6px 9px rgba(0,0,0,.55))}
+.ga .ch{position:absolute;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+.gt-bj{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%2367c39a' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 140% at 85% 50%,#1d5a41 0%,#0d2c20 45%,#07110d 100%)}
+.gt-bj::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 82% 125%,rgba(255,255,255,.05) 0 2deg,transparent 2deg 9deg)}
+.bjart{right:2px;top:6px;width:170px;height:130px}
+.bjart .c{width:66px;height:92px}.bjart .c1{left:14px;top:12px;transform:rotate(-12deg)}.bjart .c2{left:62px;top:4px;transform:rotate(9deg)}
+.bjart .ch{width:40px;height:40px}.bjart .h1{left:104px;top:82px;transform:rotate(-10deg)}.bjart .h2{left:128px;top:72px;transform:rotate(12deg)}
+.gt-sl{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e0b65a' stroke-opacity='.75'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#5a4313,#241a08 55%,#0c0904)}
+.slart{right:0;top:2px;width:122px;height:84px}
+.slart svg{position:absolute;filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+.slart .s0{left:0;top:26px;width:44px;height:44px;transform:rotate(-14deg)}.slart .s1{left:32px;top:0;width:60px;height:60px;transform:rotate(4deg)}.slart .s2{left:80px;top:28px;width:42px;height:42px;transform:rotate(14deg)}
+.gt-rl{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e0606e' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#5c1a22,#26090d 55%,#0d0405)}
+.rlart{right:-30px;top:-26px;width:128px;height:128px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.gt-pk{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23a98ae0' stroke-opacity='.75'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 70% 20%,#3d2363,#180d2a 55%,#08050d)}
+.pkart{left:12px;right:0;top:4px;height:90px}
+.pkart .c{width:46px;height:64px;top:8px}
+.pkart .k0{left:0;transform:rotate(-18deg);top:16px}.pkart .k1{left:26px;transform:rotate(-9deg);top:10px}.pkart .k2{left:52px;top:7px}.pkart .k3{left:78px;transform:rotate(9deg);top:10px}.pkart .k4{left:104px;transform:rotate(18deg);top:16px}
+.gt-soon{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e6e9ee' stroke-opacity='.28'%20stroke-dasharray='3%203'/%3E%3C/svg%3E");background:rgba(255,255,255,.03);cursor:default}
+.gt-soon .gtx{opacity:.6}
+.gsoon{position:absolute;left:12px;top:12px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.2em;color:#d9b45f;border:1px solid rgba(217,180,95,.5);padding:2px 6px}
+.soart{right:12px;top:24px;width:72px;height:72px;opacity:.55}
+.gt.lock .ga{filter:grayscale(.8) brightness(.6)}
+.hub .msave{margin-top:16px}
+.hnav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(180deg,rgba(14,14,17,.94),#08080a);border-top:1px solid rgba(226,230,236,.12)}
+.hnav button{position:relative;flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:#80868f;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
+.hnav svg{width:21px;height:21px;fill:currentColor}
+.hnav button.on{color:#f2d68e}.hnav button.on::before{content:"";position:absolute;top:0;left:50%;width:28px;margin-left:-14px;height:2px;background:#d9b45f}
+.hnav .mdot{position:absolute;top:9px;left:calc(50% + 8px)}
+/* listes des onglets */
+.hl{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.hli{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.04);--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e6e9ee' stroke-opacity='.22'/%3E%3C/svg%3E");clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.hli::after{content:"";position:absolute;inset:0;pointer-events:none;border:10px solid transparent;border-image:var(--fr) 10 / 10px stretch}
+.hli.au{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23d9b45f' stroke-opacity='.75'/%3E%3C/svg%3E");background:linear-gradient(90deg,#2a2210,#15110a 80%)}.hli.au b{color:#f2d68e}
+.hli span{flex:1;min-width:0}.hli b{display:block;font-size:15px}.hli small{display:block;font-size:12px;color:var(--dim)}
+.hli i{font-style:normal;font-size:22px;color:#80868f}
+.hli:active{filter:brightness(1.3)}
+.hli .mdot{position:static;flex:none}
+.hseats{margin:12px 0 2px;width:100%!important}
+.hrkb{text-align:center;padding:6px 0 10px}.hrkb small{display:block;font-size:12px;color:var(--dim)}.hrkb b{display:block;font-family:Cinzel,Georgia,serif;font-size:30px;color:#f2d68e;line-height:1.2}.hrkb span{font-size:12.5px;color:var(--dim)}
+</style>
+<section class="menu hub" id="menu" aria-label="Accueil">
  <div class="mglow" aria-hidden="true"></div>
- <div class="mtitle"><h1>Royal 21</h1><p>Salon privé</p></div>
- <div class="mfan" id="mfan" aria-hidden="true"></div>
- <div class="mbank"><div class="mtop"><button class="mpro" data-m="pro" aria-label="Mon profil"><span class="pav" id="mPav"></span><b id="mNick">Joueur</b><small id="mNickS">Modifier</small></button><button class="mshop" data-m="shop" aria-label="Boutique"><svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5.5" width="21" height="13" rx="1.6"/><circle cx="12" cy="12" r="3.2" fill="#15161a" fill-opacity=".5"/><path d="M5 9.5v5M19 9.5v5" stroke="#15161a" stroke-opacity=".5" stroke-width="1.5"/></svg><b id="mCr">0</b><small>Boutique</small><i class="mdot" id="mDot" hidden></i></button></div><div class="mbrow"><span class="ic" id="mBankIc"></span><div><b id="mBal">1 000 jetons</b><small id="mRank">Débutant · 0 point</small><div class="mnext" id="mNext"><div class="pbar"><i id="mNextBar"></i></div><small id="mNextT"></small></div></div></div><button class="mlvl" data-m="lvl" id="mLvl" aria-label="Ton niveau"><span class="lvb" id="mLvB">1</span><span class="lvt"><span class="lvh"><b id="mLvN">Niveau 1</b><small id="mLvX">0 / 100 XP</small></span><span class="pbar"><i id="mLvBar"></i></span></span></button><button class="mssn" data-m="ssn" id="mSsn"></button></div>
- <div class="wegold mwe" id="mWE" hidden>Week-end doré · récompenses, points et billets ×2</div>
- <div class="mbtns">
-  <button class="btn pri" data-m="play"><b id="mPlay">Jouer</b><small id="mPlaySub">1 000 jetons pour commencer</small></button>
-  <button class="btn sv" data-m="sv"><b><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1.2 3.6 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.8 1.6-4.3 2.4-6.2 1 1.4 1.4 2.6 1.4 4 1.5-1.6 2.2-4.6 1.7-8.4z"/></svg>Mode survie</b><small id="mSvSub">500 jetons · tiens le plus longtemps possible</small></button>
-  <button class="btn" data-m="train"><b>Entraînement</b><small id="mTrainSub">Sans jetons, corrigé</small></button>
-  <button class="btn" data-m="tour"><b>Tournoi</b><small id="mTourSub">30 mains · défi entre amis</small></button>
-  <button class="btn" data-m="slots" id="mSlots"><b>Machines à sous</b><small id="mSlSub">Dès 5 jetons</small></button>
-  <button class="btn" data-m="vp"><b>Poker 5 cartes</b><small>Garde, échange, gagne</small></button>
-  <button class="btn" data-m="rl"><b>Roulette</b><small>Européenne · la partage</small></button>
-  <button class="btn" data-m="dc"><b>Défis et missions</b><small id="mDcSub">3 défis</small></button>
+ <div class="hscroll" id="hScroll">
+  <div class="mtitle"><h1>Royal 21</h1><p>Casino de poche</p></div>
+  <div class="hrow"><button class="mpro" data-m="pro" aria-label="Mon profil"><span class="pav" id="mPav"></span><span class="hpn"><b id="mNick">Joueur</b><small id="mNickS">Profil</small></span></button><div class="hcoin" aria-label="Ton solde"><span class="ic" id="mBankIc"></span><b id="mBal">1 000</b></div></div>
+  <button class="mlvl" data-m="lvl" id="mLvl" aria-label="Ton niveau"><span class="lvb" id="mLvB">1</span><span class="lvt"><span class="lvh"><b id="mLvN">Niveau 1</b><small id="mLvX">0 / 100 XP</small></span><span class="pbar"><i id="mLvBar"></i></span></span><span class="hrk"><small>Rang</small><b id="hRk">Débutant</b></span></button>
+  <div class="wegold mwe" id="mWE" hidden>Week-end doré · récompenses, points et billets ×2</div>
+  <button class="hgift" data-m="cof" id="hCof"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="12" width="22" height="15" fill="#d9b45f"/><rect x="3" y="8" width="24" height="5" fill="#f2d68e"/><rect x="13.5" y="8" width="3" height="19" fill="#6b5020"/><path d="M15 8c-3-6-9-4-6 0M15 8c3-6 9-4 6 0" stroke="#f2d68e" stroke-width="2" fill="none"/></svg><span><b>Coffre du jour</b><small id="hCofS"></small></span><i id="hCofB">Ouvrir</i></button>
+  <h2 class="hsec">Les jeux</h2>
+  <div class="hgames" id="hGames"></div>
+  <p class="msave" id="mSave"></p>
  </div>
- <button class="mhelp" data-m="modes">Comment marchent les modes de jeu ?</button>
- <div class="mseats"><span>Places à la table<small>Joue 1, 2 ou 3 mains à la fois</small></span><div class="seg" id="mSeats"><button data-n="1" aria-label="1 place">1</button><button data-n="2" aria-label="2 places">2</button><button data-n="3" aria-label="3 places">3</button></div></div>
- <div class="mgrid">
-  <button data-m="ach"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></svg>Succès</button>
-  <button data-m="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Stats</button>
-  <button data-m="hist"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 7v5l3 2"/></svg>Historique</button>
-  <button data-m="strat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Stratégie</button>
-  <button data-m="chal"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M2.5 20c.6-3.6 2.8-5.6 5.5-5.6s4.9 2 5.5 5.6M13.8 14.6c.8-.5 1.7-.8 2.7-.8 2.4 0 4.2 1.8 4.8 5"/></svg>Défi ami</button>
-  <button data-m="opt"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Options</button>
- </div>
- <p class="msave" id="mSave"></p>
+ <nav class="hnav" aria-label="Navigation">
+  <button data-tab="games" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>Jeux</button>
+  <button data-tab="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM4 5h3v2a2 2 0 0 1-3-2zM17 5h3a2 2 0 0 1-3 2zM10.5 12h3v4h-3zM8 17h8v3H8z"/></svg>Classement</button>
+  <button data-tab="rew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4zM3 6h18v4H3zM11 6h2v15h-2z"/></svg>Récompenses<i class="mdot" id="hDot" hidden></i></button>
+  <button data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1.5-5 5-7 9-7s7.5 2 9 7z"/></svg>Profil</button>
+ </nav>
+ <div hidden id="mOld"><span id="mRank"></span><div id="mNext"><i id="mNextBar"></i><small id="mNextT"></small></div><b id="mPlay"></b><small id="mPlaySub"></small><small id="mSvSub"></small><small id="mTrainSub"></small><small id="mTourSub"></small><span id="mSlots"><small id="mSlSub"></small></span><small id="mDcSub"></small><span id="mSsn"></span><b id="mCr"></b><i id="mDot"></i><div class="seg" id="mSeats"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div><div id="mfan"></div></div>
 </section>
 <style>
 /* ---------- machines à sous ---------- */
@@ -410,7 +484,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .tres .nr{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:#2b7a4b;color:#fff;font-size:12px;font-weight:800}
 </style>
 <section class="roul" id="roul" aria-label="Roulette" aria-hidden="true">
- <header class="shd"><button class="ib" id="rlBack" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes jetons"><span id="rlBankIc"></span><b id="rlBal">0</b></div><button class="ib" id="rlInfo" aria-label="Règles et gains de la roulette"></button></header>
+ <header class="shd"><button class="ib" id="rlBack" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span id="rlBankIc"></span><b id="rlBal">0</b></div><button class="ib" id="rlInfo" aria-label="Règles et gains de la roulette"></button></header>
  <div class="rltop"><div class="rlwheel" id="rlWheel"></div><div class="rlfocus" id="rlFocus"></div><div class="rlbig" id="rlBig"></div><div class="rlside"><div class="rlres" id="rlRes"><b>–</b><small>Le dernier numéro sorti s’affiche ici</small></div><div class="rlhist" id="rlHist" aria-label="Derniers numéros"></div><div class="rltot"><small>Mise totale</small><b id="rlTot">0</b></div></div></div>
  <div class="rltab" id="rlTab" role="group" aria-label="Tapis de roulette"></div>
  <div class="rlchips" id="rlChips" role="group" aria-label="Valeur du jeton"></div>
@@ -420,7 +494,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 <section class="slots" id="slots" aria-label="Machines à sous" aria-hidden="true">
  <header class="shd">
   <button class="ib" id="slBack" aria-label="Retour au menu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="bank" aria-label="Tes jetons"><span id="slBankIc"></span><b id="slBal">1 000</b></div>
+  <div class="bank" aria-label="Tes coins"><span id="slBankIc"></span><b id="slBal">1 000</b></div>
   <button class="ib" id="slInfo" aria-label="Table des gains"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/></svg></button>
  </header>
  <div class="seg slpick" id="slPick"><button data-k="0">Classique 777</button><button data-k="1">Joyaux royaux</button></div>
@@ -1032,11 +1106,11 @@ const ACH=[
  {id:'db5',c:5,v:s=>s.st.dbust5,s:[['Le croupier s’emmêle','Voir le croupier sauter avec 5 cartes ou plus',1,1]]},
  {id:'ins',c:5,v:s=>s.st.insw,s:[['Bien couvert','Toucher l’assurance',1,0]]},
  {id:'last',c:5,h:1,v:s=>s.st.last,s:[['Dernière main','Gagner la dernière main avant le mélange',1,0]]},
- {id:'best',c:6,v:s=>s.best,s:[['Bien parti','Atteindre 5 000 jetons',5000,0],['Gros joueur','Atteindre 25 000 jetons',25000,1],['Fortune','Atteindre 100 000 jetons',1e5,2],['Millionnaire','Atteindre 1 000 000 jetons',1e6,3]]},
- {id:'big',c:6,v:s=>s.st.big,s:[['Gros coup','Gagner 1 000 jetons en une main',1000,0],['Coup du siècle','Gagner 10 000 jetons en une main',1e4,1],['Casse du siècle','Gagner 100 000 jetons en une main',1e5,3]]},
+ {id:'best',c:6,v:s=>s.best,s:[['Bien parti','Atteindre 5 000 coins',5000,0],['Gros joueur','Atteindre 25 000 coins',25000,1],['Fortune','Atteindre 100 000 coins',1e5,2],['Millionnaire','Atteindre 1 000 000 coins',1e6,3]]},
+ {id:'big',c:6,v:s=>s.st.big,s:[['Gros coup','Gagner 1 000 coins en une main',1000,0],['Coup du siècle','Gagner 10 000 coins en une main',1e4,1],['Casse du siècle','Gagner 100 000 coins en une main',1e5,3]]},
  {id:'maxw',c:6,v:s=>s.st.maxw,s:[['Tout ou rien','Miser tout ton solde et gagner la main',1,1]]},
- {id:'mise',c:6,v:s=>s.st.bigbet,s:[['Gros parieur','Gagner une main misée à 1 000 jetons ou plus',1000,0],['High roller','Gagner une main misée à 10 000 jetons ou plus',1e4,1],['Flambeur','Gagner une main misée à 100 000 jetons ou plus',1e5,2]]},
- {id:'come',c:6,v:s=>s.st.come,s:[['Remontada','Remonter à 1 000 jetons après être passé sous 100',1,2]]},
+ {id:'mise',c:6,v:s=>s.st.bigbet,s:[['Gros parieur','Gagner une main misée à 1 000 coins ou plus',1000,0],['High roller','Gagner une main misée à 10 000 coins ou plus',1e4,1],['Flambeur','Gagner une main misée à 100 000 coins ou plus',1e5,2]]},
+ {id:'come',c:6,v:s=>s.st.come,s:[['Remontada','Remonter à 1 000 coins après être passé sous 100',1,2]]},
  {id:'h',c:7,v:s=>s.st.h,s:[['Habitué','Jouer 50 mains',50,0],['Pilier du casino','Jouer 250 mains',250,1],['Vétéran','Jouer 1 000 mains',1000,2],['Légende du casino','Jouer 5 000 mains',5000,3]]},
  {id:'m3w',c:7,v:s=>s.st.m3w,s:[['Table complète','Jouer 3 places et gagner les 3 dans la même manche',1,1]]},
  {id:'sl',c:8,v:s=>s.sl.n,s:[['Premier tour','Lancer une machine à sous',1,0],['Habitué des machines','Jouer 100 tours',100,1],['Bandit manchot','Jouer 1 000 tours',1000,2]]},
@@ -1048,7 +1122,7 @@ const ACH=[
  {id:'sbt3',c:5,v:s=>s.st.t3w,s:[['Main de poker','Gagner le pari 21+3',1,0],['Joueur de poker','Gagner le pari 21+3 10 fois',10,1]]},
  {id:'sbst',c:5,h:1,v:s=>s.st.st3,s:[['Brelan assorti','Toucher un brelan assorti au 21+3',1,3]]},
  {id:'tn',c:7,v:s=>(s.tn&&s.tn.n)||0,s:[['Premier tournoi','Finir un tournoi',1,0],['Habitué des tournois','Finir 10 tournois',10,1]]},
- {id:'tnb',c:6,v:s=>(s.tn&&s.tn.best)||0,s:[['Bon tournoi','Finir un tournoi avec 2 000 jetons',2000,1],['Champion','Finir un tournoi avec 5 000 jetons',5000,2]]},
+ {id:'tnb',c:6,v:s=>(s.tn&&s.tn.best)||0,s:[['Bon tournoi','Finir un tournoi avec 2 000 coins',2000,1],['Champion','Finir un tournoi avec 5 000 coins',5000,2]]},
  {id:'dc',c:7,v:s=>s.dcn||0,s:[['Défi relevé','Réussir un défi du jour',1,0],['Assidu','Réussir 15 défis du jour',15,1],['Infatigable','Réussir 60 défis du jour',60,2]]},
  {id:'db',c:7,v:s=>s.st.dbust,s:[['Le croupier saute','Voir le croupier sauter 25 fois',25,0],['Chasseur de croupiers','Voir le croupier sauter 100 fois',100,1]]},
  {id:'sv',c:6,v:s=>(s.sv&&s.sv.best)||0,s:[['Tenace','Tenir 15 mains en mode survie',15,0],['Coriace','Tenir 30 mains en mode survie',30,1],['Increvable','Tenir 50 mains en mode survie',50,2]]},
@@ -1063,13 +1137,13 @@ const ACH=[
  {id:'rl',c:10,v:s=>(s.rl&&s.rl.n)||0,s:[['Faites vos jeux','Faire un tour de roulette',1,0],['Habitué de la roulette','Faire 100 tours de roulette',100,1],['Croupier honoraire','Faire 1 000 tours de roulette',1000,2]]},
  {id:'rlpl',c:10,v:s=>(s.rl&&s.rl.pl)||0,s:[['En plein','Gagner un plein (un seul numéro)',1,0],['Tireur d’élite','Gagner 10 pleins',10,2]]},
  {id:'rlz',c:10,h:1,v:s=>(s.rl&&s.rl.z)||0,s:[['Zéro pointé','Voir sortir le zéro',1,0]]},
- {id:'rlb',c:10,v:s=>(s.rl&&s.rl.best)||0,s:[['Coup de chance','Gagner 1 000 jetons en un tour de roulette',1000,1],['Jackpot de la roue','Gagner 10 000 jetons en un tour de roulette',1e4,2]]},
+ {id:'rlb',c:10,v:s=>(s.rl&&s.rl.best)||0,s:[['Coup de chance','Gagner 1 000 coins en un tour de roulette',1000,1],['Jackpot de la roue','Gagner 10 000 coins en un tour de roulette',1e4,2]]},
  {id:'cof',c:7,v:s=>(s.opt&&s.opt.cof&&s.opt.cof.st)||0,s:[['Fidèle au poste','Ouvrir le coffre 7 jours d’affilée',7,1],['Pilier du salon','Ouvrir le coffre 30 jours d’affilée',30,2]]}
 ];
 const STEPS=new Set(ACH.flatMap(a=>a.s.map((_,k)=>a.id+'.'+k)));
 /* anciens succès de la première version */
 const OLDA={first:'first.0',bj1:'bj.0',bj10:'bj.1',bj50:'bj.2',s5:'str.1',s10:'str.2',dbl:'dbl.0',spl:'spl.0',ins:'ins.0',five:'five.0','777':'777.0',db25:'db.0',h100:'h.0',h500:'h.1',g25:'good.0',w1k:'big.0',w25k:'big.1',come:'come.0',vip:'tbl.3',mil:'best.3'};
-/* ---------- niveaux : l’XP se gagne en jouant avec de vrais jetons (table et tournoi) ---------- */
+/* ---------- niveaux : l’XP se gagne en jouant avec de vrais coins (table et tournoi) ---------- */
 const LVMAX=99,SLLV=5,XPH={hand:10,win:5,bj:10,dc:50,wk:100,spin:3,vp:5,vpw:5,rl:4};
 const LOCK='<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 let LVNEW=false;
@@ -1086,7 +1160,7 @@ function addXp(n){
  if(b<=a)return;
  let gain=0;for(let L=a+1;L<=b;L++)gain+=bk(lvBonus(L),P.bal);
  P.bal+=gain;P.best=Math.max(P.best,P.bal);
- toast(`Niveau ${b} atteint`,`Bonus de niveau · +${fmt(gain)} jetons`,'lvl');
+ toast(`Niveau ${b} atteint`,`Bonus de niveau · +${fmt(gain)} coins`,'lvl');
  if(SLLOCK&&a<SLLV&&b>=SLLV)toast('Machines à sous débloquées','À ouvrir depuis le menu','ach');
  for(const u of lvUnl())if(u.lv>a&&u.lv<=b&&u.lv!==SLLV)toast(`${u.k} débloqué : ${u.n}`,u.k==='Avatar'?'À choisir dans ton profil':u.k==='Mode'?'Dans le menu Tournoi':'À choisir dans Options','ach');
  if(!TRN&&!TOUR)showBal();if(SL.on)slShowBal(S.bal);
@@ -1099,8 +1173,8 @@ function openLvl(){
  <p class="osub">À la table, en tournoi, aux machines à sous, à la roulette et au poker 5 cartes. L’entraînement ne donne pas d’XP, et la taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
- <div class="dcl"><span class="ck">+</span><div class="dtx"><b>Bonus à chaque niveau</b><small>10 jetons × le niveau atteint${v.need?` · prochain : +${fmt(lvBonus(v.L+1))} jetons`:''}</small></div></div>
- <p class="save">Plus de jetons ? Tout repart à zéro, niveau compris.</p>`);
+ <div class="dcl"><span class="ck">+</span><div class="dtx"><b>Bonus à chaque niveau</b><small>10 coins × le niveau atteint${v.need?` · prochain : +${fmt(lvBonus(v.L+1))} coins`:''}</small></div></div>
+ <p class="save">Plus de coins ? Tout repart à zéro, niveau compris.</p>`);
 }
 
 /* ---------- sons (synthétisés, coupés par défaut) ---------- */
@@ -1133,13 +1207,13 @@ setInterval(()=>{const now=Date.now(),dt=now-PZ.t;PZ.t=now;if(document.hidden||d
 function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
  const hd=PZ.h0==null?0:S.st.h-PZ.h0,net=PZ.b0==null?0:S.bal-PZ.b0;
  openSheet('Petite pause ?',`<p class="q">Tu joues depuis <b>${d}</b>. C’est le bon moment pour faire une pause, boire un verre d’eau ou te dégourdir les jambes.</p>
- <div class="hero" style="margin-top:12px"><div><b>${d}</b><small>Temps de jeu</small></div><div><b>${fmt(hd)}</b><small>Mains à la table</small></div><div><b class="${net>0?'g':net<0?'b':''}">${net>0?'+':''}${fmt(net)}</b><small>Jetons depuis l’ouverture</small></div></div>
+ <div class="hero" style="margin-top:12px"><div><b>${d}</b><small>Temps de jeu</small></div><div><b>${fmt(hd)}</b><small>Mains à la table</small></div><div><b class="${net>0?'g':net<0?'b':''}">${net>0?'+':''}${fmt(net)}</b><small>Coins depuis l’ouverture</small></div></div>
  <div class="stack-btns"><button class="btn pri" id="pzStop">Faire une pause</button><button class="btn" id="pzGo">Continuer à jouer</button></div>
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-09b';
-const WHATSNEW=[['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en jetons baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-12';
+const WHATSNEW=[['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -1381,7 +1455,7 @@ function sesHand(net){if(!SES||TRN||TOUR)return;SES.h+=R.hands.length;SES.net+=n
  for(const h of R.hands){if(h.res==='win'||h.res==='bj')SES.w++;else if(h.res==='lose')SES.l++;else SES.p++;if(isBJ(h))SES.bj++}}
 function openSes(x){
  const m=Math.max(1,Math.round((Date.now()-x.t)/60000)),dur=m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'),dec=(+S.st.dec||0)-x.dec0,good=(+S.st.good||0)-x.good0,xp=Math.max(0,Math.floor(+prof().xp||0)-x.xp0);
- const g=[['Victoires',fmt(x.w)],['Défaites',fmt(x.l)],['Égalités',fmt(x.p)],['Blackjacks',fmt(x.bj)],['Plus gros gain',x.big>0?'+'+fmt(x.big):'—'],['Meilleurs coups suivis',pct(good,dec)],['XP gagnée','+'+fmt(xp)],['Jetons',fmt(x.b0)+' → '+fmt(S.bal)]];
+ const g=[['Victoires',fmt(x.w)],['Défaites',fmt(x.l)],['Égalités',fmt(x.p)],['Blackjacks',fmt(x.bj)],['Plus gros gain',x.big>0?'+'+fmt(x.big):'—'],['Meilleurs coups suivis',pct(good,dec)],['XP gagnée','+'+fmt(xp)],['Coins',fmt(x.b0)+' → '+fmt(S.bal)]];
  const nk=nickOf();
  openSheet('Bilan de la session',`<p class="osub" style="margin-top:0">${nk?esc(nk)+', voici':'Voici'} ta session à la table.</p><div class="hero"><div><b class="${x.net>0?'g':x.net<0?'b':''}">${x.net>0?'+':''}${fmt(x.net)}</b><small>Gain net</small></div><div><b>${fmt(x.h)}</b><small>Mains jouées</small></div><div><b>${dur}</b><small>Durée</small></div></div><div class="grid">${g.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><div class="stack-btns"><button class="btn pri" id="sesOk">Retour au menu</button></div>`);
  $('#sesOk').onclick=()=>closeSheet();
@@ -1394,10 +1468,10 @@ const CAR=[
  {k:'dblw',g:200,n:'Gagner 200 mains en doublant',t:'Audacieux'},
  {k:'tn',g:25,n:'Terminer 25 tournois',t:'Compétiteur'},
  {k:'sv',g:60,n:'Tenir 60 mains en survie',t:'Survivant'},
- {k:'gain',g:100000,n:'Gagner 100 000 jetons au total',t:'Flambeur'},
+ {k:'gain',g:100000,n:'Gagner 100 000 coins au total',t:'Flambeur'},
  {k:'lv',g:20,n:'Atteindre le niveau 20',t:'Vétéran'},
  {k:'h',g:5000,n:'Jouer 5 000 mains',t:'Pilier du casino'},
- {k:'gain',g:1000000,n:'Gagner 1 000 000 de jetons au total',t:'Millionnaire'},
+ {k:'gain',g:1000000,n:'Gagner 1 000 000 de coins au total',t:'Millionnaire'},
  {k:'lv',g:50,n:'Atteindre le niveau 50',t:'Légende vivante'}];
 function carGet(){
  const P=prof(),c=P.opt.car||(P.opt.car={});
@@ -1451,16 +1525,16 @@ function openShop(){
  const card=x=>{const own=ownHas(x.id);return`<div class="shc${own?' own':''}">${x.pv}<b>${esc(x.n)}</b>${own?'<span class="shok">Acheté</span>':`<button class="shb" data-id="${x.id}" ${cr<x.p?'disabled':''}>${CRN}${fmt(x.p)}</button>`}</div>`};
  openSheet('Boutique',`<div class="shhd">${CRN}<div><b>${fmt(cr)}</b><small>billets</small></div></div>
  <div class="cof${rd?' on':''}"><div><b>Coffre du jour</b><small>${rd?`+${nx*MULT()} billets à récupérer${isWE()?' (×2 ce week-end)':''}`:`Déjà ouvert · reviens demain`}${st>1?` · série de ${st} jours`:''}</small></div><button class="btn${rd?' pri':''}" id="cofB" ${rd?'':'disabled'}>${rd?'Ouvrir':'Demain'}</button></div>
- <h3 class="osec">Convertir en jetons</h3><p class="osub">1 billet = 25 jetons, avec un bonus sur les gros paquets. Tes jetons vont sur ton vrai solde.</p>
- <div class="shpk">${PACKS.map((k,i)=>`<button class="btn" data-pk="${i}" ${cr<k.c?'disabled':''}><b>+${fmt(k.j)} jetons</b><small>${CRN}${fmt(k.c)}${k.j>k.c*25?` · bonus +${Math.round((k.j/(k.c*25)-1)*100)} %`:''}</small></button>`).join('')}</div>
+ <h3 class="osec">Convertir en coins</h3><p class="osub">1 billet = 25 coins, avec un bonus sur les gros paquets. Tes coins vont sur ton vrai solde.</p>
+ <div class="shpk">${PACKS.map((k,i)=>`<button class="btn" data-pk="${i}" ${cr<k.c?'disabled':''}><b>+${fmt(k.j)} coins</b><small>${CRN}${fmt(k.c)}${k.j>k.c*25?` · bonus +${Math.round((k.j/(k.c*25)-1)*100)} %`:''}</small></button>`).join('')}</div>
  ${['Avatar','Dos de cartes','Tapis','Titre'].map(k=>`<h3 class="osec">${k==='Avatar'?'Avatars exclusifs':k==='Dos de cartes'?'Dos de cartes exclusifs':k==='Tapis'?'Tapis exclusifs':'Titres exclusifs'}</h3><div class="shg">${grp(k).map(card).join('')}</div>`).join('')}
  <h3 class="osec">Gagner des billets</h3>
  <div class="xpr"><span>Coffre du jour (plus si tu reviens chaque jour)</span><b>+5 à +12</b></div><div class="xpr"><span>Nouveau niveau</span><b>+5</b></div><div class="xpr"><span>Défi du jour réussi</span><b>+3</b></div><div class="xpr"><span>Mission de la semaine</span><b>+10</b></div><div class="xpr"><span>Objectif de carrière</span><b>+25</b></div><div class="xpr"><span>Tournoi fini le week-end</span><b>+10</b></div><div class="xpr"><span>Survie le week-end (toutes les 5 mains)</span><b>+2</b></div>
  <p class="osub">Le week-end doré (samedi et dimanche), tous les billets gagnés sont doublés.</p>
  <p class="save">Les billets sont une monnaie du jeu, sans valeur réelle. Tes billets et tes achats sont gardés même après une faillite.</p>`);
  const B=$('#shB');
- $('#cofB').onclick=()=>{if(!cofReady())return;const c=prof().opt.cof,s=c&&c.d===yday()?c.st+1:1,g=cofGain(s);prof().opt.cof={d:today(),st:s};crAdd(g);if(!TRN&&!TOUR)progress();save();toast('Coffre ouvert',`+${g*MULT()} billets${isWE()?' · week-end doré':''}${s>1?` · série de ${s} jours`:''}`,'ach');openShop()};
- B.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=PACKS[+b.dataset.pk];if(crGet()<k.c)return;crAdd(-k.c);const P=prof();P.bal+=k.j;P.best=Math.max(P.best,P.bal);if(!TRN&&!TOUR)showBal();save();updMenu();toast('Conversion faite',`+${fmt(k.j)} jetons sur ton solde`,'ok');openShop()});
+ $('#cofB').onclick=()=>{if(cofTake())openShop()};
+ B.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=PACKS[+b.dataset.pk];if(crGet()<k.c)return;crAdd(-k.c);const P=prof();P.bal+=k.j;P.best=Math.max(P.best,P.bal);if(!TRN&&!TOUR)showBal();save();updMenu();toast('Conversion faite',`+${fmt(k.j)} coins sur ton solde`,'ok');openShop()});
  B.querySelectorAll('.shb').forEach(b=>b.onclick=()=>{const x=items.find(y=>y.id===b.dataset.id);if(!x||ownHas(x.id)||crGet()<x.p)return;
   if(!b.classList.contains('cf')){B.querySelectorAll('.shb.cf').forEach(o=>{o.classList.remove('cf');o.innerHTML=o.dataset.h});b.dataset.h=b.innerHTML;b.classList.add('cf');b.textContent='Confirmer';return}
   crAdd(-x.p);ownAdd(x.id);if(!TRN&&!TOUR)progress();save();updMenu();toast(`${x.k} acheté : ${x.n}`,x.k==='Avatar'||x.k==='Titre'?'À choisir dans ton profil':'À choisir dans Options','ach');openShop()});
@@ -1539,11 +1613,11 @@ const VST=[{ac:'#b9bfc8',r:['#2e2f33','#161719','#050506'],tx:'#e4e7ec'},
  {ac:'#d8b25c',r:['#3d3020','#1a140b','#070503'],tx:'#ecd49a',em:'sp',dbl:1},
  {ac:'#bcdcec',r:['#2c3a44','#121a20','#04080b'],tx:'#d8ecf6',em:'di',dbl:1},
  {ac:'#e2bd62',r:['#3a1f52','#1a0d27','#08040c'],tx:'#f0d690',em:'crown',dbl:1}];
-/* récompenses en jetons réduites quand tu es déjà riche */
+/* récompenses en coins réduites quand tu es déjà riche */
 const bonusK=b=>b<2e4?1:b<1e5?.5:.25;
 const bk=(n,b=prof().bal)=>Math.max(1,Math.round(n*bonusK(b)));
 function vipCheck(){if(!vipOn()||R.phase!=='bet'||busy)return;const k=vipI(),P=S;if(P.vt==null){P.vt=k;return}if(k===P.vt)return;
- const up=k>P.vt;P.vt=k;save();drawFelt();const v=VIPS[k];toast(up?`Bienvenue au ${v.n}`:`Retour au ${v.n}`,`Mise minimum : ${fmt(v.min)} jetons`,up?'ach':'tip')}
+ const up=k>P.vt;P.vt=k;save();drawFelt();const v=VIPS[k];toast(up?`Bienvenue au ${v.n}`:`Retour au ${v.n}`,`Mise minimum : ${fmt(v.min)} coins`,up?'ach':'tip')}
 const T=()=>({...TABLE,...THEMES[S.opt.th||0],...(vipOn()?{min:VIPS[vipI()].min,vip:vipI()}:{}),...(TOUR&&R.tn&&R.tn.sv?{min:svMin()}:{})});
 const DEALER={el:$('#dealer'),cardsEl:$('#dealer .cards'),badge:$('#dealer .badge'),dealer:true};
 let shoe=[],cut=234,disc=0,busy=false,shown=S.bal,balRaf=0,bT=0,TRN=false,TOUR=false,REAL=null;
@@ -2002,7 +2076,7 @@ async function split(h){
 }
 async function resolveIns(dbj){
  const is=$('#insSpot'),st=is.querySelector('.stk'),rack=$('#rack'),bank=$('.bank');
- if(dbj){R.insPay=R.ins*3;S.st.insw++;await flyAmount(rack,is,R.ins*2);setStk(st,R.insPay);await wait(350);setStk(st,0);await flyAmount(is,bank,R.insPay);S.bal+=R.insPay;showBal();if(!TRN)toast('Assurance payée','+'+fmt(R.ins*2)+' jetons','tip')}
+ if(dbj){R.insPay=R.ins*3;S.st.insw++;await flyAmount(rack,is,R.ins*2);setStk(st,R.insPay);await wait(350);setStk(st,0);await flyAmount(is,bank,R.insPay);S.bal+=R.insPay;showBal();if(!TRN)toast('Assurance payée','+'+fmt(R.ins*2)+' coins','tip')}
  else{setStk(st,0);await flyAmount(is,rack,R.ins)}
  setStk(st,0);is.classList.remove('on');
 }
@@ -2047,7 +2121,7 @@ async function settle(){
  /* tu ramasses toi-même tes jetons gagnés */
  await Promise.all(R.hands.filter(h=>h.pay>0).map(h=>flyAmount(h.spot,bank,h.pay).then(()=>chipsOn(h,0))));
  S.bal+=paid;showBal();winFx(net);SFX.result(net,R.hands.some(h=>h.res==='bj'));
- if(!dbust||net<=0)banner(TRN?(net>0?'Main gagnée':net<0?'Main perdue':'Égalité'):net>0?'+'+fmt(net)+' jetons':net<0?'Le croupier gagne':'Égalité',1500,net>0?'good':net<0?'bad':'');
+ if(!dbust||net<=0)banner(TRN?(net>0?'Main gagnée':net<0?'Main perdue':'Égalité'):net>0?'+'+fmt(net)+' coins':net<0?'Le croupier gagne':'Égalité',1500,net>0?'good':net<0?'bad':'');
  const st=S.st,tb=T();let allWin=R.hands.length>1;
  for(const h of R.hands){st.h++;st.bet+=h.bet;const s=score(h.cards).t,won=h.res==='win'||h.res==='bj';
   if(won){st.w++;st.str++;st.bstr=Math.max(st.bstr,st.str);st.lstr=0;st.pstr=0;if(h.dbl)st.dblw++;if(h.cards.length>=5)st.five++;if(h.cards.length>=6)st.six++;
@@ -2074,7 +2148,7 @@ async function settle(){
  S.bh.push(S.bal);if(S.bh.length>400)S.bh=S.bh.filter((_,i)=>i%2===0||i===S.bh.length-1);
  progress();save();setCtl();
  if(S.bal<SLMIN||(S.bal<TABLE.min&&!slotsOK())){await wait(1200);return gameOver()}
- if(S.bal<TABLE.min)toast('Plus assez pour la table',`Il te reste ${fmt(S.bal)} jetons. Les machines à sous acceptent ${SLMIN} jetons.`,'tip');
+ if(S.bal<TABLE.min)toast('Plus assez pour la table',`Il te reste ${fmt(S.bal)} coins. Les machines à sous acceptent ${SLMIN} coins.`,'tip');
  /* le croupier débarrasse la table tout seul après un court instant */
  setTimeout(()=>{if(R.dirty&&R.phase==='bet')sweep()},D(1500));
 }
@@ -2089,8 +2163,8 @@ function progress(){
  if(!got.length)return;
  showBal();
  const gain=got.reduce((t,[a,k])=>t+bk(TIER[a.s[k][3]].r,S.bal),0);
- if(got.length<=2)got.forEach(([a,k])=>{const st=a.s[k],tr=TIER[st[3]];toast(`Succès ${tr.n} · ${st[0]}`,`${st[1]} · +${fmt(bk(tr.r,S.bal))} jetons`,'ach',tr.c)});
- else toast(`${got.length} succès débloqués`,`+${fmt(gain)} jetons de récompense`,'ach');
+ if(got.length<=2)got.forEach(([a,k])=>{const st=a.s[k],tr=TIER[st[3]];toast(`Succès ${tr.n} · ${st[0]}`,`${st[1]} · +${fmt(bk(tr.r,S.bal))} coins`,'ach',tr.c)});
+ else toast(`${got.length} succès débloqués`,`+${fmt(gain)} coins de récompense`,'ach');
  if(isWE())toast('Week-end doré','Points de succès doublés','ach');
  const p1=achPts().p;unlockList().filter(x=>x.need>p0&&x.need<=p1).forEach(x=>toast(`Nouveau ${x.k==='dos'?'dos de cartes':'tapis'} : ${x.n}`,'À choisir dans Options','ach'));
 }
@@ -2172,7 +2246,7 @@ function setCtl(){signUpd();vipCheck();
   if(TRN&&R.cAsk&&S.opt.cnt===2){c.innerHTML=`<p class="q">Quel est le compte courant ?</p><div class="row"><button class="btn" data-a="cm" aria-label="Moins un">−</button><div class="cval" id="cval">${sgn(R.cGuess||0)}</div><button class="btn" data-a="cp" aria-label="Plus un">+</button></div><div class="row"><button class="btn pri" data-a="cok">Valider</button></div>`;return}
   if(TRN){c.innerHTML=`<p class="q">${S.opt.drill?'Entraînement sur tes erreurs':'Entraînement : aucune mise réelle'}</p><div class="row"><button class="btn pri" data-a="tdeal" ${busy?'disabled':''}>Distribuer</button></div><p class="info">${R.tses.dec?`Cette séance : ${R.tses.good} bons choix sur ${R.tses.dec}`:'Après chaque choix, je te dis si c’était le meilleur coup'}</p>`;return}
   const bank=S.bal+R.bet,rb=rebet(),n=R.seats.length,sh=R.seats[R.sel]||{bet:0},low=R.seats.some(h=>h.bet>0&&h.bet<t.min);
-  if(bank<TABLE.min){c.innerHTML=bank>=SLMIN&&!slotsOK()?'<p class="q">Plus assez de jetons pour miser…</p><div class="row"><button class="btn pri" data-a="over">Voir le bilan</button></div>':bank>=SLMIN?`<p class="q">Il te reste ${fmt(bank)} jetons : pas assez pour la table (${fmt(TABLE.min)} minimum).</p><div class="row"><button class="btn pri" data-a="toSlots">Machines à sous · dès ${SLMIN} jetons</button></div>`:'<p class="q">Plus assez de jetons pour miser…</p>';return}
+  if(bank<TABLE.min){c.innerHTML=bank>=SLMIN&&!slotsOK()?'<p class="q">Plus assez de coins pour miser…</p><div class="row"><button class="btn pri" data-a="over">Voir le bilan</button></div>':bank>=SLMIN?`<p class="q">Il te reste ${fmt(bank)} coins : pas assez pour la table (${fmt(TABLE.min)} minimum).</p><div class="row"><button class="btn pri" data-a="toSlots">Machines à sous · dès ${SLMIN} coins</button></div>`:'<p class="q">Plus assez de coins pour miser…</p>';return}
   updRack();const sbRow=sbOn?`<div class="sbrow"><button class="sbb${S.opt.sb.pp?' on':''}" data-a="sbpp" ${busy?'disabled':''}>Paires parfaites<b>${S.opt.sb.pp?fmt(S.opt.sb.pp):'—'}</b></button><button class="sbb${S.opt.sb.t3?' on':''}" data-a="sbt3" ${busy?'disabled':''}>21+3<b>${S.opt.sb.t3?fmt(S.opt.sb.t3):'—'}</b></button></div>`:'';
   const x2ok=R.bet>0?(R.bet<=S.bal&&R.seats.every(h=>!h.bet||h.bet*2<=t.max)):!!rebet(2);
   const chips=chipSet().map(v=>`<button class="chipbtn" data-a="chip" data-v="${v}" ${busy||v>S.bal||sh.bet+v>t.max?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('');
@@ -2218,7 +2292,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const pct=(a,b)=>b?Math.round(a*100/b)+' %':'—';
 function openStats(){
  const P=prof(),s=P.st,tr=P.tr,g=[['Mains jouées',fmt(s.h)],['Victoires',fmt(s.w)],['Défaites',fmt(s.l)],['Égalités',fmt(s.p)],['Blackjacks',fmt(s.bj)],['Série en cours',fmt(s.str)],['Meilleure série',fmt(s.bstr)],['Plus gros gain',fmt(s.big)],['Gain net',(s.net>0?'+':'')+fmt(s.net)],['Total misé',fmt(s.bet)],['Rendement',s.bet?(s.net>0?'+':'')+(s.net/s.bet*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'—'],['Croupier sauté',fmt(s.dbust)],['Doubles gagnés',fmt(s.dblw)],['Entraînement',tr.dec?pct(tr.good,tr.dec)+' juste':'—'],['Comptes devinés',tr.cg?pct(tr.cgo,tr.cg)+' juste':'—'],['Entraînement · mains dures',tr.ht?pct(tr.hg,tr.ht):'—'],['Entraînement · mains souples',tr.sn?pct(tr.sg,tr.sn):'—'],['Entraînement · paires',tr.pn?pct(tr.pg,tr.pn):'—'],['Tournois finis',fmt((P.tn&&P.tn.n)||0)],['Record de tournoi',P.tn&&P.tn.n?fmt(P.tn.best):'—'],['Défis du jour réussis',fmt(P.dcn||0)],['Paris annexes',s.sb?`${pct(s.sbw,s.sb)} rendus`:'—'],['Meilleure série d’entraînement',fmt(tr.best)]];
- openSheet('Statistiques',`<div class="bhf" id="bhf" role="img" aria-label="Évolution de ton solde"></div><div class="hero"><div><b>${pct(s.w,s.h)}</b><small>Mains gagnées</small></div><div><b>${pct(s.good,s.dec)}</b><small>Meilleurs coups suivis</small></div><div><b>${fmt(P.best)}</b><small>Record de jetons</small></div></div><div class="grid">${g.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><div class="stack-btns"><button class="btn" id="sHist">Historique des mains</button><button class="btn" id="sStrat">Grille de stratégie</button></div>`);
+ openSheet('Statistiques',`<div class="bhf" id="bhf" role="img" aria-label="Évolution de ton solde"></div><div class="hero"><div><b>${pct(s.w,s.h)}</b><small>Mains gagnées</small></div><div><b>${pct(s.good,s.dec)}</b><small>Meilleurs coups suivis</small></div><div><b>${fmt(P.best)}</b><small>Record de coins</small></div></div><div class="grid">${g.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><div class="stack-btns"><button class="btn" id="sHist">Historique des mains</button><button class="btn" id="sStrat">Grille de stratégie</button></div>`);
  $('#sHist').onclick=openHist;$('#sStrat').onclick=openStrat;requestAnimationFrame(()=>requestAnimationFrame(drawBH));
  const L=P.sl;if(L&&L.n){const sg=[['Tours joués',fmt(L.n)],['Total misé',fmt(L.bet)],['Total gagné',fmt(L.won)],['Redistribué',pct(L.won,L.bet)],['Plus gros gain',fmt(L.best)],['Tours gratuits déclenchés',fmt(L.fsn)]];$('#shB').insertAdjacentHTML('beforeend',`<h3 class="cat">Machines à sous</h3><div class="grid">${sg.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`)}
 }
@@ -2254,7 +2328,7 @@ function openHist(only){
  const all=prof().hist||[],list=only?all.filter(e=>(e.dv||[]).length):all,nd=all.filter(e=>(e.dv||[]).length).length;
  openSheet('Historique',`<div class="hfil seg" id="hFil"><button data-f="0" class="${only?'':'on'}" style="width:auto;padding:0 14px">Toutes</button><button data-f="1" class="${only?'on':''}" style="width:auto;padding:0 14px">Mes écarts (${nd})</button></div>
  ${list.length?list.map(histEntry).join(''):`<p class="empty">${only?'Aucun écart dans tes dernières mains. Bien joué !':'Joue une main : elle apparaîtra ici.'}</p>`}
- <p class="save">Les 50 dernières mains jouées avec des jetons. L’entraînement n’y figure pas.</p>`);
+ <p class="save">Les 50 dernières mains jouées avec des coins. L’entraînement n’y figure pas.</p>`);
  $('#hFil').onclick=e=>{const b=e.target.closest('button');if(b)openHist(b.dataset.f==='1')};
 }
 /* grille de stratégie de base, avec tes erreurs */
@@ -2297,8 +2371,8 @@ function openImport(){
  $('#iGo').onclick=async e=>{
   if(busy||R.phase!=='bet'){toast('Termine la main en cours','Tu pourras charger juste après','tip');return}
   let d;try{d=await importCode($('#iTxt').value)}catch(err){toast('Code non reconnu','Vérifie que tu as collé le code en entier','no');return}
-  if(armed!==$('#iTxt').value){armed=$('#iTxt').value;e.target.textContent=`Toucher encore : remplacer par ${fmt(Math.floor(+d.bal||0))} jetons`;return}
-  if(TOUR)tourEnd(false);exitTrain();refundBets();S=merge(d);SPD=S.opt.fast?.55:1;if(R.dirty)clearNow();applyLook();newShoe();disc=0;updDiscard();seatEmpty();shown=S.bal;showBal();setCtl();save();updMenu();closeSheet();toast('Partie chargée',`${fmt(S.bal)} jetons · ${fmt(S.st.h)} mains jouées`,'ok');
+  if(armed!==$('#iTxt').value){armed=$('#iTxt').value;e.target.textContent=`Toucher encore : remplacer par ${fmt(Math.floor(+d.bal||0))} coins`;return}
+  if(TOUR)tourEnd(false);exitTrain();refundBets();S=merge(d);SPD=S.opt.fast?.55:1;if(R.dirty)clearNow();applyLook();newShoe();disc=0;updDiscard();seatEmpty();shown=S.bal;showBal();setCtl();save();updMenu();closeSheet();toast('Partie chargée',`${fmt(S.bal)} coins · ${fmt(S.st.h)} mains jouées`,'ok');
  };
 }
 function setRule(k,v){if(S.opt[k]===v)return;if(busy||R.phase!=='bet'){toast('Termine la main en cours','Tu pourras changer juste après','tip');return}S.opt[k]=v;if(R.dirty)clearNow();newShoe();disc=0;updDiscard();$('#cutcard').classList.remove('on');drawFelt();save();banner('Nouveau sabot',1200)}
@@ -2346,7 +2420,7 @@ function openOpt(){
  <h3 class="osec">Sauvegarde</h3>
  <div class="stack-btns" style="margin-top:8px"><button class="btn" id="oExp">Copier mon code de sauvegarde</button><button class="btn" id="oImp">Charger un code</button></div>
  <h3 class="osec">Divers</h3>
- <div class="stack-btns"><button class="btn" id="oModes">Les modes de jeu</button><button class="btn" id="oRules">Règles du jeu</button><button class="btn" id="oTut">Revoir le tutoriel</button><button class="btn" id="oNews">Quoi de neuf</button><button class="btn" id="oLegal">Informations légales</button><button class="btn danger" id="oReset">Recommencer à zéro</button><button class="btn danger" id="oWipe">Effacer toutes mes données</button></div><p class="osub">« Recommencer » remet les jetons et les stats à zéro mais garde tes achats et réglages. « Effacer » supprime absolument tout, comme au premier lancement.</p>
+ <div class="stack-btns"><button class="btn" id="oModes">Les modes de jeu</button><button class="btn" id="oRules">Règles du jeu</button><button class="btn" id="oTut">Revoir le tutoriel</button><button class="btn" id="oNews">Quoi de neuf</button><button class="btn" id="oLegal">Informations légales</button><button class="btn danger" id="oReset">Recommencer à zéro</button><button class="btn danger" id="oWipe">Effacer toutes mes données</button></div><p class="osub">« Recommencer » remet les coins et les stats à zéro mais garde tes achats et réglages. « Effacer » supprime absolument tout, comme au premier lancement.</p>
  <p class="save">${cloud?'Ta partie est sauvegardée sur ton compte Claude.':'Ta partie est sauvegardée sur cet appareil.'}</p>`);
  $('#oHint').onchange=e=>{S.opt.hint=e.target.checked;save();setCtl()};
  $('#oWarn').onchange=e=>{S.opt.warn=e.target.checked;save()};
@@ -2371,7 +2445,7 @@ function openOpt(){
 function openLegal(){
  openSheet('Informations légales',`<div class="rules">
 <h3 class="osec" style="margin-top:0">Le jeu</h3>
-<p><b>Royal 21 est un jeu gratuit, sans argent réel.</b> Les jetons et les billets sont fictifs : ils ne s’achètent pas avec de l’argent et ne s’échangent contre rien. On ne peut rien gagner ni rien perdre de réel.</p>
+<p><b>Royal 21 est un jeu gratuit, sans argent réel.</b> Les coins et les billets sont fictifs : ils ne s’achètent pas avec de l’argent et ne s’échangent contre rien. On ne peut rien gagner ni rien perdre de réel.</p>
 <p><b>Réservé aux 18 ans et plus</b>, comme tous les jeux qui imitent un casino.</p>
 <p>Les jeux d’argent réels peuvent créer une dépendance. Besoin d’aide ? <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">Joueurs Info Service</a> · 09 74 75 13 13 (appel non surtaxé, 7j/7 de 8 h à 2 h).</p>
 <h3 class="osec">Mentions légales</h3>
@@ -2379,7 +2453,7 @@ function openLegal(){
 <p><b>Contact</b> : <a href="mailto:royalblacjack21@gmail.com">royalblacjack21@gmail.com</a></p>
 <p><b>Hébergeur</b> : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages).</p>
 <h3 class="osec">Données personnelles</h3>
-<p><b>Ta sauvegarde</b> : ta partie (jetons, statistiques, réglages, pseudo, achats avec la monnaie fictive) est gardée uniquement dans la mémoire de ton téléphone. Elle n’est jamais envoyée sur un serveur.</p>
+<p><b>Ta sauvegarde</b> : ta partie (coins, statistiques, réglages, pseudo, achats avec la monnaie fictive) est gardée uniquement dans la mémoire de ton téléphone. Elle n’est jamais envoyée sur un serveur.</p>
 <p><b>Ce qui n’existe pas</b> : aucun compte, aucune publicité, aucun traceur, aucune statistique de visite, aucune revente de données.</p>
 <p><b>Ce que voit l’hébergeur</b> : GitHub, qui héberge le jeu, reçoit l’adresse IP de ton appareil au chargement, comme pour tout site web. Le jeu n’appelle aucun autre service.</p>
 <p><b>Code de sauvegarde</b> : il ne contient que ta partie, et seulement si tu choisis de le copier.</p>
@@ -2402,32 +2476,32 @@ function openRules(){
  <p><b>Le croupier</b> : il tire chaque carte d’un sabot de ${RU.dk} paquet${RU.dk>1?'s':''} et te la donne face visible. ${RU.eu?'Règles européennes : il ne prend qu’une carte au début et tire la seconde après toi. S’il a blackjack, tu perds toutes tes mises, y compris celles doublées ou séparées. Il reste sur tous les 17.':'Règles américaines : il se donne une carte cachée. Avec un As ou une figure visible, il soulève le coin de sa carte cachée pour vérifier s’il a blackjack. Il tire jusqu’à 16, et tire aussi sur un 17 souple (un 17 où l’As compte 11, comme As + 6). Il reste sur les autres 17.'} Tu peux changer ces règles dans les options.</p>
  <p><b>Le sabot</b> : quand la carte de coupe rouge sort, c’est la dernière main. Le croupier remélange et brûle la première carte. Doubler après une séparation est autorisé.</p>
  <p><b>Plusieurs places</b> : tu peux jouer 1, 2 ou 3 mains à la fois. Touche une place pour la choisir, puis mise dessus. Elles sont jouées de gauche à droite. Il peut y avoir 4 mains au plus sur la table, séparations comprises.</p>
- <p><b>Entraînement</b> : tu joues sans jetons. Après chaque choix, je te dis si c’était le meilleur coup et pourquoi. Tes progrès comptent pour les succès de stratégie.</p>
+ <p><b>Entraînement</b> : tu joues sans coins. Après chaque choix, je te dis si c’était le meilleur coup et pourquoi. Tes progrès comptent pour les succès de stratégie.</p>
  <p><b>Équité</b> : les règles sont un peu plus généreuses qu’un vrai casino (blackjack assorti payé 7 contre 4, machines à sous qui rendent 97 %). Même en suivant toujours le conseil, le casino garde un petit avantage, environ ${edgeTxt()} de ce que tu mises avec les règles actuelles, contre 0,5 à 0,7 % dans un vrai casino. Sur quelques mains tu peux gagner gros, mais sur la durée le casino reprend un peu. Les succès rapportent de petits bonus, pas de quoi faire fortune.</p>
  <p><b>Paris annexes</b> (à activer dans les options, avec 6 ou 8 paquets) : ils se jouent à côté de ta mise et se règlent dès la distribution. <i>Paires parfaites</i> : tes deux premières cartes font une paire. Mixte paie 6 contre 1, de même couleur 12 contre 1, parfaite (même enseigne) 25 contre 1. <i>21+3</i> : tes deux cartes et la carte visible du croupier. Couleur 5 contre 1, suite 10 contre 1, brelan 30 contre 1, quinte flush 40 contre 1, brelan assorti 100 contre 1. Ils rapportent gros mais rarement : le casino y garde environ 6 % (paires) et 4,6 % (21+3) avec 6 paquets, bien plus qu’au blackjack.</p>
- <p><b>Tournoi</b> : 30 mains avec 1 000 jetons de tournoi, qui ne touchent pas ton vrai solde. Le but est de finir avec le plus de jetons possible et de battre ton record.</p>
- <p><b>Défis du jour</b> : trois petits objectifs chaque jour, récompensés en jetons dès qu’ils sont réussis.</p>
+ <p><b>Tournoi</b> : 30 mains avec 1 000 coins de tournoi, qui ne touchent pas ton vrai solde. Le but est de finir avec le plus de coins possible et de battre ton record.</p>
+ <p><b>Défis du jour</b> : trois petits objectifs chaque jour, récompensés en coins dès qu’ils sont réussis.</p>
  <p><b>Comptage des cartes</b> : en entraînement, tu peux afficher ou deviner le compte Hi-Lo. On ajoute 1 pour chaque 2 à 6 vu, on retire 1 pour chaque 10, figure ou As. Plus le compte est haut, plus il reste de grosses cartes dans le sabot, ce qui avantage le joueur.</p>
  <p><b>Lire le score</b> : « 7/17 » veut dire que ta main vaut 7 ou 17 grâce à l’As.</p>
- <p><b>Niveaux</b> : chaque main jouée avec de vrais jetons, à la table ou en tournoi, rapporte de l’XP : 10 par main, 5 de plus si elle est gagnée, 10 de plus pour un blackjack. Un tour de machine à sous rapporte 3 XP, un tour de roulette 4 XP, une main de poker 5 cartes 5 XP (10 si elle est gagnée). Un défi du jour réussi donne 50 XP, une mission de la semaine 100 XP. Chaque niveau donne un petit bonus de jetons (10 × le niveau), et les niveaux débloquent ${SVLOCK?`le mode survie (niveau ${SVLV}), `:''}${SLLOCK?`les machines à sous (niveau ${SLLV}), `:''}de nouveaux tapis, dos de cartes et avatars.</p>
+ <p><b>Niveaux</b> : chaque main jouée avec de vrais coins, à la table ou en tournoi, rapporte de l’XP : 10 par main, 5 de plus si elle est gagnée, 10 de plus pour un blackjack. Un tour de machine à sous rapporte 3 XP, un tour de roulette 4 XP, une main de poker 5 cartes 5 XP (10 si elle est gagnée). Un défi du jour réussi donne 50 XP, une mission de la semaine 100 XP. Chaque niveau donne un petit bonus de coins (10 × le niveau), et les niveaux débloquent ${SVLOCK?`le mode survie (niveau ${SVLV}), `:''}${SLLOCK?`les machines à sous (niveau ${SLLV}), `:''}de nouveaux tapis, dos de cartes et avatars.</p>
  <p><b>Défi entre amis</b> : depuis le menu Tournoi, crée un défi de 20 mains. Le code obtenu permet à un ami de jouer exactement les mêmes cartes et de comparer vos scores.</p>
  <p><b>Machines à sous</b> : règle ta mise avec − et +, puis touche SPIN ou tire le levier. Les gains dépendent des symboles alignés sur les lignes ; la table complète est derrière le bouton ⓘ. Elles redistribuent environ 97 % des mises.</p>
- <p><b>Salons VIP</b> : en partie normale, la mise minimum monte avec ton solde. Salon Argent dès 5 000 jetons (minimum 50), Salon Or dès 20 000 (200), Salon Platine dès 100 000 (1 000), Salon Royal dès 500 000 (5 000). Si ton solde redescend, tu reviens au salon précédent.</p>
- <p><b>Récompenses</b> : au-delà de 20 000 jetons, les jetons gagnés avec les succès, niveaux, défis et missions sont divisés par 2, et par 4 au-delà de 100 000. Les billets ne changent pas.</p>
+ <p><b>Salons VIP</b> : en partie normale, la mise minimum monte avec ton solde. Salon Argent dès 5 000 coins (minimum 50), Salon Or dès 20 000 (200), Salon Platine dès 100 000 (1 000), Salon Royal dès 500 000 (5 000). Si ton solde redescend, tu reviens au salon précédent.</p>
+ <p><b>Récompenses</b> : au-delà de 20 000 coins, les coins gagnés avec les succès, niveaux, défis et missions sont divisés par 2, et par 4 au-delà de 100 000. Les billets ne changent pas.</p>
  <p><b>Roulette</b> : roulette européenne à un seul zéro. Plein 35 contre 1, douzaine et colonne 2 contre 1, chances simples 1 contre 1. Règle « la partage » : si le zéro sort, tu récupères la moitié de tes mises sur les chances simples. Le casino garde environ 2,7 % (1,35 % sur les chances simples).</p>
  <p><b>Avatar</b> : dans ton profil, choisis un portrait tout fait ou crée le tien avec le bouton +.</p>
  <p><b>Rappel de pause</b> : après une heure de jeu (réglable dans Options), un message te propose de faire une pause.</p>
  <p><b>Poker 5 cartes</b> : 5 cartes, tu gardes celles que tu veux, puis tu tires. Une paire de valets ou mieux est payée, jusqu’à 800 fois la mise pour une quinte flush royale.</p>
  <p><b>Saisons</b> : chaque mois, l’XP gagnée fait avancer ta saison. Les paliers donnent des billets, et le dernier un titre unique au mois.</p>
- <p><b>Boutique</b> : les billets sont une monnaie du jeu, sans valeur réelle. Tu en gagnes avec le coffre du jour, les niveaux, les défis, les missions et les objectifs de carrière. Tu peux les convertir en jetons ou acheter des avatars, dos de cartes, tapis et titres exclusifs. Tes billets et tes achats restent après une faillite.</p>
- <p><b>Fin de partie</b> : si tu n’as plus assez de jetons pour la plus petite mise, tout recommence à zéro, niveau compris.${SLLOCK?` Tant que les machines à sous ne sont pas débloquées, c’est le cas dès qu’il te reste moins de ${fmt(TABLE.min)} jetons.`:''}</p></div><div class="stack-btns"><button class="btn" id="rTut">Revoir le tutoriel</button></div>`);
+ <p><b>Boutique</b> : les billets sont une monnaie du jeu, sans valeur réelle. Tu en gagnes avec le coffre du jour, les niveaux, les défis, les missions et les objectifs de carrière. Tu peux les convertir en coins ou acheter des avatars, dos de cartes, tapis et titres exclusifs. Tes billets et tes achats restent après une faillite.</p>
+ <p><b>Fin de partie</b> : si tu n’as plus assez de coins pour la plus petite mise, tout recommence à zéro, niveau compris.${SLLOCK?` Tant que les machines à sous ne sont pas débloquées, c’est le cas dès qu’il te reste moins de ${fmt(TABLE.min)} coins.`:''}</p></div><div class="stack-btns"><button class="btn" id="rTut">Revoir le tutoriel</button></div>`);
  $('#rTut').onclick=()=>openTut(0);
 }
 function gameOver(){
  const n=achPts().n;
- openSheet('Partie terminée',`<p class="q" style="margin-bottom:12px">Plus assez de jetons pour miser. Voici ta partie :</p><div class="hero"><div><b>${fmt(S.best)}</b><small>Record de jetons</small></div><div><b>${fmt(S.st.h)}</b><small>Mains jouées</small></div><div><b>${n} / ${STEPS.size}</b><small>Succès</small></div></div>${(()=>{const cr=crGet(),ps=PACKS.filter(k=>cr>=k.c);return ps.length?`<p class="osub" style="margin:4px 0 10px">Tu as ${fmt(cr)} billets : échange-les pour continuer ta partie et garder ton niveau et tes succès.</p><div class="stack-btns" style="margin-bottom:10px">${ps.map(k=>`<button class="btn pri" data-sv="${PACKS.indexOf(k)}">${CRN}Échanger ${fmt(k.c)} billets · +${fmt(k.j)} jetons</button>`).join('')}</div>`:''})()}<button class="btn${crGet()>=PACKS[0].c?'':' pri'}" id="restart" style="width:100%">Recommencer avec 1 000 jetons</button>`,true);
+ openSheet('Partie terminée',`<p class="q" style="margin-bottom:12px">Plus assez de coins pour miser. Voici ta partie :</p><div class="hero"><div><b>${fmt(S.best)}</b><small>Record de coins</small></div><div><b>${fmt(S.st.h)}</b><small>Mains jouées</small></div><div><b>${n} / ${STEPS.size}</b><small>Succès</small></div></div>${(()=>{const cr=crGet(),ps=PACKS.filter(k=>cr>=k.c);return ps.length?`<p class="osub" style="margin:4px 0 10px">Tu as ${fmt(cr)} billets : échange-les pour continuer ta partie et garder ton niveau et tes succès.</p><div class="stack-btns" style="margin-bottom:10px">${ps.map(k=>`<button class="btn pri" data-sv="${PACKS.indexOf(k)}">${CRN}Échanger ${fmt(k.c)} billets · +${fmt(k.j)} coins</button>`).join('')}</div>`:''})()}<button class="btn${crGet()>=PACKS[0].c?'':' pri'}" id="restart" style="width:100%">Recommencer avec 1 000 coins</button>`,true);
  $('#restart').onclick=reset;
- $('#shB').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const k=PACKS[+b.dataset.sv];if(crGet()<k.c)return;crAdd(-k.c);S.bal+=k.j;S.best=Math.max(S.best,S.bal);save();closeSheet(true);showBal();setCtl();updMenu();if(SL.on){SL.shown=S.bal;$('#slBal').textContent=fmt(S.bal)}toast('Partie sauvée',`+${fmt(k.j)} jetons · −${fmt(k.c)} billets`,'ok')});
+ $('#shB').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const k=PACKS[+b.dataset.sv];if(crGet()<k.c)return;crAdd(-k.c);S.bal+=k.j;S.best=Math.max(S.best,S.bal);save();closeSheet(true);showBal();setCtl();updMenu();if(SL.on){SL.shown=S.bal;$('#slBal').textContent=fmt(S.bal)}toast('Partie sauvée',`+${fmt(k.j)} coins · −${fmt(k.c)} billets`,'ok')});
 }
 async function wipeAll(){try{localStorage.removeItem(KEY);localStorage.removeItem(CHR_KEY);localStorage.removeItem('royal21-age')}catch(e){}try{const h=window.claude&&window.claude.hot;if(h)h.data=null}catch(e){}location.reload()}
 function reset(){
@@ -2460,10 +2534,10 @@ function wkAdd(k,n=1,max=false){
  const P=prof(),wk=wkCheck();let gain=0;
  for(const id of wk.ids){const c=WKP.find(x=>x.id===id);if(!c||c.k!==k||wk.ok[id])continue;
   wk.v[id]=max?Math.max(wk.v[id]||0,n):(wk.v[id]||0)+n;
-  if(wk.v[id]>=c.g){wk.ok[id]=Date.now();addXp(XPH.wk);crAdd(10);const r=bk(c.r*MULT());P.bal+=r;P.best=Math.max(P.best,P.bal);gain+=r;toast('Mission de la semaine réussie',`${c.t} · +${fmt(r)} jetons${MULT()>1?' (×2 week-end)':''}`,'ach')}}
+  if(wk.v[id]>=c.g){wk.ok[id]=Date.now();addXp(XPH.wk);crAdd(10);const r=bk(c.r*MULT());P.bal+=r;P.best=Math.max(P.best,P.bal);gain+=r;toast('Mission de la semaine réussie',`${c.t} · +${fmt(r)} coins${MULT()>1?' (×2 week-end)':''}`,'ach')}}
  if(!wk.all&&wk.ids.length===3&&wk.ids.every(id=>wk.ok[id])){wk.all=1;P.wkn=(P.wkn||0)+1;const r=bk(WKB*MULT());P.bal+=r;P.best=Math.max(P.best,P.bal);gain+=r;
   if(!P.exb){P.exb=1;toast('Dos exclusif débloqué','Joker · choisis-le dans Options','ach')}
-  toast('Semaine complète',`Les 3 missions · +${fmt(r)} jetons`,'ach')}
+  toast('Semaine complète',`Les 3 missions · +${fmt(r)} coins`,'ach')}
  if(gain){if(!TRN&&!TOUR)showBal();if(SL.on)slShowBal(S.bal)}
  return gain;
 }
@@ -2493,7 +2567,7 @@ function dcAdd(k,n=1,max=false){
  const P=prof(),dc=dcCheck();let gain=wkAdd(k,n,max);
  for(const id of dc.ids){const c=DCP.find(x=>x.id===id);if(!c||c.k!==k||dc.ok[id])continue;
   dc.v[id]=max?Math.max(dc.v[id]||0,n):(dc.v[id]||0)+n;
-  if(dc.v[id]>=c.g){dc.ok[id]=Date.now();P.dcn=(P.dcn||0)+1;addXp(XPH.dc);crAdd(3);const r=bk(c.r*MULT());P.bal+=r;P.best=Math.max(P.best,P.bal);gain+=r;toast('Défi du jour réussi',`${c.t} · +${fmt(r)} jetons${MULT()>1?' (×2 week-end)':''}`,'ach');gain+=wkAdd('dc',1)}}
+  if(dc.v[id]>=c.g){dc.ok[id]=Date.now();P.dcn=(P.dcn||0)+1;addXp(XPH.dc);crAdd(3);const r=bk(c.r*MULT());P.bal+=r;P.best=Math.max(P.best,P.bal);gain+=r;toast('Défi du jour réussi',`${c.t} · +${fmt(r)} coins${MULT()>1?' (×2 week-end)':''}`,'ach');gain+=wkAdd('dc',1)}}
  if(gain){if(!TRN&&!TOUR)showBal();if(SL.on)slShowBal(S.bal)}
  return gain;
 }
@@ -2506,10 +2580,10 @@ function openDc(){
  openSheet('Défis et missions',`${m>1?'<div class="wegold">Week-end doré · récompenses ×2 et points de succès ×2</div>':''}
  <h3 class="osec" style="margin-top:4px">Aujourd’hui</h3><p class="osub" style="margin-top:0">Trois défis, renouvelés chaque nuit à minuit.</p>${dRows}
  <h3 class="osec">Cette semaine</h3><p class="osub" style="margin-top:0">Trois missions, renouvelées chaque lundi.</p>${wRows}
- <div class="wkall${wk.all?' ok':''}"><span class="bk">${backSVG(BACKS.length-1)}</span><div><b>${wk.all?'Semaine complète':`Les 3 missions : ${nOk} sur 3`}</b><small>Bonus de ${fmt(WKB*m)} jetons${P.exb?'':' et le dos de cartes exclusif Joker'}</small></div></div>
+ <div class="wkall${wk.all?' ok':''}"><span class="bk">${backSVG(BACKS.length-1)}</span><div><b>${wk.all?'Semaine complète':`Les 3 missions : ${nOk} sur 3`}</b><small>Bonus de ${fmt(WKB*m)} coins${P.exb?'':' et le dos de cartes exclusif Joker'}</small></div></div>
  <p class="save">Défis réussis : ${fmt(P.dcn||0)} · semaines complètes : ${fmt(P.wkn||0)}</p>`);
 }
-/* ---------- tournoi : 30 mains avec 1 000 jetons de tournoi ---------- */
+/* ---------- tournoi : 30 mains avec 1 000 coins de tournoi ---------- */
 function enterTour(sv){
  if(TOUR)return;exitTrain();refundBets();if(R.dirty)clearNow();
  REAL=S;S=fresh();S.bal=sv?500:1000;S.av=2;S.opt=REAL.opt;TOUR=true;R.tn=sv?{sv:true,n:0,left:1e9,tot:1e9}:{left:30,tot:30};
@@ -2522,11 +2596,11 @@ function tourEnd(done){
  if(done){tn.n++;carGet().tn++;carCheck();if(isWE()){crAdd(5);setTimeout(()=>toast('Bonus du week-end','+10 billets pour ce tournoi','ach'),D(900))}tn.last=score;if(score>prev)tn.best=score;dcAdd('tour');lbPush(score)}
  shown=S.bal;showBal();markSel();setCtl();progress();save();
  if(!done)return;
- openSheet('Tournoi terminé',`<div class="tres"><small>Tu finis avec</small><strong>${fmt(score)}</strong><small>jetons de tournoi, pour 1 000 au départ</small>${score>prev?`<br><span class="nr">${prev?'Nouveau record':'Premier record'}</span>`:''}</div>
+ openSheet('Tournoi terminé',`<div class="tres"><small>Tu finis avec</small><strong>${fmt(score)}</strong><small>coins de tournoi, pour 1 000 au départ</small>${score>prev?`<br><span class="nr">${prev?'Nouveau record':'Premier record'}</span>`:''}</div>
  <div class="hero"><div><b>${fmt(tn.best)}</b><small>Record</small></div><div><b>${fmt(tn.n)}</b><small>Tournois finis</small></div><div><b>${score>=1000?'+':'−'}${fmt(Math.abs(score-1000))}</b><small>Résultat</small></div></div>
- <p class="osub">Les jetons de tournoi ne touchent pas ton vrai solde. Seuls le record et les succès comptent.</p>
+ <p class="osub">Les coins de tournoi ne touchent pas ton vrai solde. Seuls le record et les succès comptent.</p>
  <div class="stack-btns"><button class="btn pri" id="tAgain">Rejouer un tournoi</button><button class="btn" id="tShare">Partager une image</button><button class="btn" id="tMenu">Retour au menu</button></div>`);
- $('#tShare').onclick=()=>shareCard('Tournoi · 30 mains',fmt(score)+' jetons',score>prev?'Nouveau record':'Record : '+fmt(tn.best)+' jetons');
+ $('#tShare').onclick=()=>shareCard('Tournoi · 30 mains',fmt(score)+' coins',score>prev?'Nouveau record':'Record : '+fmt(tn.best)+' coins');
  
  $('#tAgain').onclick=()=>{closeSheet(true);enterTour();banner('Tournoi · 30 mains',1500)};
  $('#tMenu').onclick=()=>{closeSheet(true);showMenu()};
@@ -2554,18 +2628,18 @@ function chEnd(done){
  if(!done)return;
  cs.n++;const ref=ch.ref,win=ref&&score>ref.score;if(win)cs.w++;save();
  const code=chCode(ch.seed,score,nickOf()),nm=ref?(ref.nk||'Ton ami'):'';
- openSheet('Défi terminé',`<div class="tres"><small>Tu finis avec</small><strong>${fmt(score)}</strong><small>jetons, pour 1 000 au départ et ${CHN} mains</small>${ref?`<br><span class="nr">${score>ref.score?'Tu gagnes le défi':score===ref.score?'Égalité parfaite':esc(nm)+' gagne le défi'}</span>`:''}</div>
+ openSheet('Défi terminé',`<div class="tres"><small>Tu finis avec</small><strong>${fmt(score)}</strong><small>coins, pour 1 000 au départ et ${CHN} mains</small>${ref?`<br><span class="nr">${score>ref.score?'Tu gagnes le défi':score===ref.score?'Égalité parfaite':esc(nm)+' gagne le défi'}</span>`:''}</div>
  ${ref?`<div class="hero"><div><b>${fmt(score)}</b><small>Toi</small></div><div><b>${fmt(ref.score)}</b><small>${esc(nm)}</small></div><div><b>${score>=ref.score?'+':'−'}${fmt(Math.abs(score-ref.score))}</b><small>Écart</small></div></div>`:''}
  <h3 class="osec">${ref?'Renvoie ton score':'Lance le défi à un ami'}</h3><p class="osub">Avec ce code, ton ami jouera exactement les mêmes cartes que toi, dans le même ordre, et verra ton score.</p>
  <div class="chc" id="chCode">${esc(code)}</div>
  <div class="stack-btns"><button class="btn pri" id="chCopy">Copier le code</button><button class="btn" id="chShare">Partager une image</button><button class="btn" id="chMenu">Retour au menu</button></div>`);
  $('#chCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Code copié','Envoie-le à ton ami','ok')}catch(e){toast('Copie impossible','Appuie longuement sur le code pour le copier','tip')}};
- $('#chShare').onclick=()=>shareCard('Défi entre amis',fmt(score)+' jetons',ref?(score>ref.score?'Victoire contre '+nm:score===ref.score?'Égalité avec '+nm:'Défi perdu contre '+nm):'Code : '+code);
+ $('#chShare').onclick=()=>shareCard('Défi entre amis',fmt(score)+' coins',ref?(score>ref.score?'Victoire contre '+nm:score===ref.score?'Égalité avec '+nm:'Défi perdu contre '+nm):'Code : '+code);
  $('#chMenu').onclick=()=>{closeSheet(true);showMenu()};
 }
 function openChal(){
  const cs=prof().chl||{n:0,w:0};
- openSheet('Défi entre amis',`<p class="q">${CHN} mains avec 1 000 jetons, sur le même sabot que ton ami : mêmes cartes, même ordre. Celui qui finit avec le plus de jetons gagne.</p>
+ openSheet('Défi entre amis',`<p class="q">${CHN} mains avec 1 000 coins, sur le même sabot que ton ami : mêmes cartes, même ordre. Celui qui finit avec le plus de coins gagne.</p>
  <div class="hero" style="margin-top:12px"><div><b>${fmt(cs.n)}</b><small>Défis joués</small></div><div><b>${fmt(cs.w)}</b><small>Défis gagnés</small></div><div><b>${CHN}</b><small>Mains</small></div></div>
  <div class="stack-btns"><button class="btn pri" id="chNew">Créer un défi</button></div>
  <h3 class="osec">Relever un défi</h3><p class="osub">Colle le code que ton ami t’a envoyé.</p>
@@ -2650,8 +2724,8 @@ function vpCard(c,i,win){const f=VP.fresh.indexOf(i),done=VP.ph!=='draw'&&VP.han
 function vpRender(){
  const b=$('#vpBox');if(!b)return;const P=S,win=vpWin(VP.hand,VP.res),pre=VP.ph==='draw'?vpEval(VP.hand):-1;
  const msg=VP.ph==='draw'?(VP.tip?`<span class="vptip">Conseil : ${VP.tip}</span>`:pre>=0?`Tu as déjà : <b>${VPT[pre][0]}</b>. Choisis les cartes à garder`:'Touche les cartes à garder, puis Tirer')
-  :VP.res>=0?`<span class="vpwin">${VPT[VP.res][0]}</span><span class="vpgain">+${fmt(VPT[VP.res][1]*VP.bet)} jetons</span>`:VP.hand.length?'Pas de gain cette fois':'Choisis ta mise, puis Distribuer';
- b.innerHTML=`<div class="vpbal">${fmt(P.bal)} jetons</div>
+  :VP.res>=0?`<span class="vpwin">${VPT[VP.res][0]}</span><span class="vpgain">+${fmt(VPT[VP.res][1]*VP.bet)} coins</span>`:VP.hand.length?'Pas de gain cette fois':'Choisis ta mise, puis Distribuer';
+ b.innerHTML=`<div class="vpbal">${fmt(P.bal)} coins</div>
  <div class="vpt">${VPT.map(([n,m],i)=>`<div class="${i===VP.res?'on':''}${i===pre?' pre':''}"><span>${n}</span><b>${fmt(m*VP.bet)}</b></div>`).join('')}</div>
  <div class="vpcards">${[0,1,2,3,4].map(i=>vpCard(VP.hand[i],i,win)).join('')}</div>
  <div class="vpmsg">${msg}</div>
@@ -2701,18 +2775,18 @@ function openSeason(){
 
 /* ---------- règlement court des modes de jeu ---------- */
 const MODES=[
- ['Partie normale','Tes vrais jetons, 1 à 3 places. Approche 21 sans dépasser et bats le croupier. Le blackjack paie 3 contre 2, assorti 7 contre 4.'],
- ['Entraînement','Sans jetons. Chaque coup est corrigé avec le meilleur choix, pour apprendre la stratégie.'],
- ['Tournoi','30 mains avec 1 000 jetons de tournoi. Finis avec le plus de jetons : seul ton record compte.'],
+ ['Partie normale','Tes vrais coins, 1 à 3 places. Approche 21 sans dépasser et bats le croupier. Le blackjack paie 3 contre 2, assorti 7 contre 4.'],
+ ['Entraînement','Sans coins. Chaque coup est corrigé avec le meilleur choix, pour apprendre la stratégie.'],
+ ['Tournoi','30 mains avec 1 000 coins de tournoi. Finis avec le plus de coins : seul ton record compte.'],
  ['Défi entre amis','20 mains sur le même sabot que ton ami. Envoie ton code : il joue les mêmes cartes et vous comparez vos scores.'],
- ['Mode survie','500 jetons, la mise minimum monte de 10 toutes les 5 mains. Tiens le plus de mains possible.'],
+ ['Mode survie','500 coins, la mise minimum monte de 10 toutes les 5 mains. Tiens le plus de mains possible.'],
  ['Machines à sous','Règle ta mise avec − et +, puis touche SPIN ou tire le levier. Classique 777 a 3 rouleaux et 5 lignes ; Joyaux royaux a 5 rouleaux, 10 lignes, un joker et des tours gratuits avec les diamants. Touche ⓘ pour voir tous les gains.'],
  ['Poker 5 cartes','Mise, puis Distribuer : tu reçois 5 cartes. Touche celles à garder, puis Tirer : les autres sont remplacées, une seule fois. Il faut au moins une paire de valets pour gagner ; plus la main est forte, plus elle rapporte (voir le tableau). Le bouton Conseil te montre quelles cartes garder.'],
  ['Roulette','Roulette européenne : 37 numéros, de 0 à 36. Touche un jeton puis les cases du tapis : un numéro (payé 35 contre 1), la ligne entre deux numéros (à cheval, 17 contre 1), le coin entre quatre numéros (carré, 8 contre 1), une douzaine ou une colonne (2 contre 1), rouge, noir, pair, impair, 1-18 ou 19-36 (1 contre 1). Puis SPIN. Si le zéro sort, tu récupères la moitié des mises sur les chances simples.'],
- ['Défis et missions','3 défis par jour et 3 missions par semaine, récompensés en jetons et en XP.'],
+ ['Défis et missions','3 défis par jour et 3 missions par semaine, récompensés en coins et en XP.'],
  ['Saison','Chaque mois, ton XP fait avancer la saison : des billets à chaque palier, et un titre unique au dernier.'],
  ['Profil et avatar','Choisis ton pseudo, ton titre et ton avatar. Avec le bouton +, crée ton propre portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux et fond.'],
- ['Boutique','Gagne des billets (coffre du jour, niveaux, défis) et échange-les contre des jetons ou des objets exclusifs.']];
+ ['Boutique','Gagne des billets (coffre du jour, niveaux, défis) et échange-les contre des coins ou des objets exclusifs.']];
 function openModes(only){
  const list=only?MODES.filter(m=>m[0]===only):MODES;
  openSheet(only||'Les modes de jeu',`${list.map(([t,p])=>`<div class="mdr">${only?'':`<b>${t}</b>`}<p>${p}</p></div>`).join('')}
@@ -2721,9 +2795,9 @@ function openModes(only){
 
 function openSurv(){
  const sv=prof().sv||{best:0,n:0,last:0},ok=svOk();
- openSheet('Mode survie',`<p class="q">500 jetons au départ. La mise minimum commence à 10 et monte de 10 toutes les 5 mains. Tiens le plus de mains possible avant de ne plus pouvoir miser.</p>
+ openSheet('Mode survie',`<p class="q">500 coins au départ. La mise minimum commence à 10 et monte de 10 toutes les 5 mains. Tiens le plus de mains possible avant de ne plus pouvoir miser.</p>
  <div class="hero" style="margin-top:12px"><div><b>${sv.n?fmt(sv.best):'—'}</b><small>Ton record</small></div><div><b>${fmt(sv.n)}</b><small>Parties</small></div><div><b>${sv.n?fmt(sv.last):'—'}</b><small>Dernière partie</small></div></div>
- <p class="osub">Les jetons de survie ne touchent pas ton vrai solde. Chaque main rapporte de l’XP, et tenir 60 mains débloque le titre « Survivant ».</p>
+ <p class="osub">Les coins de survie ne touchent pas ton vrai solde. Chaque main rapporte de l’XP, et tenir 60 mains débloque le titre « Survivant ».</p>
  <div class="stack-btns"><button class="btn pri" id="svGo" ${ok?'':'disabled'}>${ok?'Commencer la survie':LOCK+'Niveau '+SVLV+' requis'}</button></div>`);
  $('#svGo').onclick=()=>{if(!svOk())return;closeSheet(true);enterTour(true);hideMenu();setTimeout(()=>banner('Survie',1500),D(350))};
  
@@ -2735,9 +2809,9 @@ function svEnd(done){
  if(done){{const c=carGet();c.sv=Math.max(c.sv,n);carCheck()}if(isWE()&&n>=5){const g=Math.floor(n/5);crAdd(g);setTimeout(()=>toast('Bonus du week-end',`+${g*2} billets pour ta survie`,'ach'),D(900))}sv.n++;sv.last=n;if(n>prev)sv.best=n;lbWrite(m=>n>m.sv?{sv:n}:null)}
  shown=S.bal;showBal();markSel();setCtl();progress();save();
  if(!done)return;
- openSheet('Survie terminée',`<div class="tres"><small>Tu as tenu</small><strong>${fmt(n)}</strong><small>main${n>1?'s':''}, avec 500 jetons au départ</small>${n>prev?`<br><span class="nr">${prev?'Nouveau record':'Premier record'}</span>`:''}</div>
+ openSheet('Survie terminée',`<div class="tres"><small>Tu as tenu</small><strong>${fmt(n)}</strong><small>main${n>1?'s':''}, avec 500 coins au départ</small>${n>prev?`<br><span class="nr">${prev?'Nouveau record':'Premier record'}</span>`:''}</div>
  <div class="hero"><div><b>${fmt(sv.best)}</b><small>Record</small></div><div><b>${fmt(sv.n)}</b><small>Parties</small></div><div><b>${fmt(lastMin)}</b><small>Dernière mise min</small></div></div>
- <p class="osub">Les jetons de survie ne touchent pas ton vrai solde.</p>
+ <p class="osub">Les coins de survie ne touchent pas ton vrai solde.</p>
  <div class="stack-btns"><button class="btn pri" id="vAgain">Rejouer</button><button class="btn" id="vShare">Partager une image</button><button class="btn" id="vMenu">Retour au menu</button></div>`);
  $('#vShare').onclick=()=>shareCard('Mode survie',fmt(n)+' main'+(n>1?'s':''),n>prev?'Nouveau record de survie':'Record : '+fmt(sv.best)+' mains');
  $('#vAgain').onclick=()=>{closeSheet(true);enterTour(true);banner('Survie',1500)};
@@ -2751,7 +2825,7 @@ const lbNum=v=>Math.min(1e12,Math.max(0,Math.floor(+v||0)));
 const lbNm=v=>typeof v==='string'?v.replace(/[<>]/g,'').trim().slice(0,16):'';
 const lbSm=v=>typeof v==='string'&&/^\d{4}-\d{2}$/.test(v)?v:'';
 const lbClean=d=>({sm:lbSm(d&&d.sm),ss:lbNum(d&&d.ss),best:lbNum(d&&d.best),n:lbNum(d&&d.n),last:lbNum(d&&d.last),bal:lbNum(d&&d.bal),ser:lbNum(d&&d.ser),jp:lbNum(d&&d.jp),sv:lbNum(d&&d.sv),nm:lbNm(d&&d.nm)});
-const LBC=[{f:'ss',t:'Saison',u:()=>'XP ce mois-ci'},{f:'best',t:'Tournoi',u:r=>`${fmt(r.n)} tournoi${r.n>1?'s':''}`},{f:'sv',t:'Survie',u:()=>'mains tenues'},{f:'bal',t:'Record',u:()=>'jetons au plus haut'},{f:'ser',t:'Série',u:()=>'victoires d’affilée'},{f:'jp',t:'Jackpot',u:()=>'plus gros gain aux machines'}];
+const LBC=[{f:'ss',t:'Saison',u:()=>'XP ce mois-ci'},{f:'best',t:'Tournoi',u:r=>`${fmt(r.n)} tournoi${r.n>1?'s':''}`},{f:'sv',t:'Survie',u:()=>'mains tenues'},{f:'bal',t:'Record',u:()=>'coins au plus haut'},{f:'ser',t:'Série',u:()=>'victoires d’affilée'},{f:'jp',t:'Jackpot',u:()=>'plus gros gain aux machines'}];
 const lbStats=()=>{const P=prof();return{bal:lbNum(P.best),ser:lbNum(P.st&&P.st.bstr),jp:lbNum(P.sl&&P.sl.best)}};
 function lbWrite(f){
  if(!DB||!UID)return lbQ;
@@ -2781,11 +2855,11 @@ function openBoard(f='bal'){
 }
 function openTourLobby(){
  const tn=prof().tn||{best:0,n:0,last:0},sv=prof().sv||{best:0,n:0,last:0},svOK=svOk();
- openSheet('Tournoi',`<p class="q">30 mains avec 1 000 jetons de tournoi. Finis avec le plus de jetons possible. Ton vrai solde n’est pas touché.</p>
+ openSheet('Tournoi',`<p class="q">30 mains avec 1 000 coins de tournoi. Finis avec le plus de coins possible. Ton vrai solde n’est pas touché.</p>
  <div class="hero" style="margin-top:12px"><div><b>${tn.n?fmt(tn.best):'—'}</b><small>Ton record</small></div><div><b>${fmt(tn.n)}</b><small>Tournois finis</small></div><div><b>${tn.n?fmt(tn.last):'—'}</b><small>Dernier score</small></div></div>
  <div class="stack-btns"><button class="btn pri" id="tStart">Commencer le tournoi</button></div>
  <h3 class="osec">Défi entre amis</h3><p class="q">20 mains sur le même sabot que ton ami, avec un code à partager.</p><div class="stack-btns"><button class="btn" id="tChal">Créer ou relever un défi</button></div>
- <h3 class="osec">Mode survie</h3><p class="q">500 jetons au départ. La mise minimum monte de 10 toutes les 5 mains. Tiens le plus de mains possible.</p>
+ <h3 class="osec">Mode survie</h3><p class="q">500 coins au départ. La mise minimum monte de 10 toutes les 5 mains. Tiens le plus de mains possible.</p>
  <div class="hero" style="margin-top:12px"><div><b>${sv.n?fmt(sv.best):'—'}</b><small>Ton record</small></div><div><b>${fmt(sv.n)}</b><small>Parties</small></div><div><b>${sv.n?fmt(sv.last):'—'}</b><small>Dernière partie</small></div></div>
  <div class="stack-btns"><button class="btn${svOK?' pri':''}" id="vStart" ${svOK?'':'disabled'}>${svOK?'Commencer la survie':LOCK+'Niveau '+SVLV+' requis · encore '+fmt(xpTo(SVLV))+' XP'}</button></div>
 `);
@@ -2882,32 +2956,36 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#chat').classLis
 const MENU=$('#menu');
 function updMenu(){
  const P=prof(),{p}=achPts(),t=P.tr;
- $('#mBal').textContent=fmt(P.bal+(TRN?0:R.bet))+' jetons';
+ $('#mBal').textContent=fmt(P.bal+(TRN?0:R.bet));
  $('#mRank').textContent=`${RANG[rankOf(p)][1]} · ${fmt(p)} points`;
  $('#mPlay').textContent=P.st.h?'Continuer':'Jouer';
- $('#mPlaySub').textContent=P.st.h?`${fmt(P.st.h)} main${P.st.h>1?'s':''} jouée${P.st.h>1?'s':''}`:'1 000 jetons pour commencer';
- $('#mTrainSub').textContent=t.dec?`Précision ${pct(t.good,t.dec)}`:'Sans jetons, corrigé';
+ $('#mPlaySub').textContent=P.st.h?`${fmt(P.st.h)} main${P.st.h>1?'s':''} jouée${P.st.h>1?'s':''}`:'1 000 coins pour commencer';
+ $('#mTrainSub').textContent=t.dec?`Précision ${pct(t.good,t.dec)}`:'Sans coins, corrigé';
  [...$('#mSeats').children].forEach(b=>b.classList.toggle('on',+b.dataset.n===S.opt.seats));
  $('#mTourSub').textContent=P.tn&&P.tn.n?`Record ${fmt(P.tn.best)}`:'30 mains · défi entre amis';
  {const dc=dcCheck(),wk=wkCheck(),n=dc.ids.filter(id=>dc.ok[id]).length,w=wk.ids.filter(id=>wk.ok[id]).length;$('#mDcSub').textContent=`Jour ${n}/3 · Sem. ${w}/3`}
  {const u=nextUnlock(p);$('#mNext').hidden=!u;if(u){$('#mNextBar').style.width=(u.frac*100).toFixed(1)+'%';$('#mNextT').textContent=`Plus que ${fmt(u.left)} point${u.left>1?'s':''} · ${unlockName(u)}`}}
- $('#mPav').innerHTML=avaSVG(avaOk(P.opt.ava|0)?P.opt.ava|0:0);$('#mNick').textContent=nickOf()||'Choisis ton pseudo';{const sv=P.sv;$('#mSvSub').textContent=sv&&sv.n?`Ton record : ${fmt(sv.best)} main${sv.best>1?'s':''}`:'500 jetons · tiens le plus longtemps possible'}
+ $('#mPav').innerHTML=avaSVG(avaOk(P.opt.ava|0)?P.opt.ava|0:0);$('#mNick').textContent=nickOf()||'Choisis ton pseudo';{const sv=P.sv;$('#mSvSub').textContent=sv&&sv.n?`Ton record : ${fmt(sv.best)} main${sv.best>1?'s':''}`:'500 coins · tiens le plus longtemps possible'}
  {const s=ssGet(),nx=SST[s.got];$('#mSsn').innerHTML=`<b>Saison de ${MOIS[+s.m.slice(5)-1]}</b><span>${nx?`palier ${s.got+1} · ${fmt(s.xp)} / ${fmt(nx.xp)} XP`:'tous les paliers atteints'}</span>`}
 $('#mCr').textContent=fmt(crGet());$('#mDot').hidden=!cofReady();
  $('#mNickS').textContent=P.opt.tt||(nickOf()?'Profil':'');
  {const v=lvOf(P.xp);$('#mLvB').textContent=v.L;$('#mLvN').textContent='Niveau '+v.L;$('#mLvX').textContent=v.need?`${fmt(v.x)} / ${fmt(v.need)} XP`:'Niveau max';$('#mLvBar').style.width=(v.need?v.x/v.need*100:100).toFixed(1)+'%';
-  const ok=slotsOK();$('#mSlots').classList.toggle('lock',!ok);$('#mSlSub').innerHTML=ok?`Dès ${SLMIN} jetons`:`${LOCK}Niveau ${SLLV} requis`}
+  const ok=slotsOK();$('#mSlots').classList.toggle('lock',!ok);$('#mSlSub').innerHTML=ok?`Dès ${SLMIN} coins`:`${LOCK}Niveau ${SLLV} requis`}
  $('#mWE').hidden=!isWE();
  if(DB&&lbReady)lbTouch();
  $('#mSave').textContent=cloud?'Partie sauvegardée sur ton compte Claude':'Partie sauvegardée sur cet appareil';
+ hubUpd();
 }
 function showMenu(){updMenu();MENU.classList.add('on');MENU.removeAttribute('aria-hidden')}
 function hideMenu(){MENU.classList.remove('on');MENU.setAttribute('aria-hidden','true')}
 function enterTrain(){if(TRN)return;refundBets();if(R.dirty)clearNow();REAL=S;S=fresh();S.bal=1e9;S.av=2;S.opt=REAL.opt;TRN=true;R.tses={dec:0,good:0};R.cAsk=false;document.body.classList.add('trn');showBal();updCnt();setCtl()}
 function exitTrain(){if(!TRN)return;if(R.dirty)clearNow();R.bet=0;R.seats.forEach(h=>{h.bet=0;chipsOn(h,0)});S=REAL;REAL=null;TRN=false;document.body.classList.remove('trn');if(fbEl){fbEl.remove();fbEl=null}updCnt();shown=S.bal;showBal();markSel();setCtl();progress();save()}
-MENU.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+MENU.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const g=e.target.closest('[data-g]');if(g)gameGo(g.dataset.g);return}
  if(b.dataset.n){setSeats(+b.dataset.n);updMenu();return}
- const m=b.dataset.m;
+ if(b.dataset.tab){hubTab(b.dataset.tab);return}
+ menuAct(b.dataset.m)});
+MENU.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.g){e.preventDefault();gameGo(e.target.dataset.g)}});
+function menuAct(m){
  if(m==='play'){exitTrain();if(!SES)SES=sesNew();setCtl();hideMenu();setTimeout(()=>banner('Faites vos jeux',1400),D(350))}
  else if(m==='train'){enterTrain();hideMenu();setTimeout(()=>banner('Entraînement',1400),D(350))}
  else if(m==='slots')slOpen();
@@ -2921,7 +2999,93 @@ MENU.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  else if(m==='tour')openTourLobby()
  else if(m==='dc')openDc();else if(m==='board')openBoard();else if(m==='chal')openChal();
  else if(m==='ach')openAch();else if(m==='stats')openStats();else if(m==='hist')openHist();else if(m==='strat')openStrat();else if(m==='rules')openRules();else if(m==='opt')openOpt();
-});
+ else if(m==='cof')cofTake();else if(m==='cofR'){cofTake();openRew()}else if(m==='bj')openBJ();
+}
+/* ---------- accueil « plateau » : la liste des jeux ----------
+   Pour ajouter un jeu : une ligne dans GAMES (nom, couleur, visuel, action).
+   soon:1 l'affiche « Bientôt » sans l'ouvrir. */
+const HSHOE='<svg viewBox="0 0 62 62"><defs><linearGradient id="hsG" x1="0" x2="1"><stop offset="0" stop-color="#9c7a34"/><stop offset=".5" stop-color="#f2d68e"/><stop offset="1" stop-color="#9c7a34"/></linearGradient></defs><g transform="rotate(-12 31 31)"><path d="M16 6V28A15 15 0 0 0 46 28V6" fill="none" stroke="url(#hsG)" stroke-width="10"/><g fill="#1a1408"><circle cx="16" cy="13" r="1.6"/><circle cx="16" cy="23" r="1.6"/><circle cx="46" cy="13" r="1.6"/><circle cx="46" cy="23" r="1.6"/><circle cx="21" cy="37" r="1.6"/><circle cx="41" cy="37" r="1.6"/></g></g></svg>';
+const GAMES=[
+ {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''} · 1 à 3 mains`:'Bats le croupier, 1 à 3 mains'},
+  art:()=>`<div class="ga bjart"><div class="c c1">${face({r:'A',s:0})}</div><div class="c c2">${face({r:'K',s:1})}</div><div class="ch h1">${chipSVG(500)}</div><div class="ch h2">${chipSVG(1000)}</div></div>`,
+  modes:[['play','Partie'],['sv','Survie'],['tour','Tournoi']],go:()=>openBJ()},
+ {id:'slots',n:'Machines<br>à sous',k:'sl',lock:()=>!slotsOK(),sub:()=>slotsOK()?'2 machines · 97 %':`${LOCK}Niveau ${SLLV} requis`,
+  art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
+ {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · la partage',art:()=>`<div class="ga rlart">${rlWheelSVG()}</div>`,go:()=>rlOpen()},
+ {id:'vp',n:'Poker',k:'pk',sub:()=>'5 cartes · jusqu’à ×800',art:()=>`<div class="ga pkart">${['10','J','Q','K','A'].map((r,i)=>`<div class="c k${i}">${face({r,s:1})}</div>`).join('')}</div>`,go:()=>openVP()},
+ {id:'horse',n:'Courses',k:'soon',soon:1,sub:()=>'Parie sur un cheval',art:()=>`<div class="ga soart">${HSHOE}</div>`}
+];
+function hubGames(){
+ const box=$('#hGames');if(!box)return;
+ if(!box.firstChild)box.innerHTML=GAMES.map(g=>`<div class="gt gt-${g.k}${g.big?' big':''}" data-g="${g.id}" role="button" tabindex="${g.soon?-1:0}" aria-label="${g.n.replace('<br>',' ')}${g.soon?' (bientôt)':''}">${g.art()}${g.soon?'<span class="gsoon">Bientôt</span>':''}<div class="gtx"><b>${g.n}</b><small id="gs-${g.id}"></small></div>${g.modes?`<div class="gm">${g.modes.map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('')}</div>`:''}</div>`).join('');
+ GAMES.forEach(g=>{const e=$('#gs-'+g.id);if(e)e.innerHTML=g.sub();const t=box.querySelector(`[data-g="${g.id}"]`);if(t&&g.lock)t.classList.toggle('lock',g.lock())});
+}
+function gameGo(id){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.soon){toast(g.n.replace('<br>',' ')+' arrive bientôt','Ce jeu sera ajouté dans une prochaine mise à jour','tip');return}g.go()}
+const hli=(x,t,sub,cls='')=>`<button class="hli${cls?' '+cls:''}" data-x="${x}"><span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`;
+function hliBind(keep=[]){$('#shB').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const m=b.dataset.x;if(!keep.includes(m))closeSheet(true);menuAct(m)})}
+const SHEETS=['sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','ach','stats','hist','opt','board','rules','cofR','bj'];
+function openBJ(){
+ const P=prof(),t=P.tr,sv=P.sv;
+ openSheet('Blackjack',`<p class="osub" style="margin-top:0">Approche 21 sans dépasser et bats le croupier.</p><div class="hl">
+ ${hli('play',P.st.h?'Continuer la partie':'Partie normale',P.st.h?`${fmt(P.st.h)} mains jouées · tes vrais coins`:'Tes vrais coins · le blackjack paie 3 contre 2','au')}
+ ${hli('sv','Mode survie',sv&&sv.n?`Ton record : ${fmt(sv.best)} main${sv.best>1?'s':''}`:'500 coins · la mise minimum monte')}
+ ${hli('tour','Tournoi',P.tn&&P.tn.n?`Ton record : ${fmt(P.tn.best)}`:'30 mains avec 1 000 coins de tournoi')}
+ ${hli('chal','Défi entre amis','Les mêmes cartes que ton ami, comparez vos scores')}
+ ${hli('train','Entraînement',t.dec?`Précision ${pct(t.good,t.dec)} · chaque coup corrigé`:'Sans coins · chaque coup corrigé')}
+ ${hli('strat','Table de stratégie','Le meilleur coup pour chaque main')}
+ </div>
+ <div class="mseats hseats"><span>Places à la table<small>Joue 1, 2 ou 3 mains à la fois</small></span><div class="seg" id="bjSeats">${[1,2,3].map(n=>`<button data-n="${n}" class="${S.opt.seats===n?'on':''}" aria-label="${n} place${n>1?'s':''}">${n}</button>`).join('')}</div></div>
+ <div class="stack-btns" style="margin-top:12px"><button class="btn" data-x="modes">Comment marchent les modes de jeu ?</button></div>`);
+ hliBind(SHEETS);
+ $('#bjSeats').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSeats(+b.dataset.n);updMenu();[...$('#bjSeats').children].forEach(x=>x.classList.toggle('on',+x.dataset.n===S.opt.seats))};
+}
+function cofInfo(){const rd=cofReady(),st=cofStreak(),nx=rd?cofGain(st&&prof().opt.cof.d===yday()?st+1:1)*MULT():0;return{rd,st,nx}}
+function cofTake(){if(!cofReady()){toast('Coffre déjà ouvert','Reviens demain pour le prochain','tip');return false}
+ const c=prof().opt.cof,s=c&&c.d===yday()?c.st+1:1,g=cofGain(s);prof().opt.cof={d:today(),st:s};crAdd(g);if(!TRN&&!TOUR)progress();save();
+ toast('Coffre ouvert',`+${g*MULT()} billets${isWE()?' · week-end doré':''}${s>1?` · série de ${s} jours`:''}`,'ach');updMenu();return true}
+function openRank(){
+ if(DB){openBoard('bal');return}
+ const P=prof();
+ openSheet('Classement',`<div class="hrkb"><small>Ta fortune</small><b>${fmt(P.bal)}</b><span>Ton record : ${fmt(P.best)} coins</span></div>
+ <p class="osub" style="text-align:center">Le but : devenir le plus riche. Le classement en ligne entre tous les joueurs arrive bientôt.</p>
+ <div class="hl">${hli('chal','Défier un ami','Les mêmes cartes, comparez vos scores')}${hli('stats','Tes statistiques','Gains, séries et records')}</div>`);
+ hliBind(SHEETS);
+}
+function openRew(){
+ const P=prof(),{rd,st,nx}=cofInfo(),dc=dcCheck(),wk=wkCheck(),n=dc.ids.filter(id=>dc.ok[id]).length,w=wk.ids.filter(id=>wk.ok[id]).length,s=ssGet(),ns=SST[s.got],v=lvOf(P.xp),a=achPts();
+ openSheet('Récompenses',`<div class="hl">
+ ${hli('cofR','Coffre du jour',rd?`+${fmt(nx)} billets à récupérer${st>1?` · série de ${st} jours`:''}`:'Déjà ouvert · reviens demain',rd?'au':'')}
+ ${hli('dc','Défis et missions',`Aujourd’hui ${n}/3 · cette semaine ${w}/3`)}
+ ${hli('ssn',`Saison de ${MOIS[+s.m.slice(5)-1]}`,ns?`Palier ${s.got+1} · ${fmt(s.xp)} / ${fmt(ns.xp)} XP`:'Tous les paliers atteints')}
+ ${hli('ach','Succès',`${fmt(a.n)} débloqué${a.n>1?'s':''} · ${fmt(a.p)} points`)}
+ ${hli('lvl','Niveaux',`Niveau ${v.L} · ce que tu débloques`)}
+ </div>`);
+ hliBind(SHEETS);
+}
+function openMe(){
+ openSheet('Profil',`<div class="hl">
+ ${hli('pro','Mon profil','Pseudo, avatar et titre')}
+ ${hli('shop','Boutique',`${fmt(crGet())} billets · avatars, tapis, dos de cartes`)}
+ ${hli('stats','Statistiques','Tes chiffres de jeu')}
+ ${hli('hist','Historique','Tes dernières parties')}
+ ${hli('opt','Options','Sons, effets, sauvegarde')}
+ </div><p class="save">${esc($('#mSave').textContent)}</p>`);
+ hliBind(SHEETS);
+}
+function hubTab(t){
+ document.querySelectorAll('.hnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ if(t==='games'){$('#hScroll').scrollTo({top:0,behavior:'smooth'});return}
+ if(t==='rank')openRank();else if(t==='rew')openRew();else if(t==='me')openMe();
+}
+new MutationObserver(()=>{if(!sheet.classList.contains('on'))document.querySelectorAll('.hnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='games'))}).observe(sheet,{attributes:true,attributeFilter:['class']});
+function hubUpd(){
+ const P=prof(),{p}=achPts(),{rd,st,nx}=cofInfo();
+ $('#hRk').textContent=RANG[rankOf(p)][1];
+ const g=$('#hCof');g.classList.toggle('off',!rd);$('#hCofS').textContent=rd?`+${fmt(nx)} billets t’attendent${st>1?` · série de ${st} jours`:''}`:'Déjà ouvert · reviens demain';$('#hCofB').textContent=rd?'Ouvrir':'Demain';
+ $('#hDot').hidden=!rd;
+ hubGames();
+}
+
 $('#bMenu').onclick=()=>{if(busy||R.phase!=='bet'){toast('Termine la main en cours','Le menu sera accessible juste après','tip');return}
  if(TOUR){openSheet(R.tn.sv?'Quitter la survie ?':'Quitter le tournoi ?',`<p class="q" style="margin-bottom:14px">Si tu quittes maintenant, ${R.tn.sv?'cette partie de survie':'ce tournoi'} est abandonné${R.tn.sv?'e':''} et ne compte pas.</p><div class="stack-btns"><button class="btn" id="tStay">Continuer</button><button class="btn danger" id="tQuit">Abandonner</button></div>`);$('#tStay').onclick=()=>closeSheet();$('#tQuit').onclick=()=>{closeSheet(true);refundBets();tourEnd(false);showMenu()};return}const ses=SES&&SES.h?SES:null;SES=null;refundBets();exitTrain();showMenu();if(ses)openSes(ses)};
 $('#bAch').onclick=openAch;
@@ -2930,7 +3094,7 @@ $('#bOpt').onclick=openOpt;
 
 /* ---------- machines à sous ---------- */
 /* =====================================================================
-   MACHINES À SOUS : deux machines, mêmes jetons que la table.
+   MACHINES À SOUS : deux machines, mêmes coins que la table.
    Les bandes et les gains ont été réglés par calcul exact puis vérifiés
    par simulation : environ 94 % des mises reviennent au joueur.
    Classique : un tour sur cinq gagne, et chaque gain vaut au moins 2 × la mise.
@@ -3179,8 +3343,8 @@ function rlDraw(){const t=rlTot(),P=rlP();
  const lt=RL.last?Object.values(RL.last).reduce((a,v)=>a+v,0):0;$('#rlRep').disabled=RL.busy||!RL.last||t>0||lt>S.bal;$('#rlRep').innerHTML=RL.last&&!t?`<b>Rejouer</b><small>${fmt(lt)}</small>`:'<b>Rejouer</b>';
  $('#rlHist').innerHTML=P.h.slice(-12).reverse().map((n,i)=>`<span class="${rlCol(n)}${i?'':' nw'}">${n}</span>`).join('')}
 let rlStack=[];
-function rlBet(k){if(RL.busy)return;const t=rlTot(),cur=RL.bets[k]||0,v=Math.min(RL.ch,S.bal-t,RLMAX-cur);if(v<=0){toast(cur>=RLMAX?'Mise maximum sur cette case':'Plus assez de jetons',cur>=RLMAX?`${fmt(RLMAX)} jetons au plus par case`:'Choisis un jeton plus petit','tip');return}
- RL.bets[k]=cur+v;rlStack.push([k,v]);SFX.chip();$('#rlMsg').textContent=`${rlName(k)} · ${fmt(RL.bets[k])} jetons`;rlDraw()}
+function rlBet(k){if(RL.busy)return;const t=rlTot(),cur=RL.bets[k]||0,v=Math.min(RL.ch,S.bal-t,RLMAX-cur);if(v<=0){toast(cur>=RLMAX?'Mise maximum sur cette case':'Plus assez de coins',cur>=RLMAX?`${fmt(RLMAX)} coins au plus par case`:'Choisis un jeton plus petit','tip');return}
+ RL.bets[k]=cur+v;rlStack.push([k,v]);SFX.chip();$('#rlMsg').textContent=`${rlName(k)} · ${fmt(RL.bets[k])} coins`;rlDraw()}
 function rlLayout(){const el=RLS();if(!RL.on)return;const cs=getComputedStyle(el),H=el.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),land=matchMedia('(orientation:landscape) and (min-width:700px)').matches,g=8;
  const used=land?$('#roul .shd').offsetHeight+$('.rlctl').offsetHeight+$('#rlMsg').offsetHeight+g*3+42:$('#roul .shd').offsetHeight+$('.rltop').offsetHeight+$('#rlChips').offsetHeight+$('.rlctl').offsetHeight+$('#rlMsg').offsetHeight+g*5+42+6;
  const rh=Math.max(17,Math.min(36,(H-used)/14));el.style.setProperty('--rh',rh.toFixed(1)+'px');requestAnimationFrame(rlZones)}
@@ -3226,7 +3390,7 @@ async function rlSpin(){
  RL.last=bets;RL.bets={};rlStack=[];
  const cell=$(`#rlTab [data-k="n${x}"]`);cell&&cell.classList.add('win');wins.forEach(kk=>{const e=document.querySelector(`#rlTab [data-k="${kk}"]`);e&&e.classList.add('win')});
  $('#rlRes').innerHTML=`<b class="${rlCol(x)}">${x}</b><small>${x===0?'Zéro':RLRED.has(x)?'Rouge':'Noir'}${x?` · ${x%2?'Impair':'Pair'} · ${x<=18?'1 à 18':'19 à 36'}`:''}</small>`;
- $('#rlMsg').textContent=net>0?`Gagné : +${fmt(net)} jetons`:ret>0?`Tu récupères ${fmt(ret)} sur ${fmt(t)}${x===0?' (la partage)':''}`:'Perdu cette fois';
+ $('#rlMsg').textContent=net>0?`Gagné : +${fmt(net)} coins`:ret>0?`Tu récupères ${fmt(ret)} sur ${fmt(t)}${x===0?' (la partage)':''}`:'Perdu cette fois';
  if(net>0){SFX.coins(ret/t);if(net>=t*10&&prof().opt.fx!==false)chipRain(30)}else if(!ret)SFX.lose();
  save();addXp(XPH.rl);dcAdd('rl');if(bets['n'+x])dcAdd('rlpl');progress();RL.busy=false;rlDraw();
  if(S.bal<RLCH[0]&&S.bal<SLMIN&&S.bal<TABLE.min)setTimeout(gameOver,900);
@@ -3240,7 +3404,7 @@ function rlRules(){openSheet('Roulette',`<div class="rules">
  <table class="ptab"><tr><td>Plein (un numéro)</td><td>35 contre 1</td></tr><tr><td>À cheval (2 numéros voisins) : touche la ligne entre deux cases</td><td>17 contre 1</td></tr><tr><td>Carré (4 numéros) : touche le coin commun</td><td>8 contre 1</td></tr><tr><td>Douzaine ou colonne (2:1)</td><td>2 contre 1</td></tr><tr><td>Rouge, noir, pair, impair, 1-18, 19-36</td><td>1 contre 1</td></tr></table>
  <p><b>Le zéro</b> : il est vert et ne compte ni pour rouge ni pour noir, ni pair ni impair. Règle « la partage », plus généreuse qu’un casino ordinaire : si le zéro sort, tu récupères la moitié de tes mises sur les chances simples (rouge, noir, pair, impair, 1-18, 19-36).</p>
  <p><b>Équité</b> : le casino garde environ 2,7 % sur les pleins, douzaines et colonnes, et seulement 1,35 % sur les chances simples grâce à la partage.</p>
- <p><b>Boutons</b> : Annuler retire ton dernier jeton, Rejouer remet les mises du tour précédent. ${fmt(RLMAX)} jetons au plus par case.</p></div>
+ <p><b>Boutons</b> : Annuler retire ton dernier jeton, Rejouer remet les mises du tour précédent. ${fmt(RLMAX)} coins au plus par case.</p></div>
  <div class="stack-btns"><button class="btn" id="rlBk">Retour à la roulette</button></div>`);$('#rlBk').onclick=()=>closeSheet()}
 
 /* ---------- état ---------- */
@@ -3300,11 +3464,11 @@ function slCtl(){
  const sp=$('#slSpin');
  SLS.classList.toggle('busy',!!SL.busy);SLS.classList.toggle('auto',!!SL.auto);
  if(fs){sp.disabled=SL.busy;sp.innerHTML=`<svg class="spi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.2v4.4h-4.4"/></svg><span><b>Tours gratuits</b><small>${P.fs.left} restant${P.fs.left>1?'s':''} · gains ×2</small></span>`}
- else{sp.disabled=SL.busy||S.bal<bet;sp.innerHTML=`<svg class="spi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.2v4.4h-4.4"/></svg><span><b>Spin</b><small>${fmt(bet)} jetons</small></span>`}
+ else{sp.disabled=SL.busy||S.bal<bet;sp.innerHTML=`<svg class="spi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.2v4.4h-4.4"/></svg><span><b>Spin</b><small>${fmt(bet)} coins</small></span>`}
  $('#slLever').disabled=sp.disabled||fs;
  const au=$('#slAuto');au.disabled=fs||(!SL.auto&&(SL.busy||S.bal<bet));
  au.innerHTML=SL.auto?`<b>Stop</b><small>encore ${SL.auto}</small>`:'<b>Auto</b><small>10 tours</small>';
- $('#slInfoT').textContent=fs?'Les tours gratuits se jouent tout seuls':S.bal<bet?(S.bal>=M.bets[0]?'Baisse ta mise pour continuer':`Il faut au moins ${fmt(M.bets[0])} jetons pour cette machine`):'Touche ⓘ pour voir les gains et les lignes';
+ $('#slInfoT').textContent=fs?'Les tours gratuits se jouent tout seuls':S.bal<bet?(S.bal>=M.bets[0]?'Baisse ta mise pour continuer':`Il faut au moins ${fmt(M.bets[0])} coins pour cette machine`):'Touche ⓘ pour voir les gains et les lignes';
 }
 
 /* ---------- lignes gagnantes ---------- */
@@ -3461,7 +3625,7 @@ function openPay(){
    +`<tr><td><span class="sy">${symSVG('D')}</span></td><td>Diamant, n’importe où<small>3 · 4 · 5 donnent ${[3,4,5].map(k=>M.sc[k][1]).join(' · ')} tours gratuits</small></td><td>${[3,4,5].map(k=>fmt(M.sc[k][0]*bet)).join(' · ')}</td></tr>`;
  }
  const lg=M.lines.map((ln,li)=>`<div><i style="grid-template-columns:repeat(${M.reels},9px);--lc:${LCOL[li]}">${[0,1,2].map(row=>ln.map(r=>`<span class="${r===row?'on':''}"></span>`).join('')).join('')}</i>Ligne ${li+1}</div>`).join('');
- openSheet(M.name,`<p class="osub" style="margin-top:0">Gains en jetons pour ta mise de <b>${fmt(bet)}</b>, soit ${fmt(lb)} par ligne. ${M.reels===5?'Les symboles comptent de gauche à droite, à partir du premier rouleau.':'Les symboles comptent de gauche à droite.'} Seul le plus gros gain de chaque ligne compte.</p>
+ openSheet(M.name,`<p class="osub" style="margin-top:0">Gains en coins pour ta mise de <b>${fmt(bet)}</b>, soit ${fmt(lb)} par ligne. ${M.reels===5?'Les symboles comptent de gauche à droite, à partir du premier rouleau.':'Les symboles comptent de gauche à droite.'} Seul le plus gros gain de chaque ligne compte.</p>
  <table class="ptab ${M.id}">${t}</table>
  ${M.sc?'<p class="osub">Pendant les tours gratuits, tous les gains sont doublés et les diamants peuvent en redonner.</p>':''}
  <h3 class="cat">Les ${M.lines.length} lignes</h3><div class="lgrid">${lg}</div>
@@ -3488,11 +3652,11 @@ const TUT=[
   pic:()=>`<div class="tcards"><div class="c">${face({r:'A',s:0})}</div><div class="c">${face({r:'K',s:1})}</div><span class="t21">21</span></div>`},
  {c:'Les bases',t:'Joue ta main',p:'Touche un jeton puis Distribuer. Le coup conseillé brille en argent.',
   pic:()=>`<div class="tacts"><div><b>Tirer</b><small>une carte de plus</small></div><div><b>Rester</b><small>tu gardes ta main</small></div><div class="hi"><b>Doubler</b><small>mise ×2, une carte</small></div><div><b>Séparer</b><small>une paire, deux mains</small></div></div>`},
- {c:'Les modes',t:'Plusieurs façons de jouer',p:'Tout part du menu. Entraînement, tournoi et survie ne touchent pas tes jetons.',
+ {c:'Les modes',t:'Plusieurs façons de jouer',p:'Tout part du menu. Entraînement, tournoi et survie ne touchent pas tes coins.',
   pic:()=>`<div class="tmodes"><div><b>Entraînement</b><small>chaque coup corrigé</small></div><div><b>Tournoi</b><small>30 mains, ton record</small></div><div><b>Mode survie</b><small>tiens le plus longtemps</small></div><div><b>Machines à sous</b><small>levier et SPIN</small></div><div><b>Poker 5 cartes</b><small>garde, échange</small></div><div><b>Défis et missions</b><small>jour et semaine</small></div></div>`},
  {c:'Ta progression',t:'Progresse',p:'Monte de niveau, ouvre le coffre du jour et dépense tes billets en boutique. Dans ton profil, crée ton propre avatar avec le bouton +.',
   pic:()=>`<div class="tcol"><div class="tsv tbl">${CRN}<div><b>Coffre du jour</b><small>des billets à dépenser en boutique</small></div></div><div class="tavs">${[0,5,12,15].map(i=>`<span class="pav">${avaSVG(i)}</span>`).join('')}</div></div>`},
- {c:'Ta progression',t:'À toi de jouer',p:'Tout se règle dans Options. Plus de jetons ? Tout repart à zéro, sauf ton profil et tes billets.',link:1,
+ {c:'Ta progression',t:'À toi de jouer',p:'Tout se règle dans Options. Plus de coins ? Tout repart à zéro, sauf ton profil et tes billets.',link:1,
   pic:()=>{const p=achPts().p;return`<div class="tprog"><svg class="tico" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></svg><small>Niveau ${lvOf(prof().xp).L} · ${RANG[rankOf(p)][1]} · ${fmt(p)} points</small></div>`}}];
 const TUT_V=3,TUT_SET=TUT.findIndex(d=>d.c==='Les réglages');
 let tutI=0,tutHideT=0;
