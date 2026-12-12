@@ -1,7 +1,7 @@
 {
- "name": "Royal 21",
- "short_name": "Royal 21",
- "description": "Royal 21 : blackjack réaliste, succès, entraînement et stratégie.",
+ "name": "Nightcap",
+ "short_name": "Nightcap",
+ "description": "Nightcap : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol et plus.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
@@ -10,8 +10,23 @@
  "background_color": "#050a16",
  "theme_color": "#0a1430",
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ]
 }
