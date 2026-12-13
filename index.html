@@ -633,6 +633,14 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .mgres span{font-size:15px;font-weight:800}.mgres.w b{color:#f2d68e}.mgres.w span{color:#7fe0a8}.mgres.l b{color:#e6e9ee}.mgres.l span{color:#ff8a8a}.mgres.d span{color:#e6e9ee}
 /* ---------- Quatre en ligne ---------- */
 .q4s{--mgt:rgba(31,63,122,.38)}
+.q4mode{margin-top:12px}.q4mode button{flex:1;width:auto;font-size:13.5px}
+.q4list{display:flex;flex-direction:column;gap:6px;text-align:left}
+.q4p{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border:1px solid rgba(226,230,236,.16);background:rgba(255,255,255,.04)}
+.q4p span{flex:1;min-width:0;line-height:1.2}.q4p b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q4p small{font-size:12px;color:var(--dim)}
+.q4p .btn{flex:none;height:38px;padding:0 14px;font-size:14px}
+.q4p.in{border-color:#d9b45f;background:rgba(217,180,95,.1)}.q4p.in small{color:#f2d68e}
+.q4p.off{opacity:.55}.q4p em{font-style:normal;font-size:12px;color:#ff8a8a}
+.q4empty{margin:2px 0 0;font-size:13px;color:var(--dim);line-height:1.45;text-align:center}
 .q4d{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none}
 .q4d.p1{background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a53c 55%,#7a5418)}
 .q4d.p2{background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8323a 55%,#6a0d14)}
@@ -1332,6 +1340,37 @@ const NF=new Intl.NumberFormat('fr-FR');
 const fmt=n=>NF.format(Math.round(n));
 const short=v=>v>=1000?(v/1000)+'K':String(v);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* =====================================================================
+   NET : la SEULE porte réseau du multijoueur. Les jeux ne parlent qu'à NET, jamais au réseau.
+   Aujourd'hui : la capacité « room » de l'artifact Claude (état partagé en direct, rien n'est stocké).
+   Ailleurs (GitHub Pages, future appli Play Store) NET.ok reste false : le multijoueur se cache.
+   Pour le Play Store : réécrire UNIQUEMENT ce bloc (ex. Firebase Realtime Database : un nœud
+   par joueur, effacé par onDisconnect, écouté avec onValue) en gardant ces noms :
+   NET.ok         multijoueur disponible ici
+   NET.live       connecté en ce moment
+   NET.id         mon identifiant (une page ouverte = un joueur)
+   NET.set(k,v)   publie MON état complet pour le jeu k (jamais un delta ; null l'efface)
+   NET.others(k)  les autres joueurs connectés qui ont un état pour k : [{id, st}]
+   NET.sub(fn)    appelle fn() à chaque changement ; renvoie de quoi se désabonner
+   ===================================================================== */
+const NET={ok:false,live:false,id:null,R:null,peers:[],fns:new Set(),
+ async init(){
+  try{
+   if(NET.R||!window.claude||typeof window.claude.use!=='function')return;
+   const R=await window.claude.use('room');if(!R||NET.R)return;NET.R=R;
+   const dead=()=>{NET.ok=NET.live=false;NET.peers=[];NET.fire()};
+   R.onPeers(ch=>{const me=ch.peers.find(p=>p.isMe&&p.sameTab);if(me)NET.id=me.peer;
+    NET.peers=ch.peers.filter(p=>!p.isMe&&p.kind==='viewer');NET.fire()},dead);
+   R.onConnection(c=>{NET.live=!!c;NET.fire()},dead);
+   NET.ok=true;NET.fire();
+  }catch(e){}
+ },
+ set(k,v){if(NET.R&&NET.ok)NET.R.presence({[k]:v}).catch(()=>{})},
+ others(k){return NET.peers.map(p=>({id:p.peer,st:p.presence&&p.presence[k]})).filter(x=>x.st&&typeof x.st==='object')},
+ sub(fn){NET.fns.add(fn);return()=>NET.fns.delete(fn)},
+ fire(){NET.fns.forEach(f=>{try{f()}catch(e){}})}
+};
 
 const TABLE={name:'Salon privé',min:10,max:250000};
 /* règles au choix : américain (le croupier vérifie sa carte cachée, tire sur 17 souple) ou européen (pas de carte cachée, reste sur 17) */
@@ -2746,9 +2785,10 @@ function openLegal(){
 <p><b>Ce qui n’existe pas</b> : aucun compte, aucune publicité, aucun traceur, aucune statistique de visite, aucune revente de données.</p>
 <p><b>Ce que voit l’hébergeur</b> : GitHub, qui héberge le jeu, reçoit l’adresse IP de ton appareil au chargement, comme pour tout site web. Le jeu n’appelle aucun autre service.</p>
 <p><b>Code de sauvegarde</b> : il ne contient que ta partie, et seulement si tu choisis de le copier.</p>
+<p><b>Jouer contre un pote</b> : dans la version du jeu ouverte dans Claude, ton pseudo, ta mise et tes coups sont envoyés en direct aux joueurs connectés en même temps que toi. Rien n’est gardé après.</p>
 <p><b>Tes droits</b> : Options › « Effacer toutes mes données » supprime tout, à tout moment.</p>
 <p><b>Polices</b> : Cinzel et Manrope, sous licence libre SIL Open Font License, intégrées au jeu.</p>
-<p class="osub">Mise à jour le 9 décembre 2026.</p></div>
+<p class="osub">Mise à jour le 13 décembre 2026.</p></div>
 <div class="stack-btns"><button class="btn" id="lgBack">Retour aux options</button></div>`);
  $('#lgBack').onclick=openOpt;
 }
@@ -3316,7 +3356,7 @@ const GAMES=[
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
    {id:'cr',n:'Envol',k:'cr',sub:()=>'Encaisse avant la chute',art:()=>`<div class="ga crart"><svg viewBox="0 0 124 82"><defs><radialGradient id="crTg" cx=".95" cy=".05" r=".6"><stop offset="0" stop-color="#f2d68e" stop-opacity=".45"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></radialGradient><linearGradient id="crTf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d68e" stop-opacity=".32"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></linearGradient></defs><rect width="124" height="82" fill="url(#crTg)"/><g fill="#fff3c4">${[[14,10,.9],[34,22,.6],[58,8,1],[72,30,.5],[22,40,.7],[90,14,.6],[46,48,.5],[104,46,.4],[10,62,.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".8"/>`).join('')}</g><path d="M4 78C40 76 70 64 96 36S118 6 120 4V82H4Z" fill="url(#crTf)"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f2d68e" stroke-width="6" stroke-linecap="round" opacity=".25"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f6dc8e" stroke-width="2.6" stroke-linecap="round"/></svg><i>${coinSVG()}</i></div>`,go:()=>mgOpen('cr')},
  {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
- {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>'Contre un bot · jusqu’à ×2,6',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
+ {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,6',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
  {id:'horse',n:'Courses',k:'soon',soon:1,sub:()=>'Parie sur un cheval',art:()=>`<div class="ga soart">${HSHOE}</div>`}
 ];
 function hubGames(){
@@ -4015,28 +4055,30 @@ function mgOpen(k){
  MG.k=k;MG.play=false;el.classList.add('on');el.removeAttribute('aria-hidden');document.body.classList.add('slon');hideMenu();
  if(k==='q4')q4Idle();else if(k==='lc')lcIdle();else if(k==='am')amIdle();
  mgBal();if(k==='cr')crIdle();else mgLobby(k)}
-function mgClose(k){MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
+function mgClose(k){if(k==='q4')q4Leave();MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
 function mgBack(k){
  if(k==='cr'&&CR.fly&&CR.out){crBoom(Math.log(CR.m)/CRK);mgClose(k);return}
  if(!MG.play){mgClose(k);return}
  openSheet('Abandonner la partie ?',`<p class="q" style="margin-bottom:14px">Si tu quittes maintenant, la partie est perdue et ta mise de ${fmt(MG.bet)} coins aussi.</p><div class="stack-btns"><button class="btn" id="mgStay">Continuer</button><button class="btn danger" id="mgQuit">Abandonner</button></div>`);
- $('#mgStay').onclick=()=>closeSheet();$('#mgQuit').onclick=()=>{closeSheet(true);if(k==='cr'){cancelAnimationFrame(CR.raf);CR.fly=false;MG.play=false;const P=crP();P.h.push(CR.crash);if(P.h.length>14)P.h=P.h.slice(-14);save()}else mgEnd('l',true);mgClose(k)}}
+ $('#mgStay').onclick=()=>closeSheet();$('#mgQuit').onclick=()=>{closeSheet(true);if(k==='cr'){cancelAnimationFrame(CR.raf);CR.fly=false;MG.play=false;const P=crP();P.h.push(CR.crash);if(P.h.length>14)P.h=P.h.slice(-14);save()}else{if(k==='q4')q4Fin('l');mgEnd('l',true)}mgClose(k)}}
 function mgLobby(k,res){
+ if(k==='q4'){MG.lres=res||'';if(NET.ok&&Q4M.mode==='pote')return q4Lob(res)}
  const D0=MGDEF[k],lv=D0.lv[MG.lv[k]],box=$('#'+k+'Lob');
  const ok=MGB.filter(v=>v<=S.bal);if(MG.bet>S.bal||!MGB.includes(MG.bet))MG.bet=ok.pop()||MGB[0];
  const P=mgP(k);
- box.innerHTML=`<div class="mgcard">${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}
+ box.innerHTML=`<div class="mgcard">${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}${k==='q4'&&NET.ok?q4Modes():''}
  <h3>${D0.lvT}</h3><div class="seg mgseg">${D0.lv.map((x,i)=>`<button data-lv="${i}" class="${i===MG.lv[k]?'on':''}"><b>${x.n}</b><small>${mgX(x.m)}</small></button>`).join('')}</div>
  <h3>Ta mise</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===MG.bet?'on':''}" ${v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('')}</div>
  <p class="mggain">Si tu gagnes : <b>+${fmt(Math.floor(MG.bet*lv.m)-MG.bet)}</b> coins</p>
  ${S.bal<MGB[0]?'<button class="btn mggo poor"><b>Plus assez de coins</b><small>Touche pour en récupérer</small></button>':`<button class="btn pri mggo"><b>${res?'Rejouer':'Jouer'}</b><small>Mise ${fmt(MG.bet)} coins</small></button>`}
  ${P.n?`<p class="mgrec">${fmt(P.n)} partie${P.n>1?'s':''} · ${fmt(P.w)} gagnée${P.w>1?'s':''}</p>`:''}</div>`;
- box.hidden=false;
+ box.hidden=false;if(k==='q4')q4ModeBind(box);
  box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{MG.lv[k]=+b.dataset.lv;mgLobby(k,res)});
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{MG.bet=+b.dataset.b;SFX.chip();mgLobby(k,res)});
  box.querySelector('.mggo').onclick=()=>S.bal<MGB[0]?gameOver():mgStart(k)}
 function mgStart(k){
  if(MG.bet>S.bal){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
+ if(k==='q4')Q4M.on=false;
  const P=mgP(k);S.bal-=MG.bet;P.n++;P.bet+=MG.bet;MG.play=true;MG.k=k;MG.m=MGDEF[k].lv[MG.lv[k]].m;save();mgBal();
  $('#'+k+'Lob').hidden=true;
  if(k==='q4')q4New();else if(k==='am')amNew();else lcNew()}
@@ -4056,7 +4098,7 @@ function mgRules(k){
  if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. 1 vol sur 20 chute dès le départ.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
  const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
  const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Tu commences toujours.</p>
- <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>`
+ <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>${NET.ok?'<p><b>Contre un pote</b> : choisis « Contre un pote », ton pote fait pareil de son côté, puis défie-le. Vous misez la même somme et celui qui défie commence. Le gagnant rafle les deux mises (×2). Si quelqu’un quitte la partie ou reste déconnecté plus de 30 secondes, l’autre gagne.</p>':''}`
  :`<p><b>Le jeu</b> : chacun reçoit 7 cartes. À ton tour, pose une carte de la même couleur ou du même chiffre ou symbole que la carte du dessus. Sinon, pioche une carte : si elle se pose, tu peux la jouer tout de suite.</p>
  <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse (à deux, ça fait passer le tour) · <b>Joker</b> tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur et le suivant pioche 4 cartes et passe son tour.</p>
  <p><b>Dernière carte</b> : quand il te reste 2 cartes, touche « Dernière carte ! » avant de poser l’avant-dernière. Si tu oublies, tu pioches 2 cartes de pénalité.</p>
@@ -4068,7 +4110,9 @@ const Q4={b:[],h:[],turn:1,over:false,busy:false};
 const Q4W=7,Q4H=6;
 function q4Idle(){Q4.b=Array(42).fill(0);Q4.h=Array(7).fill(0);Q4.over=true;q4Draw();$('#q4Msg').textContent='';$('#q4Stake').textContent='';q4Turn(0)}
 function q4New(){
- Q4.b=Array(42).fill(0);Q4.h=Array(7).fill(0);Q4.turn=1;Q4.over=false;Q4.busy=false;const lv=MGDEF.q4.lv[MG.lv.q4];
+ Q4.b=Array(42).fill(0);Q4.h=Array(7).fill(0);Q4.turn=1;Q4.over=false;Q4.busy=false;
+ if(Q4M.on){Q4.turn=Q4M.s===0?1:2;$('#q4BotN').textContent=Q4M.opN;$('#q4Stake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(2)}`;q4Draw();q4Turn(Q4.turn);q4Say();return}
+ const lv=MGDEF.q4.lv[MG.lv.q4];
  $('#q4BotN').textContent='Bot '+lv.n.toLowerCase();$('#q4Stake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;
  q4Draw();q4Turn(1);$('#q4Msg').textContent='À toi : touche une colonne'}
 function q4Turn(t){$('#q4Me').classList.toggle('on',t===1);$('#q4Bot').classList.toggle('on',t===2)}
@@ -4090,6 +4134,7 @@ async function q4Drop(c,p){
  SFX.chip();await wait(260+r*55);return r}
 async function q4Play(c){
  if(!MG.play||Q4.over||Q4.busy||Q4.turn!==1||Q4.h[c]>=6)return;
+ if(Q4M.on){Q4.busy=true;Q4M.mv+=c;q4Pub();await q4Drop(c,1);Q4.busy=false;if(q4Check(1))return;Q4.turn=2;q4Turn(2);q4Say();q4Draw();q4Sync();return}
  Q4.busy=true;await q4Drop(c,1);
  if(q4Check(1)){Q4.busy=false;return}
  Q4.turn=2;q4Turn(2);$('#q4Msg').textContent='Le bot réfléchit…';q4Draw();
@@ -4101,8 +4146,8 @@ async function q4Play(c){
 function q4Check(p){
  const w=q4Win(Q4.b,p);
  if(w){Q4.over=true;w.forEach(([r,c])=>{const e=$(`#q4B .q4c[data-c="${c}"] i[data-r="${r}"]`);e&&e.classList.add('win')});q4Turn(0);
-  $('#q4Msg').textContent=p===1?'4 alignés : tu gagnes !':'Le bot a aligné 4 pions';mgEnd(p===1?'w':'l');return true}
- if(Q4.h.every(h=>h>=6)){Q4.over=true;q4Turn(0);$('#q4Msg').textContent='Plateau plein : égalité';mgEnd('d');return true}
+  $('#q4Msg').textContent=p===1?'4 alignés : tu gagnes !':(Q4M.on?Q4M.opN:'Le bot')+' a aligné 4 pions';q4Fin(p===1?'w':'l');mgEnd(p===1?'w':'l');return true}
+ if(Q4.h.every(h=>h>=6)){Q4.over=true;q4Turn(0);$('#q4Msg').textContent='Plateau plein : égalité';q4Fin('d');mgEnd('d');return true}
  return false}
 /* bot : recherche minimax (négamax avec élagage) sur quelques coups d'avance */
 const Q4ORD=[3,2,4,1,5,0,6];
@@ -4135,6 +4180,101 @@ function q4Bot(lv){
  let best=-1e9,mv=ok[0];const sc=[];
  for(const c of ok){const r=5-h[c];b[r*7+c]=2;h[c]++;const v=-q4Neg(b,h,lv.d-1,-1e9,1e9,1);b[r*7+c]=0;h[c]--;sc.push([c,v]);if(v>best){best=v;mv=c}}
  const top=sc.filter(x=>x[1]>=best-(lv.d<=1?3:0));return top[Math.floor(Math.random()*top.length)][0]}
+
+/* ---------------- Quatre en ligne contre un pote : ne parle qu'à NET ----------------
+   Chaque joueur publie son état COMPLET sous la clé « q4 » : pseudo, dispo, défi envoyé,
+   partie en cours et TOUS les coups joués (« 3342… »). On n'envoie jamais un coup seul :
+   si un envoi se perd, le suivant contient tout. Celui qui défie commence (siège 0).
+   Les deux misent la même somme, le gagnant rafle les deux (×2).
+   Un joueur parti plus de 30 s perd par forfait. Ce qui vient de l'autre est vérifié. */
+const Q4M={mode:'bot',on:false,a:0,o:null,no:null,g:null,op:null,opN:'',s:0,mv:'',fin:null,fr:null,gone:0,skew:0,tick:0,sync:false,sig:''};
+const Q4MV=1;
+const q4G=g=>typeof g==='string'&&/^[a-z0-9]{4,12}$/.test(g);
+const q4O=o=>!!o&&typeof o==='object'&&q4G(o.g)&&typeof o.to==='string'&&MGB.includes(o.b);
+const q4Nm=st=>String(st&&st.n||'').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁠-⁤﻿]/g,'').replace(/\s+/g,' ').trim().slice(0,16)||'Ton pote';
+const q4Them=()=>NET.others('q4').filter(x=>x.st.v===Q4MV);
+const q4Peer=id=>q4Them().find(x=>x.id===id);
+function q4Pub(){if(NET.ok)NET.set('q4',{v:Q4MV,n:q4Nm({n:nickOf()||'Joueur'}),a:Q4M.a,o:Q4M.o,no:Q4M.no,g:Q4M.g,op:Q4M.op,s:Q4M.s,mv:Q4M.mv,fin:Q4M.fin,fr:Q4M.fr})}
+function q4Say(){$('#q4Msg').textContent=Q4.turn===1?'À toi : touche une colonne':`Au tour de ${Q4M.opN}…`}
+function q4Modes(){return `<div class="seg q4mode">${[['bot','Contre le bot'],['pote','Contre un pote']].map(([m,t])=>`<button data-md="${m}" class="${Q4M.mode===m?'on':''}">${t}</button>`).join('')}</div>`}
+function q4ModeBind(box){box.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(Q4M.mode===b.dataset.md)return;Q4M.mode=b.dataset.md;Q4M.a=Q4M.mode==='pote'?1:0;Q4M.o=null;q4Pub();SFX.chip();mgLobby('q4')})}
+function q4Sig(){return JSON.stringify([NET.live,Q4M.o,Q4M.no,S.bal<MGB[0],q4Them().map(x=>[x.id,x.st.n,x.st.a,x.st.o,x.st.g,x.st.fin])])}
+function q4Lob(res){
+ const box=$('#q4Lob'),ok=MGB.filter(v=>v<=S.bal);if(MG.bet>S.bal||!MGB.includes(MG.bet))MG.bet=ok.pop()||MGB[0];
+ if(!MG.play&&!Q4M.a){Q4M.a=1;q4Pub()}
+ const me=NET.id,inv=st=>q4O(st.o)&&st.o.to===me&&st.a&&st.o.g!==Q4M.no?st.o:null;
+ const rank=x=>inv(x.st)?0:x.st.a?1:2,them=q4Them().sort((a,b)=>rank(a)-rank(b));
+ const row=x=>{const st=x.st,n=esc(q4Nm(st)),id=esc(x.id),o=inv(st);
+  if(o)return `<div class="q4p in"><span><b>${n}</b><small>te défie · ${fmt(o.b)} coins</small></span>${o.b>S.bal?'<em>Pas assez de coins</em>':`<button class="btn" data-no="${id}">Non</button><button class="btn pri" data-yes="${id}">Jouer</button>`}</div>`;
+  if(Q4M.o&&Q4M.o.to===x.id)return `<div class="q4p"><span><b>${n}</b><small>Défi envoyé · ${fmt(Q4M.o.b)} coins</small></span><button class="btn" data-cancel="1">Annuler</button></div>`;
+  if(st.a)return `<div class="q4p"><span><b>${n}</b><small>Disponible</small></span><button class="btn pri" data-dare="${id}"${S.bal<MGB[0]||Q4M.o?' disabled':''}>${x.id===Q4M.op?'Revanche':'Défier'}</button></div>`;
+  return `<div class="q4p off"><span><b>${n}</b><small>${q4G(st.g)&&st.fin!==st.g?'En partie':'Pas sur cet écran'}</small></span></div>`};
+ box.innerHTML=`<div class="mgcard">${res||`<h2>Quatre en ligne</h2><p class="mgdesc">Défie un pote qui a le jeu ouvert en même temps que toi. Celui qui défie commence, le gagnant rafle les deux mises.</p>`}${q4Modes()}
+ <h3>Ta mise</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===MG.bet?'on':''}" ${v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('')}</div>
+ <p class="mggain">Si tu gagnes : <b>+${fmt(MG.bet)}</b> coins</p>
+ <h3>Joueurs connectés</h3>
+ <div class="q4list">${them.length?them.map(row).join(''):`<p class="q4empty">${NET.live?'Personne pour l’instant. Ton pote doit ouvrir Quatre en ligne puis « Contre un pote ».':'Connexion…'}</p>`}</div>
+ ${nickOf()?'':'<p class="mgrec">Choisis un pseudo dans ton profil pour que ton pote te reconnaisse.</p>'}
+ ${S.bal<MGB[0]?'<button class="btn mggo poor"><b>Plus assez de coins</b><small>Touche pour en récupérer</small></button>':''}</div>`;
+ box.hidden=false;q4ModeBind(box);
+ box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{MG.bet=+b.dataset.b;SFX.chip();mgLobby('q4',res)});
+ box.querySelectorAll('[data-dare]').forEach(b=>b.onclick=()=>q4Dare(b.dataset.dare));
+ box.querySelectorAll('[data-yes]').forEach(b=>b.onclick=()=>q4Yes(b.dataset.yes));
+ box.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>q4No(b.dataset.no));
+ box.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{Q4M.o=null;q4Pub();mgLobby('q4',res)});
+ const poor=box.querySelector('.mggo.poor');if(poor)poor.onclick=()=>gameOver();
+ Q4M.sig=q4Sig()}
+function q4LobRefresh(){
+ if(MG.k!=='q4'||MG.play||$('#q4Lob').hidden)return;
+ if(Q4M.mode==='pote'){if(!NET.ok){Q4M.mode='bot';mgLobby('q4',MG.lres)}else if(q4Sig()!==Q4M.sig)mgLobby('q4',MG.lres)}
+ else if(NET.ok&&!$('#q4Lob .q4mode'))mgLobby('q4',MG.lres)}
+function q4Dare(id){
+ const t=q4Peer(id);if(!t||!t.st.a){toast('Ton pote n’est plus disponible','','tip');return mgLobby('q4',MG.lres)}
+ if(MG.bet>S.bal){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
+ Q4M.o={to:id,g:(Math.random().toString(36).slice(2)+'00000000').slice(0,8),b:MG.bet};Q4M.no=null;q4Pub();SFX.chip();mgLobby('q4',MG.lres)}
+function q4Yes(id){
+ const t=q4Peer(id),o=t&&q4O(t.st.o)&&t.st.o.to===NET.id?t.st.o:null;
+ if(!o){toast('Ce défi n’est plus valable','','tip');return mgLobby('q4',MG.lres)}
+ if(o.b>S.bal){toast('Plus assez de coins','','tip');return}
+ q4Go(o.g,id,1,o.b,q4Nm(t.st))}
+function q4No(id){const t=q4Peer(id);if(t&&q4O(t.st.o)){Q4M.no=t.st.o.g;q4Pub()}mgLobby('q4',MG.lres)}
+function q4Go(g,op,s,b,opN){
+ Object.assign(Q4M,{on:true,g,op,opN,s,mv:'',fin:null,fr:null,a:0,o:null,gone:0,skew:0});
+ if(b>S.bal){Q4M.fin=g;Q4M.fr='d';Q4M.on=false;q4Pub();toast('Plus assez de coins','La partie est annulée','tip');return mgLobby('q4',MG.lres)}
+ const P=mgP('q4');MG.bet=b;MG.m=2;S.bal-=b;P.n++;P.bet+=b;MG.play=true;MG.k='q4';save();mgBal();
+ $('#q4Lob').hidden=true;q4Pub();q4New();clearInterval(Q4M.tick);Q4M.tick=setInterval(q4Sync,2000);q4Sync()}
+function q4Fin(r){if(!Q4M.on||Q4M.fin===Q4M.g)return;Q4M.fin=Q4M.g;Q4M.fr=r;clearInterval(Q4M.tick);q4Pub()}
+function q4End(r,msg){Q4.over=true;q4Turn(0);$('#q4Msg').textContent=msg;q4Fin(r);mgEnd(r)}
+function q4Leave(){clearInterval(Q4M.tick);if(Q4M.on&&MG.play)q4Fin('l');Q4M.a=0;Q4M.o=null;q4Pub()}
+/* suit l'état publié par l'adversaire : ses coups, son abandon, sa déconnexion */
+async function q4Sync(){
+ if(Q4M.sync||Q4.busy||!Q4M.on||!MG.play||MG.k!=='q4'||Q4.over)return;Q4M.sync=true;
+ try{for(;;){
+  if(!Q4M.on||!MG.play||Q4.over)break;
+  if(!NET.live){Q4M.gone=0;$('#q4Msg').textContent='Connexion perdue… reconnexion';break}
+  const t=q4Peer(Q4M.op),st=t&&t.st;
+  if(!st){if(!Q4M.gone){Q4M.gone=Date.now();$('#q4Msg').textContent=`${Q4M.opN} s’est déconnecté… on l’attend 30 s`}
+   else if(Date.now()-Q4M.gone>30000)q4End('w',`${Q4M.opN} est parti : victoire par forfait`);break}
+  if(Q4M.gone){Q4M.gone=0;q4Say()}
+  if(st.g!==Q4M.g){if(!Q4M.skew)Q4M.skew=Date.now();else if(Date.now()-Q4M.skew>10000)q4End('d','La partie n’a pas pu démarrer : ta mise t’est rendue');break}
+  Q4M.skew=0;
+  const m=typeof st.mv==='string'&&/^[0-6]{0,42}$/.test(st.mv)?st.mv:'',i=Q4M.mv.length;
+  if(m.length>i&&m.startsWith(Q4M.mv)){
+   const c=+m[i];if(i%2===Q4M.s||Q4.h[c]>=6)break;
+   Q4M.mv+=c;Q4.busy=true;await q4Drop(c,2);Q4.busy=false;q4Pub();
+   if(q4Check(2))break;Q4.turn=1;q4Turn(1);q4Say();q4Draw();continue}
+  if(st.fin===Q4M.g&&(st.fr==='w'||st.fr==='l'||st.fr==='d'))
+   q4End(st.fr==='w'?'l':st.fr==='l'?'w':'d',st.fr==='l'?`${Q4M.opN} a abandonné : tu gagnes`:st.fr==='w'?`${Q4M.opN} gagne : tu es resté déconnecté trop longtemps`:'Partie annulée : ta mise t’est rendue');
+  break}}
+ finally{Q4M.sync=false}}
+/* réagit à tout changement réseau : défi accepté ou refusé, liste des joueurs */
+function q4Net(){
+ if(Q4M.on&&MG.play&&MG.k==='q4'){q4Sync();return}
+ const o=Q4M.o;
+ if(o){const t=q4Peer(o.to),st=t&&t.st;
+  if(st&&st.g===o.g&&st.op===NET.id&&st.fin!==o.g){q4Go(o.g,o.to,0,o.b,q4Nm(st));return}
+  if(NET.live&&(!st||st.no===o.g||!st.a)){Q4M.o=null;q4Pub();toast(st&&st.no===o.g?`${q4Nm(st)} a refusé le défi`:`${st?q4Nm(st):'Ton pote'} n’est plus disponible`,'','tip')}}
+ q4LobRefresh()}
 
 /* ---------------- Angle Mort : duel laser vu de dessus, contre un bot ----------------
    Arène de 600 x 800 unités (portrait), symétrique par rotation : aucun camp n'est avantagé.
@@ -4665,7 +4805,7 @@ relayout();
 const ro=new ResizeObserver(()=>relayout());ro.observe($('#rim'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
 showMenu();
-const cloudP=cloudInit();
+const cloudP=cloudInit();NET.sub(q4Net);NET.init();
 if(LVNEW)setTimeout(()=>toast('Nouveau : les niveaux',`Tu es déjà niveau ${lvOf(S.xp).L} · touche ton niveau dans le menu`,'lvl'),900);
 if((S.opt.tut||0)<TUT_V)setTimeout(()=>{if((S.opt.tut||0)<TUT_V&&$('#tut').hidden)openTut()},500);
 PZ.h0=S.st.h;PZ.b0=S.bal;newsCheck();
