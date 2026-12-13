@@ -1,7 +1,7 @@
 {
- "name": "Coin Games",
- "short_name": "Coin Games",
- "description": "Coin Games : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol et plus.",
+ "name": "Fortune Foundry",
+ "short_name": "Fortune Foundry",
+ "description": "Fortune Foundry : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol et plus.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
