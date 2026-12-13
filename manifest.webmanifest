@@ -1,7 +1,7 @@
 {
- "name": "Nightcap",
- "short_name": "Nightcap",
- "description": "Nightcap : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol et plus.",
+ "name": "Coin Games",
+ "short_name": "Coin Games",
+ "description": "Coin Games : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol et plus.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
