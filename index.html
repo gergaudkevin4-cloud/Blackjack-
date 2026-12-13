@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortune Foundry</title>
-<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte et Quatre en ligne. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
+<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne et Angle Mort. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -710,6 +710,52 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <p class="mgmsg" id="q4Msg"></p>
  <div class="mglob" id="q4Lob"></div>
 </section>
+<style>
+/* ---------- Angle Mort ---------- */
+.gt-am{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%233ba7ff' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 140% at 85% 50%,#123a52 0%,#0a1c26 45%,#05090c 100%)}
+.amart{right:8px;top:14px;width:160px;height:107px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.gnew{position:absolute;left:16px;bottom:14px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.2em;color:#8fd0ff;border:1px solid rgba(59,167,255,.55);background:rgba(5,9,12,.6);padding:2px 6px}
+.ams{--mgt:rgba(20,90,70,.32)}
+.amd{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.amd.p1{background:#3ba7ff}.amd.p2{background:#ff7a3d}
+.amsc{font-style:normal;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:20px;min-width:14px;text-align:center;line-height:1}
+.mgpl.me .amsc{color:#8fd0ff}.mgpl.bot .amsc{color:#ffa27a}
+.amwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.amwrap canvas{display:block;touch-action:none;background:#0b120e;outline:2px solid #d9b45f;box-shadow:0 0 0 6px #0b0b0d,0 0 0 7px rgba(217,180,95,.4),0 18px 40px rgba(0,0,0,.6)}
+.amban{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:180px;padding:10px 22px 12px;background:rgba(5,7,6,.86);border:1px solid rgba(217,180,95,.55);text-align:center;pointer-events:none;z-index:2;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.amban[hidden]{display:none}
+.amban b{display:block;font-family:Cinzel,Georgia,serif;font-size:26px;color:#f2d68e;line-height:1.15}
+.amban small{display:block;margin-top:2px;font-size:13px;color:#e6e9ee;font-weight:700}
+.amban.l b{color:#ffa27a}.amban.g b{color:#8fd0ff}
+.amctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 2px}
+.amstk{width:clamp(88px,28vw,120px);aspect-ratio:1;border-radius:50%;position:relative;touch-action:none;border:2px solid rgba(226,230,236,.28);background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,.02) 70%);-webkit-touch-callout:none}
+.amstk i{position:absolute;left:50%;top:50%;width:42%;height:42%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(226,230,236,.42);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+.amstk.aim{border-color:rgba(59,167,255,.6)}.amstk.aim i{background:rgba(59,167,255,.62)}
+.amstk.aim.cancel i{background:rgba(226,230,236,.3)}
+.ammid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.amrow{display:flex;gap:8px;justify-content:center}
+.amb{width:clamp(42px,12.5vw,54px);aspect-ratio:1;padding:0;border-radius:50%;border:2px solid rgba(59,167,255,.7);background:rgba(59,167,255,.14);color:#8fd0ff;font:inherit;font-size:10px;font-weight:800;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;overflow:hidden}
+.amb svg{width:22px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.amb[aria-pressed="false"]{border-color:rgba(226,230,236,.3);background:rgba(255,255,255,.04);color:var(--dim)}
+.amb.ds{border-color:#d9b45f;background:rgba(217,180,95,.14);color:#f2d68e}
+.amb .amcd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.55);pointer-events:none}
+.ammid small{font-size:10.5px;color:var(--dim);text-align:center;line-height:1.25}
+.amkb{display:none;margin:0;text-align:center;font-size:12px;color:var(--dim)}
+@media (hover:hover) and (pointer:fine){.amctl{display:none}.amkb{display:block}}
+</style>
+<section class="mgs ams" id="am" aria-label="Angle Mort" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="am" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="am" aria-label="Règles d’Angle Mort"></button></header>
+ <div class="mgbar"><div class="mgpl me" id="amMe"><span class="amd p1"></span><b>Toi</b><i class="amsc" id="amS1">0</i></div><div class="mgstake" id="amStake"></div><div class="mgpl bot" id="amBot"><i class="amsc" id="amS2">0</i><b id="amBotN">Bot</b><span class="amd p2"></span></div></div>
+ <div class="amwrap" id="amWrap"><canvas id="amCv" role="img" aria-label="Arène du duel vue de dessus"></canvas><div class="amban" id="amBan" hidden></div></div>
+ <p class="mgmsg" id="amMsg"></p>
+ <div class="amctl" id="amCtl">
+  <div class="amstk" id="amStL" aria-hidden="true"><i></i></div>
+  <div class="ammid"><div class="amrow"><button class="amb" id="amLz" aria-pressed="true" aria-label="Laser allumé"><svg viewBox="0 0 22 12" aria-hidden="true"><circle cx="4" cy="6" r="2.5"/><path d="M8 6h13"/></svg>Laser</button><button class="amb ds" id="amDs" aria-label="Dash"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M3 2l5 4-5 4M10 2l5 4-5 4M17 2l3 4-3 4"/></svg>Dash<span class="amcd"></span></button></div><small>Joystick droit :<br>relâche pour tirer</small></div>
+  <div class="amstk aim" id="amStR" aria-hidden="true"><i></i></div>
+ </div>
+ <p class="amkb">ZQSD ou flèches : bouger · souris : viser · clic : tirer · Espace : dash · E : laser</p>
+ <div class="mglob" id="amLob"></div>
+</section>
 <section class="mgs crs" id="cr" aria-label="Envol" aria-hidden="true">
  <header class="shd"><button class="ib mgback" data-mg="cr" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="cr" aria-label="Règles d’Envol"></button></header>
  <div class="crhist" id="crHist" aria-label="Derniers vols"></div>
@@ -1376,7 +1422,7 @@ const ACH=[
  {id:'rlb',c:10,v:s=>(s.rl&&s.rl.best)||0,s:[['Coup de chance','Gagner 1 000 coins en un tour de roulette',1000,1],['Jackpot de la roue','Gagner 10 000 coins en un tour de roulette',1e4,2]]},
  {id:'cof',c:7,v:s=>(s.opt&&s.opt.cof&&s.opt.cof.st)||0,s:[['Fidèle au poste','Ouvrir le coffre 7 jours d’affilée',7,1],['Pilier du salon','Ouvrir le coffre 30 jours d’affilée',30,2]]}
 ,
-{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0):0,s:[['Premier pari','Gagner une partie de Dernière Carte ou de Quatre en ligne',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
+{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0)+((s.mg.am&&s.mg.am.w)||0):0,s:[['Premier pari','Gagner une partie de Dernière Carte, Quatre en ligne ou Angle Mort',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
 {id:'crx',c:9,v:s=>(s.cr&&s.cr.bx)||0,s:[['Décollage','Encaisser à ×5 ou plus à Envol',5,0],['Haute altitude','Encaisser à ×20 ou plus à Envol',20,1],['Dans les étoiles','Encaisser à ×100 ou plus à Envol',100,3]]}];
 const STEPS=new Set(ACH.flatMap(a=>a.s.map((_,k)=>a.id+'.'+k)));
 /* anciens succès de la première version */
@@ -1407,7 +1453,7 @@ function openLvl(){
  const P=prof(),v=lvOf(P.xp),ok=v.L>=SLLV;
  const row=(t,x)=>`<div class="xpr"><span>${t}</span><b>+${fmt(x)} XP</b></div>`;
  openSheet('Niveau',`<div class="rank"><span class="lvb big">${v.L}</span><div><b>Niveau ${v.L}</b><small>${v.need?`${fmt(v.x)} / ${fmt(v.need)} XP · encore ${fmt(v.need-v.x)} XP pour le niveau ${v.L+1}`:'Niveau maximum atteint'}</small>${v.need?`<div class="bar"><i style="width:${(v.x/v.need*100).toFixed(1)}%"></i></div>`:''}<small>XP total : ${fmt(Math.floor(+P.xp||0))}</small></div></div>
- <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte ou Quatre en ligne',5)}${row('Partie gagnée, en plus',10)}
+ <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Angle Mort',5)}${row('Partie gagnée, en plus',10)}
  <p class="osub">Dans tous les jeux et en tournoi. La taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
@@ -1450,8 +1496,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-13d';
-const WHATSNEW=[['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-13e';
+const WHATSNEW=[['Angle Mort','Nouveau jeu : un duel vu de dessus contre un bot. Ton laser montre où tu vises, mais il te trahit aussi. Prends le bon angle au bon moment, premier à 5 manches.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -1829,7 +1875,7 @@ function merge(d){
   const F=L.fs;if(F&&typeof F==='object'&&[0,1].includes(F.m)&&+F.bet>0&&+F.left>0)f.sl.fs={m:F.m,bet:Math.floor(+F.bet),left:Math.min(200,Math.floor(+F.left)),tot:Math.floor(+F.tot)||Math.floor(+F.left),won:Math.max(0,Math.floor(+F.won)||0)}}
  if(Number.isInteger(+d.vt)&&+d.vt>=0&&+d.vt<5)f.vt=+d.vt;
  if(d.cr&&typeof d.cr==='object'){const L=d.cr;f.cr={n:0,bet:0,won:0,best:0,bx:0,h:[]};for(const k of ['n','bet','won','best'])if(Number.isFinite(+L[k]))f.cr[k]=Math.max(0,Math.floor(+L[k]));if(Number.isFinite(+L.bx))f.cr.bx=Math.max(0,Math.min(1000,+L.bx));if(Array.isArray(L.h))f.cr.h=L.h.map(Number).filter(x=>Number.isFinite(x)&&x>=1&&x<=1000).slice(-14)}
- if(d.mg&&typeof d.mg==='object'){f.mg={};for(const g of ['q4','lc'])if(d.mg[g]&&typeof d.mg[g]==='object'){const o={};for(const k of ['n','w','d','bet','won','best'])o[k]=Math.max(0,Math.floor(+d.mg[g][k]||0));f.mg[g]=o}}
+ if(d.mg&&typeof d.mg==='object'){f.mg={};for(const g of ['q4','lc','am'])if(d.mg[g]&&typeof d.mg[g]==='object'){const o={};for(const k of ['n','w','d','bet','won','best'])o[k]=Math.max(0,Math.floor(+d.mg[g][k]||0));f.mg[g]=o}}
  f.bal=Math.max(0,Math.floor(f.bal));f.unl=Math.min(4,Math.max(0,f.unl|0));f.table=Math.min(Math.max(0,f.table|0),f.unl);
  if(f.av<2){for(const a of ACH)a.s.forEach((st,k)=>{if(a.v(f)>=st[2])f.ach[a.id+'.'+k]=f.ach[a.id+'.'+k]||1});f.av=2}
  return f;
@@ -2811,7 +2857,7 @@ const DCP=[
  {id:'gd25',k:'good',g:25,r:40,t:'Suivre le meilleur coup 25 fois'},{id:'db3',k:'dbust',g:3,r:30,t:'Voir le croupier sauter 3 fois'},
  {id:'sl25',k:'spin',g:25,r:20,t:'Jouer 25 tours de machines à sous'},
  {id:'tn1',k:'tour',g:1,r:50,t:'Finir un tournoi'},
- {id:'rl15',k:'rl',g:15,r:20,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:40,t:'Gagner 2 parties de Dernière Carte ou de Quatre en ligne'},{id:'cr10',k:'crash',g:10,r:20,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:40,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
+ {id:'rl15',k:'rl',g:15,r:20,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:40,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Angle Mort'},{id:'cr10',k:'crash',g:10,r:20,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:40,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function dcCheck(){const P=prof(),d=today();if(P.dc&&P.dc.d===d){const ok=P.dc.ids.filter(id=>DCP.some(x=>x.id===id));if(ok.length<3){const kinds=new Set(ok.map(id=>DCP.find(x=>x.id===id).k));for(const c of DCP){if(ok.length>=3)break;if(ok.includes(c.id)||kinds.has(c.k)||(c.k==='spin'&&!slotsOK()))continue;kinds.add(c.k);ok.push(c.id)}P.dc.ids=ok}if(P.dc.ids.length===3)return P.dc}
  let h=2166136261;for(const ch of d+'bj')h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
@@ -3264,6 +3310,7 @@ const GAMES=[
  {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''}`:'Bats le croupier'},
   art:()=>`<div class="ga bjart"><div class="c c1">${face({r:'A',s:0})}</div><div class="c c2">${face({r:'K',s:1})}</div><div class="ch h1">${chipSVG(500)}</div><div class="ch h2">${chipSVG(1000)}</div></div>`,
   modes:[['play','Jouer'],['tour','Tournoi'],['chal','Défi ami']],go:()=>menuAct('play')},
+ {id:'am',n:'Angle Mort',k:'am',big:1,isNew:1,sub:()=>'Duel laser contre un bot<br>Jusqu’à ×2,8',art:()=>amArt(),go:()=>mgOpen('am')},
  {id:'slots',n:'Machines<br>à sous',k:'sl',lock:()=>!slotsOK(),sub:()=>slotsOK()?'2 machines · 90 %':`${LOCK}Niveau ${SLLV} requis`,
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
@@ -3274,7 +3321,7 @@ const GAMES=[
 ];
 function hubGames(){
  const box=$('#hGames');if(!box)return;
- if(!box.firstChild)box.innerHTML=GAMES.map(g=>`<div class="gt gt-${g.k}${g.big?' big':''}" data-g="${g.id}" role="button" tabindex="${g.soon?-1:0}" aria-label="${g.n.replace('<br>',' ')}${g.soon?' (bientôt)':''}">${g.art()}${g.soon?'<span class="gsoon">Bientôt</span>':''}<div class="gtx"><b>${g.n}</b><small id="gs-${g.id}"></small></div>${g.modes?`<div class="gm">${g.modes.map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('')}</div>`:''}</div>`).join('');
+ if(!box.firstChild)box.innerHTML=GAMES.map(g=>`<div class="gt gt-${g.k}${g.big?' big':''}" data-g="${g.id}" role="button" tabindex="${g.soon?-1:0}" aria-label="${g.n.replace('<br>',' ')}${g.soon?' (bientôt)':''}">${g.art()}${g.soon?'<span class="gsoon">Bientôt</span>':''}${g.isNew?'<span class="gnew">Nouveau</span>':''}<div class="gtx"><b>${g.n}</b><small id="gs-${g.id}"></small></div>${g.modes?`<div class="gm">${g.modes.map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('')}</div>`:''}</div>`).join('');
  GAMES.forEach(g=>{const e=$('#gs-'+g.id);if(e)e.innerHTML=g.sub();const t=box.querySelector(`[data-g="${g.id}"]`);if(t&&g.lock)t.classList.toggle('lock',g.lock())});
 }
 function gameGo(id){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.soon){toast(g.n.replace('<br>',' ')+' arrive bientôt','Ce jeu sera ajouté dans une prochaine mise à jour','tip');return}g.go()}
@@ -3302,11 +3349,11 @@ function cofTake(){if(!cofReady()){toast('Coffre déjà ouvert','Reviens demain 
  toast('Coffre ouvert',`+${fmt(gc)} coins${isWE()?' · week-end doré':''}${s>1?` · série de ${s} jours`:''}`,'ach');updMenu();return true}
 function openRank(){
  if(DB){openBoard('bal');return}
- const P=prof(),st=P.st||{},rl=P.rl||{},cr=P.cr||{},mg=P.mg||{},lc=mg.lc||{},q4=mg.q4||{};
+ const P=prof(),st=P.st||{},rl=P.rl||{},cr=P.cr||{},mg=P.mg||{},lc=mg.lc||{},q4=mg.q4||{},am=mg.am||{};
  const r=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
  openSheet('Classement',`<div class="hrkb"><small>Ta fortune</small><b>${fmt(P.bal)}</b><span>Ton record : ${fmt(P.best)} coins</span></div>
  <p class="osub" style="text-align:center">Le but : devenir le plus riche. Le classement en ligne arrive bientôt. En attendant, bats tes propres records.</p>
- <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
+ <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Angle Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
  <div class="hl">${hli('chal','Défier un ami','Les mêmes cartes, comparez vos scores')}</div>`);
  hliBind(SHEETS);
 }
@@ -3949,10 +3996,12 @@ const MGB=[10,50,100,500,1000,5000];
 const MGDEF={
  q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.15,d:2,r:.15},{n:'Moyen',m:1.7,d:4,r:0},{n:'Expert',m:2.6,d:8,r:0}],lvT:'Niveau du bot',
   desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
+ am:{n:'Angle Mort',lv:[{n:'Facile',m:1.3,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25},{n:'Moyen',m:1.9,re:.5,er:.08,tu:5,dg:.45,dr:.12,ns:40,sp:1,sf:.5},{n:'Expert',m:2.8,re:.28,er:.035,tu:7.5,dg:.8,dr:.08,ns:15,sp:1.05,sf:.6,sk:1}],lvT:'Niveau du bot',
+  desc:'Duel vu de dessus contre un bot. Ton laser montre où tu vises… et te trahit. Prends le bon angle au bon moment : premier à 5 manches.'},
  lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3,o:3}],lvT:'Adversaires',
   desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne.'}
 };
-const MG={k:null,bet:10,lv:{q4:1,lc:0},play:false};
+const MG={k:null,bet:10,lv:{q4:1,lc:0,am:1},play:false};
 function mgP(k){const P=S;if(!P.mg)P.mg={};if(!P.mg[k])P.mg[k]={n:0,w:0,d:0,bet:0,won:0,best:0};return P.mg[k]}
 const mgX=m=>'×'+String(m).replace('.',',');
 const mgEl=k=>$('#'+k);
@@ -3964,9 +4013,9 @@ function mgOpen(k){
  if(!el.dataset.ok){el.dataset.ok=1;el.querySelector('.mgback').innerHTML=$('#slBack').innerHTML;el.querySelector('.mginfo').innerHTML=$('#slInfo').innerHTML;el.querySelector('.mgbi').innerHTML=coinSVG();
   el.querySelector('.mgback').onclick=()=>mgBack(k);el.querySelector('.mginfo').onclick=()=>mgRules(k)}
  MG.k=k;MG.play=false;el.classList.add('on');el.removeAttribute('aria-hidden');document.body.classList.add('slon');hideMenu();
- if(k==='q4')q4Idle();else if(k==='lc')lcIdle();
+ if(k==='q4')q4Idle();else if(k==='lc')lcIdle();else if(k==='am')amIdle();
  mgBal();if(k==='cr')crIdle();else mgLobby(k)}
-function mgClose(k){MG.play=false;MG.k=null;clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
+function mgClose(k){MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
 function mgBack(k){
  if(k==='cr'&&CR.fly&&CR.out){crBoom(Math.log(CR.m)/CRK);mgClose(k);return}
  if(!MG.play){mgClose(k);return}
@@ -3990,7 +4039,7 @@ function mgStart(k){
  if(MG.bet>S.bal){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
  const P=mgP(k);S.bal-=MG.bet;P.n++;P.bet+=MG.bet;MG.play=true;MG.k=k;MG.m=MGDEF[k].lv[MG.lv[k]].m;save();mgBal();
  $('#'+k+'Lob').hidden=true;
- if(k==='q4')q4New();else lcNew()}
+ if(k==='q4')q4New();else if(k==='am')amNew();else lcNew()}
 function mgEnd(r,quit){
  const k=MG.k;if(!k||!MG.play)return;MG.play=false;const P=mgP(k);let pay=0;
  if(r==='w'){pay=Math.floor(MG.bet*MG.m);P.w++;P.won+=pay;P.best=Math.max(P.best,pay-MG.bet);if(!quit){dcAdd('mgw');const c=carGet();c.mgw=(c.mgw||0)+1;setTimeout(carCheck,50)}}else if(r==='d'){pay=MG.bet;P.d++}
@@ -4006,7 +4055,7 @@ function mgEnd(r,quit){
 function mgRules(k){
  if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. 1 vol sur 20 chute dès le départ.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
  const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
- const body=k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Tu commences toujours.</p>
+ const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Tu commences toujours.</p>
  <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>`
  :`<p><b>Le jeu</b> : chacun reçoit 7 cartes. À ton tour, pose une carte de la même couleur ou du même chiffre ou symbole que la carte du dessus. Sinon, pioche une carte : si elle se pose, tu peux la jouer tout de suite.</p>
  <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse (à deux, ça fait passer le tour) · <b>Joker</b> tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur et le suivant pioche 4 cartes et passe son tour.</p>
@@ -4086,6 +4135,322 @@ function q4Bot(lv){
  let best=-1e9,mv=ok[0];const sc=[];
  for(const c of ok){const r=5-h[c];b[r*7+c]=2;h[c]++;const v=-q4Neg(b,h,lv.d-1,-1e9,1e9,1);b[r*7+c]=0;h[c]--;sc.push([c,v]);if(v>best){best=v;mv=c}}
  const top=sc.filter(x=>x[1]>=best-(lv.d<=1?3:0));return top[Math.floor(Math.random()*top.length)][0]}
+
+/* ---------------- Angle Mort : duel laser vu de dessus, contre un bot ----------------
+   Arène de 600 x 800 unités (portrait), symétrique par rotation : aucun camp n'est avantagé.
+   Chacun voit dans un cône devant lui ; murs et piliers coupent la vue et les tirs, les tables
+   bloquent seulement le passage. Le laser se voit même dans le noir : il trahit le tireur.
+   Tirer : 0,3 s de charge (le laser s'épaissit), une balle suffit. Premier à 5 manches. */
+const AMW=600,AMH=800,AMR=14,AMWIN=5,AMCONE=1.92,AMNEAR=46,AMCHG=.3,AMCD=.6,AMDT=.2,AMDCD=3.5,AMSPD=150,AMDSP=380,AMRT=45,AMC=20,AMGX=30,AMGY=40;
+const AMN8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const AMSP=[[80,730],[520,70]];
+const AMMAP=(()=>{
+ /* murs [x,y,l,h,pilier] ; chaque mur de la moitié est recopié par rotation autour du centre */
+ const W=[[0,0,AMW,12],[0,AMH-12,AMW,12],[0,0,12,AMH],[AMW-12,0,12,AMH],[276,376,48,48,1]];
+ [[180,12,16,170],[196,166,124,16],[12,320,130,16],[150,440,36,36,1],[440,120,16,110]].forEach(([x,y,w,h,p])=>W.push([x,y,w,h,p],[AMW-x-w,AMH-y-h,w,h,p]));
+ /* tables de jeu [x,y,l,h,bombé vers le haut] : elles bloquent le passage, pas la vue */
+ const T=[];[[40,600,84,44,1],[330,250,90,46,0]].forEach(([x,y,w,h,u])=>T.push([x,y,w,h,u],[AMW-x-w,AMH-y-h,w,h,1-u]));
+ const seg=[],pts=[];
+ W.forEach(([x,y,w,h])=>{const c=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];seg.push([a[0],a[1],b[0],b[1]])}
+  c.forEach(p=>{if(p[0]>0&&p[0]<AMW&&p[1]>0&&p[1]<AMH)pts.push(p)})});
+ const R=[...W,...T],g=new Uint8Array(AMGX*AMGY),pad=AMR+3;
+ for(let j=0;j<AMGY;j++)for(let i=0;i<AMGX;i++){const cx=i*AMC+AMC/2,cy=j*AMC+AMC/2;g[j*AMGX+i]=R.some(([x,y,w,h])=>cx>x-pad&&cx<x+w+pad&&cy>y-pad&&cy<y+h+pad)?1:0}
+ return{W,T,R,seg,pts,g}})();
+const AM={ph:'idle',raf:0,last:0,time:0,cv:null,cx:null,bg:null,fg:null,fog:null,fc:null,s:1,k:1,cw:0,dpr:0,
+ me:null,bot:null,B:null,lv:null,sc:[0,0],round:0,pt:0,rt:0,fx:[],bv:false,keys:{},mouse:false,mx:0,my:0,
+ sL:{id:null,on:false,x:0,y:0,m:0},sR:{id:null,on:false,x:0,y:0,m:0},hud:{},banT:0};
+
+/* ---------- géométrie ---------- */
+const amAD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+function amCast(ox,oy,a){
+ const dx=Math.cos(a),dy=Math.sin(a);let best=2000;
+ for(const s of AMMAP.seg){const ex=s[2]-s[0],ey=s[3]-s[1],den=dx*ey-dy*ex;if(den>-1e-9&&den<1e-9)continue;
+  const qx=s[0]-ox,qy=s[1]-oy,t=(qx*ey-qy*ex)/den;if(t<=0||t>=best)continue;const u=(qx*dy-qy*dx)/den;if(u>=0&&u<=1)best=t}
+ return best}
+function amLos(ax,ay,bx,by){const d=Math.hypot(bx-ax,by-ay);return d<1||amCast(ax,ay,Math.atan2(by-ay,bx-ax))>=d-.5}
+function amSeesPt(v,x,y,r){
+ const dx=x-v.x,dy=y-v.y,d=Math.hypot(dx,dy);
+ if(d>AMNEAR+r&&Math.abs(amAD(Math.atan2(dy,dx),v.a))>AMCONE/2+Math.atan2(r,Math.max(d,1)))return false;
+ return amLos(v.x,v.y,x,y)}
+function amSees(v,t){
+ if(!t.alive)return false;if(amSeesPt(v,t.x,t.y,AMR))return true;
+ const d=Math.hypot(t.x-v.x,t.y-v.y)||1,px=-(t.y-v.y)/d*AMR*.8,py=(t.x-v.x)/d*AMR*.8;
+ return amSeesPt(v,t.x+px,t.y+py,0)||amSeesPt(v,t.x-px,t.y-py,0)}
+/* zone vue : cône coupé par les murs (points du polygone, sans l'origine) */
+function amVis(e){
+ const h=AMCONE/2,L=[[-h,e.a-h],[h,e.a+h]];
+ for(let i=1;i<16;i++){const r=-h+AMCONE*i/16;L.push([r,e.a+r])}
+ for(const p of AMMAP.pts){const a=Math.atan2(p[1]-e.y,p[0]-e.x),r=amAD(a,e.a);if(Math.abs(r)<h)L.push([r-1e-4,a-1e-4],[r,a],[r+1e-4,a+1e-4])}
+ L.sort((p,q)=>p[0]-q[0]);
+ const out=[];for(const[r,a]of L){if(r<-h||r>h)continue;const t=amCast(e.x,e.y,a);out.push(e.x+Math.cos(a)*t,e.y+Math.sin(a)*t)}
+ return out}
+function amHits(e,a,t){
+ const c=Math.cos(a),s=Math.sin(a),fx=t.x-e.x,fy=t.y-e.y,pr=fx*c+fy*s;if(pr<=0)return 0;
+ const pe=Math.abs(fx*s-fy*c);if(pe>=AMR)return 0;const d=pr-Math.sqrt(AMR*AMR-pe*pe);return d<amCast(e.x,e.y,a)?Math.max(d,1):0}
+function amPush(e){
+ for(const[x,y,w,h]of AMMAP.R){const qx=Math.max(x,Math.min(e.x,x+w)),qy=Math.max(y,Math.min(e.y,y+h)),dx=e.x-qx,dy=e.y-qy,d2=dx*dx+dy*dy;if(d2>=AMR*AMR)continue;
+  if(d2>1e-6){const d=Math.sqrt(d2),k=(AMR-d)/d;e.x+=dx*k;e.y+=dy*k}
+  else{const l=e.x-x,r=x+w-e.x,t=e.y-y,b=y+h-e.y,m=Math.min(l,r,t,b);if(m===l)e.x=x-AMR;else if(m===r)e.x=x+w+AMR;else if(m===t)e.y=y-AMR;else e.y=y+h+AMR}}}
+function amMove(e,dx,dy){const n=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/6)||1;for(let i=0;i<n;i++){e.x+=dx/n;amPush(e);e.y+=dy/n;amPush(e)}}
+
+/* ---------- chemins du bot : grille de 20 unités ---------- */
+const amCellOf=(x,y)=>Math.max(0,Math.min(AMGY-1,Math.floor(y/AMC)))*AMGX+Math.max(0,Math.min(AMGX-1,Math.floor(x/AMC)));
+const amCellXY=c=>[(c%AMGX)*AMC+AMC/2,Math.floor(c/AMGX)*AMC+AMC/2];
+function amFreeNear(c){
+ const g=AMMAP.g;if(!g[c])return c;const seen=new Uint8Array(g.length),q=[c];seen[c]=1;
+ for(let h=0;h<q.length;h++){const x=q[h];if(!g[x])return x;const i=x%AMGX,j=(x-i)/AMGX;
+  for(const[di,dj]of AMN8){const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=AMGX||nj>=AMGY)continue;const n=nj*AMGX+ni;if(!seen[n]){seen[n]=1;q.push(n)}}}
+ return c}
+function amPath(sx,sy,tx,ty){
+ const g=AMMAP.g,s=amFreeNear(amCellOf(sx,sy)),t=amFreeNear(amCellOf(tx,ty)),prev=new Int16Array(g.length).fill(-1),q=[s];prev[s]=s;
+ for(let h=0;h<q.length;h++){const c=q[h];if(c===t)break;const i=c%AMGX,j=(c-i)/AMGX;
+  for(const[di,dj]of AMN8){const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=AMGX||nj>=AMGY)continue;const n=nj*AMGX+ni;if(g[n]||prev[n]>=0)continue;
+   if(di&&dj&&(g[j*AMGX+ni]||g[nj*AMGX+i]))continue;prev[n]=c;q.push(n)}}
+ if(prev[t]<0)return[];const p=[];for(let c=t;c!==s;c=prev[c])p.push(amCellXY(c));return p.reverse()}
+function amClear(ax,ay,bx,by){const d=Math.hypot(bx-ax,by-ay),n=Math.ceil(d/8);for(let i=1;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;if(AMMAP.g[amCellOf(x,y)])return false}return true}
+function amGoal(b){
+ for(let k=0;k<40;k++){const c=Math.floor(Math.random()*AMGX*AMGY);if(AMMAP.g[c])continue;const[x,y]=amCellXY(c);if(Math.hypot(x-b.x,y-b.y)>160)return{x,y}}
+ return{x:AMW/2,y:AMH/2+120}}
+
+/* ---------- personnages ---------- */
+function amEnt(x,y){return{x,y,a:Math.atan2(AMH/2-y,AMW/2-x),ca:0,laser:true,chg:0,cd:0,dash:0,dcd:0,dx:0,dy:0,alive:true,trail:[],n:0}}
+function amTry(e){
+ if(AM.ph!=='fight'||!e.alive||e.chg>0||e.cd>0)return;
+ e.chg=AMCHG;e.ca=e.a;e.n++;SFX.tn(0,520,AMCHG,'sawtooth',.04,1500)}
+function amDash(e,dx,dy){
+ if(AM.ph!=='fight'||!e.alive||e.dcd>0||e.dash>0)return;
+ const l=Math.hypot(dx,dy);if(l<.15){dx=Math.cos(e.a);dy=Math.sin(e.a)}else{dx/=l;dy/=l}
+ e.dx=dx;e.dy=dy;e.dash=AMDT;e.dcd=AMDCD;SFX.nz(0,.16,900,.6,.22)}
+function amFire(e,t){
+ if(AM.ph!=='fight'||!e.alive)return;e.cd=AMCD;
+ const a=e.ca,len=amCast(e.x,e.y,a),d=t.alive?amHits(e,a,t):0,end=d||len;
+ AM.fx.push({k:'shot',x:e.x,y:e.y,a,l:end,c:e===AM.me?'#8fd0ff':'#ffa27a',t:.3,T:.3});
+ const ex=e.x+Math.cos(a)*end,ey=e.y+Math.sin(a)*end;
+ for(let i=0;i<7;i++){const b=a+Math.PI+(Math.random()-.5)*2.2,v=60+Math.random()*140;AM.fx.push({k:'sp',x:ex,y:ey,vx:Math.cos(b)*v,vy:Math.sin(b)*v,c:'#fff3c4',t:.35,T:.35})}
+ SFX.nz(0,.12,2200,.6,.35);SFX.tn(0,900,.14,'square',.06,160);
+ if(d)amKill(t,e)}
+function amKill(t,by){
+ t.alive=false;t.chg=0;const mine=by===AM.me;AM.sc[mine?0:1]++;
+ for(let i=0;i<22;i++){const b=Math.random()*Math.PI*2,v=40+Math.random()*180;AM.fx.push({k:'sp',x:t.x,y:t.y,vx:Math.cos(b)*v,vy:Math.sin(b)*v,c:t===AM.me?'#8fd0ff':'#ffa27a',t:.7,T:.7})}
+ AM.fx.push({k:'ring',x:t.x,y:t.y,c:t===AM.me?'#8fd0ff':'#ffa27a',t:.5,T:.5});
+ const fin=AM.sc[0]>=AMWIN||AM.sc[1]>=AMWIN;AM.ph='end';AM.pt=fin?1.1:1.6;
+ if(mine){amBan('Touché !',fin?'Dernière manche':`${AM.sc[0]} – ${AM.sc[1]}`,'g');SFX.tn(.05,660,.18,'triangle',.18);SFX.tn(.16,880,.22,'triangle',.18)}
+ else{amBan('Tu es touché',fin?'Dernière manche':`${AM.sc[0]} – ${AM.sc[1]}`,'l');SFX.lose()}}
+function amPhys(e,mx,my,sp,dt){
+ if(e.dash>0){e.dash-=dt;amMove(e,e.dx*AMDSP*dt,e.dy*AMDSP*dt);e.trail.push([e.x,e.y,.22])}
+ else if(mx||my)amMove(e,mx*sp*dt,my*sp*dt);
+ e.cd-=dt;e.dcd-=dt;for(const p of e.trail)p[2]-=dt;if(e.trail.length&&e.trail[0][2]<=0)e.trail=e.trail.filter(p=>p[2]>0)}
+
+/* ---------- le joueur ---------- */
+function amPlayer(dt){
+ const m=AM.me,K=AM.keys;let mx=AM.sL.x,my=AM.sL.y;
+ const kx=(K.r?1:0)-(K.l?1:0),ky=(K.d?1:0)-(K.u?1:0);if(kx||ky){mx=kx;my=ky}
+ const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
+ if(m.chg<=0){
+  if(AM.mouse)m.a=Math.atan2(AM.my-m.y,AM.mx-m.x);
+  else if(AM.sR.on&&AM.sR.m>.3)m.a=Math.atan2(AM.sR.y,AM.sR.x);
+  else if(!AM.sR.on&&l>.25){const d=amAD(Math.atan2(my,mx),m.a),st=6*dt;m.a+=Math.abs(d)<st?d:Math.sign(d)*st}}
+ return[mx,my]}
+function amLaser(){const m=AM.me;if(!m)return;m.laser=!m.laser;const b=$('#amLz');b.setAttribute('aria-pressed',m.laser);b.setAttribute('aria-label',m.laser?'Laser allumé':'Laser coupé');SFX.tn(0,m.laser?880:440,.06,'triangle',.1)}
+
+/* ---------- le bot ----------
+   Il voit comme toi (cône + murs), repère ton laser s'il en voit un bout, entend tes pas de près.
+   S'il te voit : il vise (avec une erreur selon le niveau), attend son temps de réaction, tire.
+   Sinon : il va là où il t'a repéré pour la dernière fois, ou il patrouille. Il esquive parfois ton tir chargé. */
+function amBot(dt){
+ const b=AM.bot,m=AM.me,L=AM.lv,B=AM.B,T=AM.time;
+ if(!b.alive)return[0,0];
+ const see=m.alive&&amSees(b,m);
+ if(see){B.know={x:m.x,y:m.y,t:T};B.sight+=dt}else B.sight=Math.max(0,B.sight-dt*1.5);
+ if(!see&&m.alive&&(m.laser||m.chg>0)){
+  const a=m.chg>0?m.ca:m.a,len=amCast(m.x,m.y,a),c=Math.cos(a),s=Math.sin(a);
+  for(let d=AMR+20;d<len;d+=28)if(amSeesPt(b,m.x+c*d,m.y+s*d,0)){B.know={x:m.x+(Math.random()*2-1)*L.ns,y:m.y+(Math.random()*2-1)*L.ns,t:T};break}}
+ if(!see&&m.alive&&Math.hypot(m.x-b.x,m.y-b.y)<70)B.know={x:m.x,y:m.y,t:T};
+ if(m.chg>0&&B.dodged!==m.n){B.dodged=m.n;const h=amHits(m,m.ca,b);
+  if(h){const r=Math.max(AMR+6,h-50),ok=see||amSeesPt(b,m.x+Math.cos(m.ca)*r,m.y+Math.sin(m.ca)*r,0);if(ok&&Math.random()<L.dg)B.dodgeAt=T+L.dr}}
+ if(B.dodgeAt&&T>=B.dodgeAt){B.dodgeAt=0;if(b.chg<=0){const a=m.ca,px=-Math.sin(a),py=Math.cos(a),k=amCast(b.x,b.y,Math.atan2(py,px))>=amCast(b.x,b.y,Math.atan2(-py,-px))?1:-1;amDash(b,px*k,py*k)}}
+ B.errT-=dt;if(B.errT<=0){B.errT=.45+Math.random()*.4;B.err=(Math.random()*2-1)*L.er}
+ let want=b.a,mx=0,my=0;
+ if(see){
+  want=Math.atan2(m.y-b.y,m.x-b.x)+B.err;
+  B.stT-=dt;if(B.stT<=0){B.stT=.5+Math.random()*.9;B.st=Math.random()<.3?0:Math.random()<.5?-1:1}
+  const k=L.sf*B.st;mx=-Math.sin(want)*k;my=Math.cos(want)*k;
+  if(B.sight>=L.re&&Math.abs(amAD(b.a,want))<.1)amTry(b);
+  B.path=[];
+ }else{
+  let goal=null;
+  if(B.know&&T-B.know.t<7){goal=B.know;if(Math.hypot(goal.x-b.x,goal.y-b.y)<26){B.know=null;goal=null}}
+  if(!goal){if(!B.goal||Math.hypot(B.goal.x-b.x,B.goal.y-b.y)<26||T>B.goalT){B.goal=amGoal(b);B.goalT=T+9}goal=B.goal}
+  B.pathT-=dt;
+  if(B.pathT<=0||!B.path.length||Math.hypot(goal.x-B.pgx,goal.y-B.pgy)>40){B.pathT=.5;B.pgx=goal.x;B.pgy=goal.y;B.path=amPath(b.x,b.y,goal.x,goal.y)}
+  while(B.path.length>1&&amClear(b.x,b.y,B.path[1][0],B.path[1][1]))B.path.shift();
+  if(B.path.length){const[px,py]=B.path[0],d=Math.hypot(px-b.x,py-b.y);if(d<8)B.path.shift();else{mx=(px-b.x)/d;my=(py-b.y)/d}}
+  if(B.know&&T-B.know.t<7)want=Math.atan2(B.know.y-b.y,B.know.x-b.x);
+  else if(mx||my){B.sw+=dt;want=Math.atan2(my,mx)+Math.sin(B.sw*1.8)*.4}
+ }
+ b.laser=!(L.sk&&!see);
+ if(b.chg<=0){const d=amAD(want,b.a),st=L.tu*dt;b.a+=Math.abs(d)<st?d:Math.sign(d)*st}
+ return[mx,my]}
+
+/* ---------- déroulé : manches, fin de partie ---------- */
+function amRound(){
+ AM.round++;const sw=AM.round%2===0,p=AMSP[sw?1:0],q=AMSP[sw?0:1];
+ const laser=AM.me?AM.me.laser:true;AM.me=amEnt(p[0],p[1]);AM.me.laser=laser;AM.bot=amEnt(q[0],q[1]);
+ AM.B={know:null,sight:0,err:0,errT:0,st:1,stT:0,goal:null,goalT:0,path:[],pathT:0,pgx:-999,pgy:-999,dodged:-1,dodgeAt:0,sw:0};
+ AM.fx=[];AM.ph='ready';AM.pt=1.2;AM.rt=AMRT;amBan(`Manche ${AM.round}`,`${AM.sc[0]} – ${AM.sc[1]} · premier à ${AMWIN}`,'')}
+function amOver(){
+ AM.ph='over';const w=AM.sc[0]>=AMWIN;
+ $('#amMsg').textContent=w?`Victoire ${AM.sc[0]} – ${AM.sc[1]}`:`Défaite ${AM.sc[0]} – ${AM.sc[1]}`;
+ amBan(w?'Victoire':'Défaite',`${AM.sc[0]} – ${AM.sc[1]}`,w?'g':'l');mgEnd(w?'w':'l')}
+function amBan(t,sub,cls){const e=$('#amBan');if(!e)return;e.className='amban'+(cls?' '+cls:'');e.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;e.hidden=false;AM.banT=1.15}
+function amStep(dt){
+ AM.time+=dt;const m=AM.me,b=AM.bot;
+ for(const f of AM.fx){f.t-=dt;if(f.k==='sp'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.92;f.vy*=.92}}
+ if(AM.fx.length)AM.fx=AM.fx.filter(f=>f.t>0);
+ if(AM.banT>0){AM.banT-=dt;if(AM.banT<=0&&AM.ph!=='over')$('#amBan').hidden=true}
+ if(!m)return;
+ if(AM.ph==='ready'){AM.pt-=dt;if(AM.pt<=0){AM.ph='fight';$('#amBan').hidden=true}}
+ else if(AM.ph==='fight'){
+  AM.rt-=dt;
+  const[pmx,pmy]=amPlayer(dt),[bmx,bmy]=amBot(dt);
+  amPhys(m,pmx,pmy,AMSPD*(m.chg>0?.45:1),dt);
+  amPhys(b,bmx,bmy,AMSPD*AM.lv.sp*(b.chg>0?.3:1),dt);
+  const dx=b.x-m.x,dy=b.y-m.y,d=Math.hypot(dx,dy);
+  if(d<2*AMR&&d>.01){const k=(2*AMR-d)/2/d;m.x-=dx*k;m.y-=dy*k;b.x+=dx*k;b.y+=dy*k;amPush(m);amPush(b)}
+  for(const[e,o]of[[m,b],[b,m]])if(e.chg>0){e.chg-=dt;if(e.chg<=0){e.chg=0;amFire(e,o)}}
+  if(AM.ph==='fight'&&AM.rt<=0){AM.ph='end';AM.pt=1.8;m.chg=b.chg=0;amBan('Temps écoulé','Manche nulle, on la rejoue','')}}
+ else if(AM.ph==='end'){AM.pt-=dt;if(AM.pt<=0){if(AM.sc[0]>=AMWIN||AM.sc[1]>=AMWIN)amOver();else amRound()}}
+ AM.bv=!!(b&&b.alive&&m.alive&&amSees(m,b))}
+function amHud(){
+ const H=AM.hud,m=AM.me;
+ const s=`${AM.sc[0]}|${AM.sc[1]}`;if(H.s!==s){H.s=s;$('#amS1').textContent=AM.sc[0];$('#amS2').textContent=AM.sc[1]}
+ let t='';if(m&&AM.ph==='ready')t=`Manche ${AM.round}`;else if(m&&AM.ph==='fight')t=`Manche ${AM.round} · ${Math.max(0,Math.ceil(AM.rt))} s${m.laser?'':' · laser coupé'}`;else if(AM.ph==='end')t=H.t;else if(AM.ph==='over'||AM.ph==='idle')t=$('#amMsg').textContent;
+ if(H.t!==t){H.t=t;$('#amMsg').textContent=t}
+ const c=m&&m.dcd>0?Math.round(m.dcd/AMDCD*100):0;if(H.c!==c){H.c=c;const e=$('#amDs .amcd');if(e)e.style.height=c+'%'}
+ const on=AM.ph==='fight';if(H.on!==on){H.on=on;$('#amMe').classList.toggle('on',on);$('#amBot').classList.toggle('on',on)}}
+
+/* ---------- dessin ---------- */
+function amLayer(fn){const c=document.createElement('canvas');c.width=AM.cv.width;c.height=AM.cv.height;const x=c.getContext('2d');x.setTransform(AM.k,0,0,AM.k,0,0);fn(x);return c}
+function amDrawBg(x){
+ x.fillStyle='#122019';x.fillRect(0,0,AMW,AMH);
+ x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=1;x.beginPath();
+ for(let i=-AMH;i<AMW+AMH;i+=40){x.moveTo(i,0);x.lineTo(i+AMH,AMH);x.moveTo(i,0);x.lineTo(i-AMH,AMH)}x.stroke();
+ x.strokeStyle='rgba(217,180,95,.13)';x.lineWidth=2;x.beginPath();x.arc(AMW/2,AMH/2,92,0,Math.PI*2);x.stroke();
+ x.beginPath();x.arc(AMW/2,AMH/2,100,0,Math.PI*2);x.stroke();
+ for(const[tx,ty,w,h,u]of AMMAP.T){
+  const cx=tx+w/2,r=w/2;x.beginPath();if(u)x.arc(cx,ty+h,r,Math.PI,0);else x.arc(cx,ty,r,0,Math.PI);x.closePath();
+  x.fillStyle='#1d5a3e';x.fill();x.lineWidth=4;x.strokeStyle='#5a3a1c';x.stroke();x.lineWidth=1.6;x.strokeStyle='#c9a24a';x.stroke();
+  const cy=u?ty+h-17:ty+5;x.fillStyle='#eae4d3';for(let i=-1;i<=1;i++)x.fillRect(cx+i*12-4,cy+(i?2:0),8,11);
+  x.fillStyle='#c8323a';x.beginPath();x.arc(cx+(u?-22:22),u?ty+h-9:ty+9,4,0,Math.PI*2);x.fill()}}
+function amDrawWalls(x){
+ for(const[wx,wy,w,h,p]of AMMAP.W){x.fillStyle='#303833';x.fillRect(wx,wy,w,h);
+  x.strokeStyle=p?'#c9a24a':'rgba(255,255,255,.1)';x.lineWidth=p?2:1.2;x.strokeRect(wx+1,wy+1,w-2,h-2)}}
+function amSize(){
+ const w=$('#amWrap'),cv=$('#amCv');if(!w||!cv)return;const W=w.clientWidth,H=w.clientHeight;if(W<40||H<40)return;
+ const cw=Math.max(120,Math.floor(Math.min(W-16,(H-16)*AMW/AMH))),ch=Math.round(cw*AMH/AMW),dpr=Math.min(2,window.devicePixelRatio||1);
+ if(AM.cw===cw&&AM.dpr===dpr&&AM.cx)return;
+ AM.cw=cw;AM.dpr=dpr;AM.cv=cv;cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
+ AM.s=cw/AMW;AM.k=AM.s*dpr;AM.cx=cv.getContext('2d');AM.bg=amLayer(amDrawBg);AM.fg=amLayer(amDrawWalls);
+ AM.fog=document.createElement('canvas');AM.fog.width=cv.width;AM.fog.height=cv.height;AM.fc=AM.fog.getContext('2d')}
+function amFog(){
+ const f=AM.fc,m=AM.me,W=AM.fog.width,H=AM.fog.height;
+ f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.clearRect(0,0,W,H);f.fillStyle='rgba(2,4,3,.86)';f.fillRect(0,0,W,H);
+ if(!m||!m.alive)return;
+ f.setTransform(AM.k,0,0,AM.k,0,0);f.globalCompositeOperation='destination-out';f.fillStyle='#000';
+ const p=amVis(m);f.beginPath();f.moveTo(m.x,m.y);for(let i=0;i<p.length;i+=2)f.lineTo(p[i],p[i+1]);f.closePath();f.fill();
+ f.beginPath();for(let i=0;i<36;i++){const a=i/36*Math.PI*2,t=Math.min(AMNEAR,amCast(m.x,m.y,a)),x=m.x+Math.cos(a)*t,y=m.y+Math.sin(a)*t;i?f.lineTo(x,y):f.moveTo(x,y)}f.closePath();f.fill();
+ f.globalCompositeOperation='source-over'}
+function amBeam(c,e,glow,core,self){
+ const ch=e.chg>0,a=ch?e.ca:e.a,cs=Math.cos(a),sn=Math.sin(a),px=1/AM.s;
+ if(!e.laser&&!ch){if(self){c.globalAlpha=.55;c.strokeStyle=core;c.lineWidth=1.5*px;c.beginPath();c.moveTo(e.x+cs*(AMR+3),e.y+sn*(AMR+3));c.lineTo(e.x+cs*(AMR+20),e.y+sn*(AMR+20));c.stroke();c.globalAlpha=1}return}
+ const len=amCast(e.x,e.y,a),p=ch?1-e.chg/AMCHG:0,w=(1.5+p*4.5)*px,x0=e.x+cs*AMR,y0=e.y+sn*AMR,x1=e.x+cs*len,y1=e.y+sn*len;
+ c.lineCap='round';c.globalAlpha=.26+.34*p;c.strokeStyle=glow;c.lineWidth=w*3.4;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+ c.globalAlpha=1;c.strokeStyle=ch&&p>.5?'#ffffff':core;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+ c.fillStyle=core;c.beginPath();c.arc(x1,y1,(2.6+p*2.4)*px,0,Math.PI*2);c.fill()}
+function amBody(c,e,col,ring,al){
+ const px=1/AM.s;c.globalAlpha=al;
+ for(const[x,y,t]of e.trail){c.globalAlpha=al*t/.22*.35;c.fillStyle=col;c.beginPath();c.arc(x,y,AMR*.9,0,Math.PI*2);c.fill()}
+ c.globalAlpha=al*.18;c.fillStyle=col;c.beginPath();c.arc(e.x,e.y,AMR+8,0,Math.PI*2);c.fill();
+ c.globalAlpha=al;c.beginPath();c.arc(e.x,e.y,AMR,0,Math.PI*2);c.fill();c.strokeStyle=ring;c.lineWidth=2*px;c.stroke();
+ const a=e.chg>0?e.ca:e.a;c.lineCap='round';c.lineWidth=5*px;c.beginPath();c.moveTo(e.x+Math.cos(a)*4,e.y+Math.sin(a)*4);c.lineTo(e.x+Math.cos(a)*(AMR+7),e.y+Math.sin(a)*(AMR+7));c.stroke();
+ if(e.chg>0){c.strokeStyle='#ffffff';c.lineWidth=2.5*px;c.beginPath();c.arc(e.x,e.y,AMR+5,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-e.chg/AMCHG));c.stroke()}
+ c.globalAlpha=1}
+function amDraw(){
+ const c=AM.cx;if(!c)return;const m=AM.me,b=AM.bot;
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(AM.bg,0,0);
+ if(!m){c.drawImage(AM.fg,0,0);return}
+ amFog();c.drawImage(AM.fog,0,0);c.drawImage(AM.fg,0,0);
+ c.setTransform(AM.k,0,0,AM.k,0,0);
+ const reveal=AM.ph==='end'||AM.ph==='over';
+ if(b.alive)amBeam(c,b,'#ff7a3d','#ffa27a',false);
+ if(m.alive)amBeam(c,m,'#3ba7ff','#8fd0ff',true);
+ for(const f of AM.fx){const k=f.t/f.T;
+  if(f.k==='shot'){c.globalAlpha=k;c.lineCap='round';c.strokeStyle=f.c;c.lineWidth=10/AM.s*k;c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.x+Math.cos(f.a)*f.l,f.y+Math.sin(f.a)*f.l);c.stroke();
+   c.strokeStyle='#ffffff';c.lineWidth=3/AM.s;c.stroke()}
+  else if(f.k==='ring'){c.globalAlpha=k;c.strokeStyle=f.c;c.lineWidth=3/AM.s;c.beginPath();c.arc(f.x,f.y,AMR+(1-k)*60,0,Math.PI*2);c.stroke()}}
+ c.globalAlpha=1;
+ if(m.alive)amBody(c,m,'#3ba7ff','#e3f2ff',1);
+ if(b.alive&&(AM.bv||reveal))amBody(c,b,'#ff7a3d','#ffd9c7',AM.bv?1:.55);
+ for(const f of AM.fx)if(f.k==='sp'){c.globalAlpha=f.t/f.T;c.fillStyle=f.c;c.beginPath();c.arc(f.x,f.y,2.4/AM.s+1,0,Math.PI*2);c.fill()}
+ c.globalAlpha=1}
+function amLoop(ts){
+ AM.raf=requestAnimationFrame(amLoop);
+ const dt=AM.last?Math.min(.05,Math.max(0,(ts-AM.last)/1000)):0;AM.last=ts;
+ if(sheet.hidden&&!document.hidden)amStep(dt);
+ amDraw();amHud()}
+
+/* ---------- commandes : joysticks, boutons, souris, clavier ---------- */
+function amStick(el,st,up){
+ const knob=el.querySelector('i');
+ const mv=e=>{if(e.pointerId!==st.id)return;const r=el.getBoundingClientRect(),R=r.width/2*.8,dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),k=d>R?R/d:1;
+  st.x=dx*k/R;st.y=dy*k/R;st.m=Math.min(1,d/R);knob.style.transform=`translate(calc(-50% + ${dx*k}px),calc(-50% + ${dy*k}px))`;el.classList.toggle('cancel',st.m<.3)};
+ el.addEventListener('pointerdown',e=>{if(st.id!=null)return;e.preventDefault();st.id=e.pointerId;st.on=true;AM.mouse=false;try{el.setPointerCapture(e.pointerId)}catch(_){}mv(e)});
+ el.addEventListener('pointermove',mv);
+ const end=e=>{if(e.pointerId!==st.id)return;const m=st.m,x=st.x,y=st.y;st.id=null;st.on=false;st.x=st.y=st.m=0;knob.style.transform='';el.classList.remove('cancel');if(up&&e.type==='pointerup')up(m,x,y)};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end)}
+function amWorld(e){const r=AM.cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*AMW,(e.clientY-r.top)/r.height*AMH]}
+const AMKEY={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
+function amBind(){
+ const cv=$('#amCv');
+ amStick($('#amStL'),AM.sL);
+ amStick($('#amStR'),AM.sR,(m,x,y)=>{const me=AM.me;if(m>=.3&&me&&me.chg<=0&&AM.ph==='fight'){me.a=Math.atan2(y,x);amTry(me)}});
+ $('#amCtl').addEventListener('contextmenu',e=>e.preventDefault());
+ $('#amLz').onclick=()=>amLaser();
+ $('#amDs').onclick=()=>{if(AM.me)amDash(AM.me,AM.sL.x,AM.sL.y)};
+ cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!AM.cv)return;AM.mouse=true;[AM.mx,AM.my]=amWorld(e)});
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!AM.cv)return;AM.mouse=true;[AM.mx,AM.my]=amWorld(e);if(AM.me)amTry(AM.me)});
+ addEventListener('keydown',e=>{
+  if(MG.k!=='am'||!sheet.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=AMKEY[e.code];
+  if(k){AM.keys[k]=true;if(AM.ph==='fight')e.preventDefault();return}
+  if(!AM.me||AM.ph!=='fight')return;
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat){const K=AM.keys;amDash(AM.me,(K.r?1:0)-(K.l?1:0),(K.d?1:0)-(K.u?1:0))}}
+  else if(e.code==='KeyE'&&!e.repeat)amLaser()});
+ addEventListener('keyup',e=>{const k=AMKEY[e.code];if(k)AM.keys[k]=false});
+ addEventListener('blur',()=>{AM.keys={}});
+ addEventListener('resize',()=>{if(MG.k==='am')amSize()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(MG.k==='am')amSize()}).observe($('#amWrap'))}
+
+/* ---------- branchement sur les mini-jeux ---------- */
+function amIdle(){
+ const el=$('#am');if(!el.dataset.am){el.dataset.am=1;amBind()}
+ AM.lv=MGDEF.am.lv[MG.lv.am];$('#amBotN').textContent='Bot '+AM.lv.n.toLowerCase();
+ AM.me=AM.bot=null;AM.ph='idle';AM.sc=[0,0];AM.fx=[];AM.hud={};$('#amBan').hidden=true;$('#amStake').textContent='';$('#amMsg').textContent='';
+ const lz=$('#amLz');lz.setAttribute('aria-pressed','true');lz.setAttribute('aria-label','Laser allumé');
+ requestAnimationFrame(()=>{amSize();amDraw()});if(!AM.raf){AM.last=0;AM.raf=requestAnimationFrame(amLoop)}}
+function amNew(){
+ const lv=AM.lv=MGDEF.am.lv[MG.lv.am];$('#amBotN').textContent='Bot '+lv.n.toLowerCase();
+ $('#amStake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;
+ AM.sc=[0,0];AM.round=0;AM.time=0;AM.me=null;AM.hud={};amSize();amRound();
+ if(!AM.raf){AM.last=0;AM.raf=requestAnimationFrame(amLoop)}}
+function amStop(){cancelAnimationFrame(AM.raf);AM.raf=0;AM.ph='idle';AM.keys={};AM.mouse=false;for(const s of[AM.sL,AM.sR]){s.id=null;s.on=false;s.x=s.y=s.m=0}}
+function amArt(){return`<div class="ga amart"><svg viewBox="0 0 180 120"><rect x="2" y="2" width="176" height="116" rx="6" fill="#0f1d16" stroke="#d9b45f" stroke-width="2"/><path d="M30 96L64 40L178 30V104Z" fill="#3ba7ff" opacity=".1"/><g fill="#3a433d"><rect x="58" y="3" width="6" height="43"/><rect x="58" y="40" width="40" height="6"/><rect x="116" y="84" width="6" height="33"/><rect x="82" y="84" width="40" height="6"/><rect x="84" y="52" width="12" height="12" stroke="#d9b45f" stroke-width="1"/></g><line x1="146" y1="28" x2="6" y2="58" stroke="#ff7a3d" stroke-width="5" opacity=".3"/><line x1="146" y1="28" x2="6" y2="58" stroke="#ffa27a" stroke-width="1.6"/><line x1="34" y1="94" x2="176" y2="56" stroke="#3ba7ff" stroke-width="5" opacity=".35"/><line x1="34" y1="94" x2="176" y2="56" stroke="#8fd0ff" stroke-width="1.6"/><circle cx="30" cy="96" r="7" fill="#3ba7ff" stroke="#e3f2ff" stroke-width="1.5"/><circle cx="150" cy="27" r="7" fill="#ff7a3d" stroke="#ffd9c7" stroke-width="1.5"/></svg></div>`}
+const AMRULES=`<p><b>Le jeu</b> : un duel vu de dessus contre un bot, dans l’arrière-salle du casino. Une balle suffit pour gagner la manche. Le premier qui gagne ${AMWIN} manches remporte la partie.</p>
+ <p><b>La vue</b> : tu ne vois que dans un cône devant toi, et les murs coupent la vue. Le reste de la salle reste dans le noir : le bot n’apparaît que s’il est dans ton champ de vision.</p>
+ <p><b>Le laser</b> : il montre où tu vises, et ton adversaire le voit même quand il ne te voit pas. Touche Laser pour le couper : tu deviens discret, mais tu vises sans repère. Le laser orange du bot le trahit de la même façon.</p>
+ <p><b>Tirer</b> : avant de partir, le laser s’épaissit pendant 0,3 s. L’adversaire peut le voir venir et esquiver avec le dash, qui se recharge en 3,5 s. Pendant la charge, tu avances moins vite.</p>
+ <p><b>Le décor</b> : murs et piliers bloquent la vue et les tirs. Les tables de jeu bloquent le passage, mais la vue et les tirs passent par-dessus.</p>
+ <p><b>Commandes</b> : joystick gauche pour bouger. Joystick droit pour viser : relâche-le pour tirer, ou ramène-le au centre pour annuler. Sur ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic pour tirer, Espace pour le dash, E pour le laser.</p>
+ <p><b>Manche nulle</b> : si personne n’est touché en ${AMRT} s, la manche est rejouée.</p>`;
 
 /* ---------------- Dernière Carte ---------------- */
 const LCC=[{n:'Rouge',h:'#c8323a',d:'#7d1219'},{n:'Bleu',h:'#2f63c9',d:'#16336f'},{n:'Vert',h:'#169063',d:'#0a4d33'},{n:'Or',h:'#d9a53c',d:'#7a5418'}];
