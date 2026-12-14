@@ -1419,7 +1419,7 @@ function chipSet(){const b=S.bal+R.bet;return b<2000?[5,10,25,100,500]:b<20000?[
 const CHIP={1:['#ece7dc','#2a5fb8','#3b4148'],5:['#b3202b','#f4efe4','#8f1a22'],10:['#1f4fa6','#f4efe4','#173f86'],25:['#1c7a43','#f4efe4','#145c32'],50:['#d0621a','#f4efe4','#a24b12'],100:['#1b1b1e','#f4efe4','#1b1b1e'],500:['#5a2a8c','#f1d78b','#4a2273'],1000:['#d9a21c','#1b1b1e','#6b4a06'],5000:['#6b3f22','#f1e2c4','#53301a'],25000:['#2f5d63','#f4efe4','#23474c'],100000:['#111113','#d9b45a','#7a5c12']};
 const DEN=[100000,25000,5000,1000,500,100,50,25,10,5,1];
 /* succès à niveaux : [nom, description, objectif, niveau 0 bronze · 1 argent · 2 or · 3 platine] */
-const TIER=[{n:'Bronze',c:'#c98a52',r:10,p:10},{n:'Argent',c:'#cfd8de',r:50,p:25},{n:'Or',c:'#f1c64e',r:250,p:50},{n:'Platine',c:'#9fe6e2',r:1000,p:100}];
+const TIER=[{n:'Bronze',c:'#c98a52',r:5,p:10},{n:'Argent',c:'#cfd8de',r:25,p:25},{n:'Or',c:'#f1c64e',r:100,p:50},{n:'Platine',c:'#9fe6e2',r:400,p:100}];
 const CAT=['Débuts','Blackjack','Séries','Stratégie','Séparations','Exploits','Fortune','Casino','Machines à sous','Mini-jeux','Roulette'];
 const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1}return c};
 const ACH=[
@@ -1483,7 +1483,7 @@ const LVMAX=99,SLLV=5,XPH={hand:10,win:5,bj:10,dc:50,wk:100,spin:3,vp:5,vpw:5,rl
 const LOCK='<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 let LVNEW=false;
 const lvNeed=L=>100+50*(L-1);
-const lvBonus=L=>5*L;
+const lvBonus=L=>3*L;
 function lvOf(xp){xp=Math.max(0,Math.floor(+xp||0));let L=1;while(L<LVMAX&&xp>=lvNeed(L)){xp-=lvNeed(L);L++}return{L,x:xp,need:L<LVMAX?lvNeed(L):0}}
 /* SLLOCK : verrou des machines à sous par niveau. Désactivé pour les tests de Kevin, à remettre à true plus tard. */
 const SLLOCK=false;
@@ -1508,7 +1508,7 @@ function openLvl(){
  <p class="osub">Dans tous les jeux et en tournoi. La taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
- <div class="dcl"><span class="ck">+</span><div class="dtx"><b>Bonus à chaque niveau</b><small>10 coins × le niveau atteint${v.need?` · prochain : +${fmt(lvBonus(v.L+1))} coins`:''}</small></div></div>
+ <div class="dcl"><span class="ck">+</span><div class="dtx"><b>Bonus à chaque niveau</b><small>3 coins × le niveau atteint${v.need?` · prochain : +${fmt(lvBonus(v.L+1))} coins`:''}</small></div></div>
  <p class="save">Plus de coins ? Tout repart à zéro, niveau compris.</p>`);
 }
 
@@ -1842,7 +1842,7 @@ const CRN='<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5"
 const SHOPT=[{id:'t0',t:'High roller',p:80},{id:'t1',t:'Le Boss',p:120},{id:'t2',t:'Main d’or',p:150}];
 const PACKS=[{c:10,j:250},{c:40,j:1100},{c:100,j:3000}];
 /* les anciens billets sont devenus des coins : une récompense de n billets donne n × 20 coins */
-const CRX=20,SHX=25;
+const CRX=10,SHX=25;
 function crGet(){return 0}
 const crCoins=n=>bk(Math.round(n*MULT()*CRX));
 function crAdd(n){if(!(n>0))return 0;const P=prof(),c=crCoins(n);P.bal+=c;P.best=Math.max(P.best,P.bal);if(!TRN&&!TOUR&&typeof showBal==='function')showBal();return c}
@@ -1948,7 +1948,7 @@ const VST=[{ac:'#b9bfc8',r:['#2e2f33','#161719','#050506'],tx:'#e4e7ec'},
  {ac:'#bcdcec',r:['#2c3a44','#121a20','#04080b'],tx:'#d8ecf6',em:'di',dbl:1},
  {ac:'#e2bd62',r:['#3a1f52','#1a0d27','#08040c'],tx:'#f0d690',em:'crown',dbl:1}];
 /* récompenses en coins réduites quand tu es déjà riche */
-const bonusK=b=>b<2e4?1:b<1e5?.5:.25;
+const bonusK=b=>b<1e4?1:b<5e4?.5:b<2e5?.25:.1;
 const bk=(n,b=prof().bal)=>Math.max(1,Math.round(n*bonusK(b)));
 function vipCheck(){if(!vipOn()||R.phase!=='bet'||busy)return;const k=vipI(),P=S;if(P.vt==null){P.vt=k;return}if(k===P.vt)return;
  const up=k>P.vt;P.vt=k;save();drawFelt();const v=VIPS[k];toast(up?`Bienvenue au ${v.n}`:`Retour au ${v.n}`,`Mise minimum : ${fmt(v.min)} coins`,up?'ach':'tip')}
@@ -2828,7 +2828,7 @@ function openRules(){
  <p><b>Défi entre amis</b> : depuis le menu Tournoi, crée un défi de 20 mains. Le code obtenu permet à un ami de jouer exactement les mêmes cartes et de comparer vos scores.</p>
  <p><b>Machines à sous</b> : règle ta mise avec − et +, puis touche SPIN ou tire le levier. Les gains dépendent des symboles alignés sur les lignes ; la table complète est derrière le bouton ⓘ. Elles redistribuent environ 90 % des mises.</p>
  <p><b>Salons VIP</b> : en partie normale, la mise minimum monte avec ton solde. Salon Argent dès 5 000 coins (minimum 50), Salon Or dès 20 000 (200), Salon Platine dès 100 000 (1 000), Salon Royal dès 500 000 (5 000). Si ton solde redescend, tu reviens au salon précédent.</p>
- <p><b>Récompenses</b> : au-delà de 20 000 coins, les coins gagnés avec les succès, niveaux, défis et missions sont divisés par 2, et par 4 au-delà de 100 000.</p>
+ <p><b>Récompenses</b> : au-delà de 10 000 coins, les coins gagnés avec les succès, niveaux, défis, missions et le coffre sont divisés par 2, par 4 au-delà de 50 000, et par 10 au-delà de 200 000.</p>
  <p><b>Roulette</b> : roulette européenne à un seul zéro. Plein 35 contre 1, douzaine et colonne 2 contre 1, chances simples 1 contre 1. Si le zéro sort, toutes les mises sur les chances simples sont perdues. Le casino garde environ 2,7 %.</p>
  <p><b>Avatar</b> : dans ton profil, choisis un portrait tout fait ou crée le tien avec le bouton +.</p>
  <p><b>Rappel de pause</b> : après une heure de jeu (réglable dans Options), un message te propose de faire une pause.</p>
@@ -2838,7 +2838,7 @@ function openRules(){
  <p><b>Fin de partie</b> : si tu n’as plus assez de coins pour la plus petite mise, tout recommence à zéro, niveau compris.${SLLOCK?` Tant que les machines à sous ne sont pas débloquées, c’est le cas dès qu’il te reste moins de ${fmt(TABLE.min)} coins.`:''}</p></div><div class="stack-btns"><button class="btn" id="rTut">Revoir le tutoriel</button></div>`);
  $('#rTut').onclick=()=>openTut(0);
 }
-const AIDE=500;
+const AIDE=300;
 function moneyRefresh(){
  S.best=Math.max(S.best,S.bal);save();closeSheet(true);showBal();setCtl();updMenu();hubUpd();mgBal();
  if(SL.on){SL.shown=S.bal;$('#slBal').textContent=fmt(S.bal);slCtl()}
@@ -2870,12 +2870,12 @@ const isWE=()=>{const g=new Date().getDay();return g===0||g===6};
 const MULT=()=>isWE()?2:1;
 /* ---------- missions de la semaine ---------- */
 const WKP=[
- {id:'ww60',k:'win',g:60,r:240,t:'Gagner 60 mains'},{id:'wh150',k:'hand',g:150,r:180,t:'Jouer 150 mains'},
- {id:'wbj10',k:'bj',g:10,r:240,t:'Obtenir 10 blackjacks'},{id:'wdw8',k:'dblw',g:8,r:240,t:'Gagner 8 mains doublées'},
- {id:'wst8',k:'streak',g:8,r:300,t:'Gagner 8 mains d’affilée'},{id:'wgd200',k:'good',g:200,r:180,t:'Suivre le meilleur coup 200 fois'},
- {id:'wsl200',k:'spin',g:200,r:180,t:'Jouer 200 tours de machines à sous'},{id:'wtn3',k:'tour',g:3,r:240,t:'Finir 3 tournois'},
- {id:'wdc10',k:'dc',g:10,r:240,t:'Réussir 10 défis du jour'},{id:'wmg10',k:'mgw',g:10,r:180,t:'Gagner 10 parties de mini-jeux'},{id:'wcr60',k:'crash',g:60,r:180,t:'Faire 60 vols à Envol'},{id:'wrl3',k:'rlpl',g:3,r:240,t:'Gagner 3 pleins à la roulette'}];
-const WKB=500;
+ {id:'ww60',k:'win',g:60,r:120,t:'Gagner 60 mains'},{id:'wh150',k:'hand',g:150,r:90,t:'Jouer 150 mains'},
+ {id:'wbj10',k:'bj',g:10,r:120,t:'Obtenir 10 blackjacks'},{id:'wdw8',k:'dblw',g:8,r:120,t:'Gagner 8 mains doublées'},
+ {id:'wst8',k:'streak',g:8,r:150,t:'Gagner 8 mains d’affilée'},{id:'wgd200',k:'good',g:200,r:90,t:'Suivre le meilleur coup 200 fois'},
+ {id:'wsl200',k:'spin',g:200,r:90,t:'Jouer 200 tours de machines à sous'},{id:'wtn3',k:'tour',g:3,r:120,t:'Finir 3 tournois'},
+ {id:'wdc10',k:'dc',g:10,r:120,t:'Réussir 10 défis du jour'},{id:'wmg10',k:'mgw',g:10,r:90,t:'Gagner 10 parties de mini-jeux'},{id:'wcr60',k:'crash',g:60,r:90,t:'Faire 60 vols à Envol'},{id:'wrl3',k:'rlpl',g:3,r:120,t:'Gagner 3 pleins à la roulette'}];
+const WKB=250;
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function weekKey(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)}
 function wkCheck(){const P=prof(),w=weekKey();if(P.wk&&P.wk.w===w){const ok=P.wk.ids.filter(id=>WKP.some(x=>x.id===id));if(ok.length<3){const kinds=new Set(ok.map(id=>WKP.find(x=>x.id===id).k));for(const c of WKP){if(ok.length>=3)break;if(ok.includes(c.id)||kinds.has(c.k)||(c.k==='spin'&&!slotsOK()))continue;kinds.add(c.k);ok.push(c.id)}P.wk.ids=ok}if(P.wk.ids.length===3)return P.wk}
@@ -2901,15 +2901,15 @@ function nextUnlock(p=achPts().p){const L=unlockList(),nx=L.filter(x=>x.need>p).
 const unlockName=x=>(x.k==='dos'?'dos ':'tapis ')+x.n;
 /* ---------- défis du jour ---------- */
 const DCP=[
- {id:'w5',k:'win',g:5,r:30,t:'Gagner 5 mains'},{id:'w10',k:'win',g:10,r:60,t:'Gagner 10 mains'},
- {id:'h20',k:'hand',g:20,r:20,t:'Jouer 20 mains'},{id:'h40',k:'hand',g:40,r:50,t:'Jouer 40 mains'},
- {id:'bj1',k:'bj',g:1,r:30,t:'Obtenir un blackjack'},{id:'bj3',k:'bj',g:3,r:90,t:'Obtenir 3 blackjacks'},
- {id:'dw2',k:'dblw',g:2,r:60,t:'Gagner 2 mains doublées'},{id:'sw1',k:'splw',g:1,r:40,t:'Gagner une main après une séparation'},
- {id:'st3',k:'streak',g:3,r:40,t:'Gagner 3 mains d’affilée'},{id:'st5',k:'streak',g:5,r:90,t:'Gagner 5 mains d’affilée'},
- {id:'gd25',k:'good',g:25,r:40,t:'Suivre le meilleur coup 25 fois'},{id:'db3',k:'dbust',g:3,r:30,t:'Voir le croupier sauter 3 fois'},
- {id:'sl25',k:'spin',g:25,r:20,t:'Jouer 25 tours de machines à sous'},
- {id:'tn1',k:'tour',g:1,r:50,t:'Finir un tournoi'},
- {id:'rl15',k:'rl',g:15,r:20,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:40,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Angle Mort'},{id:'cr10',k:'crash',g:10,r:20,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:40,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
+ {id:'w5',k:'win',g:5,r:15,t:'Gagner 5 mains'},{id:'w10',k:'win',g:10,r:30,t:'Gagner 10 mains'},
+ {id:'h20',k:'hand',g:20,r:10,t:'Jouer 20 mains'},{id:'h40',k:'hand',g:40,r:25,t:'Jouer 40 mains'},
+ {id:'bj1',k:'bj',g:1,r:15,t:'Obtenir un blackjack'},{id:'bj3',k:'bj',g:3,r:45,t:'Obtenir 3 blackjacks'},
+ {id:'dw2',k:'dblw',g:2,r:30,t:'Gagner 2 mains doublées'},{id:'sw1',k:'splw',g:1,r:20,t:'Gagner une main après une séparation'},
+ {id:'st3',k:'streak',g:3,r:20,t:'Gagner 3 mains d’affilée'},{id:'st5',k:'streak',g:5,r:45,t:'Gagner 5 mains d’affilée'},
+ {id:'gd25',k:'good',g:25,r:20,t:'Suivre le meilleur coup 25 fois'},{id:'db3',k:'dbust',g:3,r:15,t:'Voir le croupier sauter 3 fois'},
+ {id:'sl25',k:'spin',g:25,r:10,t:'Jouer 25 tours de machines à sous'},
+ {id:'tn1',k:'tour',g:1,r:25,t:'Finir un tournoi'},
+ {id:'rl15',k:'rl',g:15,r:10,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:20,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Angle Mort'},{id:'cr10',k:'crash',g:10,r:10,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:20,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function dcCheck(){const P=prof(),d=today();if(P.dc&&P.dc.d===d){const ok=P.dc.ids.filter(id=>DCP.some(x=>x.id===id));if(ok.length<3){const kinds=new Set(ok.map(id=>DCP.find(x=>x.id===id).k));for(const c of DCP){if(ok.length>=3)break;if(ok.includes(c.id)||kinds.has(c.k)||(c.k==='spin'&&!slotsOK()))continue;kinds.add(c.k);ok.push(c.id)}P.dc.ids=ok}if(P.dc.ids.length===3)return P.dc}
  let h=2166136261;for(const ch of d+'bj')h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
