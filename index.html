@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortune Foundry</title>
-<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne et Angle Mort. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
+<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne, Angle Mort, courses de chevaux et tickets à gratter. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -782,6 +782,18 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
   <button class="crgo" id="crGo"><b>Miser</b><small></small></button>
  </div>
 </section>
+<section class="mgs hrs" id="hr" aria-label="Courses" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="hr" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="hr" aria-label="Règles des courses"></button></header>
+ <div class="hrtrack" id="hrTrack"><div class="hrfin" aria-hidden="true"></div><div class="hrlanes" id="hrLanes"></div><div class="hrcom" id="hrCom" aria-live="polite"></div><div class="hrres" id="hrRes"></div></div>
+ <div class="hrcard" id="hrCard"></div>
+ <div class="hrctl"><div class="hrtype" id="hrType"></div><div class="crchips" id="hrBets" aria-label="Ta mise"></div><button class="crgo" id="hrGo"><b>Parier</b><small></small></button></div>
+</section>
+<section class="mgs tks" id="tk" aria-label="Tickets à gratter" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="tk" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="tk" aria-label="Règles des tickets"></button></header>
+ <div class="tkshop" id="tkShop"></div>
+ <div class="tkplay" id="tkPlay" hidden><div class="tkwrap" id="tkWrap"></div><div class="tkres" id="tkRes"></div>
+  <div class="tkbtns"><button class="crgo" id="tkAll"><b>Tout gratter</b><small>découvre tout d’un coup</small></button><button class="crgo" id="tkAgain" hidden><b>Racheter</b><small></small></button><button class="btn" id="tkShopB" hidden>Retour à la boutique</button></div></div>
+</section>
 <section class="mgs lcs" id="lc" aria-label="Dernière Carte" aria-hidden="true">
  <header class="shd"><button class="ib mgback" data-mg="lc" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="lc" aria-label="Règles de Dernière Carte"></button></header>
  <div class="lcops" id="lcOps"></div>
@@ -1492,7 +1504,7 @@ function openLvl(){
  const P=prof(),v=lvOf(P.xp),ok=v.L>=SLLV;
  const row=(t,x)=>`<div class="xpr"><span>${t}</span><b>+${fmt(x)} XP</b></div>`;
  openSheet('Niveau',`<div class="rank"><span class="lvb big">${v.L}</span><div><b>Niveau ${v.L}</b><small>${v.need?`${fmt(v.x)} / ${fmt(v.need)} XP · encore ${fmt(v.need-v.x)} XP pour le niveau ${v.L+1}`:'Niveau maximum atteint'}</small>${v.need?`<div class="bar"><i style="width:${(v.x/v.need*100).toFixed(1)}%"></i></div>`:''}<small>XP total : ${fmt(Math.floor(+P.xp||0))}</small></div></div>
- <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Angle Mort',5)}${row('Partie gagnée, en plus',10)}
+ <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Angle Mort',5)}${row('Partie gagnée, en plus',10)}${row('Course de chevaux',4)}${row('Ticket à gratter',3)}
  <p class="osub">Dans tous les jeux et en tournoi. La taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
@@ -1535,8 +1547,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-13e';
-const WHATSNEW=[['Angle Mort','Nouveau jeu : un duel vu de dessus contre un bot. Ton laser montre où tu vises, mais il te trahit aussi. Prends le bon angle au bon moment, premier à 5 manches.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-14b';
+const WHATSNEW=[['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Pari Gagnant ou Placé.'],['Tickets à gratter','10 tickets à gratter au doigt, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée, carte de départ.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Angle Mort','Nouveau jeu : un duel vu de dessus contre un bot. Ton laser montre où tu vises, mais il te trahit aussi. Prends le bon angle au bon moment, premier à 5 manches.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -3355,9 +3367,10 @@ const GAMES=[
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
    {id:'cr',n:'Envol',k:'cr',sub:()=>'Encaisse avant la chute',art:()=>`<div class="ga crart"><svg viewBox="0 0 124 82"><defs><radialGradient id="crTg" cx=".95" cy=".05" r=".6"><stop offset="0" stop-color="#f2d68e" stop-opacity=".45"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></radialGradient><linearGradient id="crTf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d68e" stop-opacity=".32"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></linearGradient></defs><rect width="124" height="82" fill="url(#crTg)"/><g fill="#fff3c4">${[[14,10,.9],[34,22,.6],[58,8,1],[72,30,.5],[22,40,.7],[90,14,.6],[46,48,.5],[104,46,.4],[10,62,.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".8"/>`).join('')}</g><path d="M4 78C40 76 70 64 96 36S118 6 120 4V82H4Z" fill="url(#crTf)"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f2d68e" stroke-width="6" stroke-linecap="round" opacity=".25"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f6dc8e" stroke-width="2.6" stroke-linecap="round"/></svg><i>${coinSVG()}</i></div>`,go:()=>mgOpen('cr')},
- {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
- {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,6',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
- {id:'horse',n:'Courses',k:'soon',soon:1,sub:()=>'Parie sur un cheval',art:()=>`<div class="ga soart">${HSHOE}</div>`}
+ {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,3',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
+ {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,2',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
+ {id:'horse',n:'Courses',k:'hr',sub:()=>'6 chevaux · jusqu’à ×60',art:()=>`<div class="ga hrart">${hrHorse(['#c8323a','#f4efe2'],7,'hrga')}</div>`,go:()=>mgOpen('hr')},
+ {id:'tk',n:'Tickets à gratter',k:'tk',big:1,isNew:1,sub:()=>`10 tickets · gros lot ${fmt(1250000)}`,art:()=>`<div class="ga tkart"><div class="k k1"><span><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8.5" r="4"/><circle cx="15.5" cy="8.5" r="4"/><circle cx="8.5" cy="15.5" r="4"/><circle cx="15.5" cy="15.5" r="4"/></g></svg></span><i></i></div><div class="k k2"><span><svg viewBox="0 0 24 24"><path d="M12 2.5L14.8 8.6L21.4 9.3L16.4 13.7L17.9 20.3L12 16.9L6.1 20.3L7.6 13.7L2.6 9.3L9.2 8.6Z" fill="currentColor"/></svg></span><i></i></div></div>`,go:()=>mgOpen('tk')}
 ];
 function hubGames(){
  const box=$('#hGames');if(!box)return;
@@ -3393,7 +3406,7 @@ function openRank(){
  const r=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
  openSheet('Classement',`<div class="hrkb"><small>Ta fortune</small><b>${fmt(P.bal)}</b><span>Ton record : ${fmt(P.best)} coins</span></div>
  <p class="osub" style="text-align:center">Le but : devenir le plus riche. Le classement en ligne arrive bientôt. En attendant, bats tes propres records.</p>
- <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Angle Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
+ <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Courses · plus gros gain',fmt((P.hr&&P.hr.best)||0))}${r('Tickets · plus gros gain',fmt((P.tk&&P.tk.best)||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Angle Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
  <div class="hl">${hli('chal','Défier un ami','Les mêmes cartes, comparez vos scores')}</div>`);
  hliBind(SHEETS);
 }
@@ -3998,8 +4011,8 @@ const TUT=[
   pic:()=>`<div class="tcards"><div class="c">${face({r:'A',s:0})}</div><div class="c">${face({r:'K',s:1})}</div><span class="t21">21</span></div>`},
  {c:'Le blackjack',t:'Joue ta main',p:'Touche une place, un jeton, puis Distribuer. Le coup conseillé brille en argent.',
   pic:()=>`<div class="tacts"><div><b>Tirer</b><small>une carte de plus</small></div><div><b>Rester</b><small>tu gardes ta main</small></div><div class="hi"><b>Doubler</b><small>mise ×2, une carte</small></div><div><b>Séparer</b><small>une paire, deux mains</small></div></div>`},
- {c:'Les jeux',t:'Six jeux, une seule fortune',p:'Tout part de l’accueil. Mise tes coins dans le jeu de ton choix : le but, c’est d’être le plus riche.',
-  pic:()=>`<div class="tmodes"><div><b>Blackjack</b><small>bats le croupier</small></div><div><b>Machines à sous</b><small>levier et SPIN</small></div><div><b>Roulette</b><small>européenne</small></div><div><b>Envol</b><small>encaisse avant la chute</small></div><div><b>Dernière Carte</b><small>contre des bots</small></div><div><b>Quatre en ligne</b><small>contre un bot</small></div></div>`},
+ {c:'Les jeux',t:'Plein de jeux, une seule fortune',p:'Tout part de l’accueil. Mise tes coins dans le jeu de ton choix : le but, c’est d’être le plus riche.',
+  pic:()=>`<div class="tmodes"><div><b>Blackjack</b><small>bats le croupier</small></div><div><b>Machines à sous</b><small>levier et SPIN</small></div><div><b>Roulette</b><small>européenne</small></div><div><b>Envol</b><small>encaisse avant la chute</small></div><div><b>Dernière Carte</b><small>contre des bots</small></div><div><b>Quatre en ligne</b><small>contre un bot</small></div><div><b>Courses</b><small>parie sur un cheval</small></div><div><b>Tickets à gratter</b><small>selon ton niveau</small></div></div>`},
  {c:'Ta progression',t:'Progresse',p:'Monte de niveau, ouvre le coffre du jour et dépense tes coins en boutique. Dans ton profil, crée ton propre avatar avec le bouton +.',
   pic:()=>`<div class="tcol"><div class="tsv tbl">${CRN}<div><b>Coffre du jour</b><small>des coins offerts chaque jour</small></div></div><div class="tavs">${[0,5,12,15].map(i=>`<span class="pav">${avaSVG(i)}</span>`).join('')}</div></div>`},
  {c:'Ta progression',t:'À toi de jouer',p:'Tout se règle dans Options. Plus de coins ? Le coffre du jour et l’aide de la banque te remettent en jeu.',link:1,
@@ -4034,11 +4047,11 @@ document.addEventListener('keydown',e=>{if($('#tut').hidden)return;if(e.key==='E
    ===================================================================== */
 const MGB=[10,50,100,500,1000,5000];
 const MGDEF={
- q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.15,d:2,r:.15},{n:'Moyen',m:1.7,d:4,r:0},{n:'Expert',m:2.6,d:8,r:0}],lvT:'Niveau du bot',
+ q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.1,d:2,r:.15},{n:'Moyen',m:1.7,d:6,r:0},{n:'Expert',m:2.2,d:8,r:0}],lvT:'Niveau du bot',
   desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
  am:{n:'Angle Mort',lv:[{n:'Facile',m:1.3,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25},{n:'Moyen',m:1.9,re:.5,er:.08,tu:5,dg:.45,dr:.12,ns:40,sp:1,sf:.5},{n:'Expert',m:2.8,re:.28,er:.035,tu:7.5,dg:.8,dr:.08,ns:15,sp:1.05,sf:.6,sk:1}],lvT:'Niveau du bot',
   desc:'Duel vu de dessus contre un bot. Ton laser montre où tu vises… et te trahit. Prends le bon angle au bon moment : premier à 5 manches.'},
- lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3,o:3}],lvT:'Adversaires',
+ lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3.3,o:3}],lvT:'Adversaires',
   desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne.'}
 };
 const MG={k:null,bet:10,lv:{q4:1,lc:0,am:1},play:false};
@@ -4054,9 +4067,11 @@ function mgOpen(k){
   el.querySelector('.mgback').onclick=()=>mgBack(k);el.querySelector('.mginfo').onclick=()=>mgRules(k)}
  MG.k=k;MG.play=false;el.classList.add('on');el.removeAttribute('aria-hidden');document.body.classList.add('slon');hideMenu();
  if(k==='q4')q4Idle();else if(k==='lc')lcIdle();else if(k==='am')amIdle();
- mgBal();if(k==='cr')crIdle();else mgLobby(k)}
-function mgClose(k){if(k==='q4')q4Leave();MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
+ mgBal();if(k==='cr')crIdle();else if(k==='hr')hrIdle();else if(k==='tk')tkIdle();else mgLobby(k)}
+function mgClose(k){if(k==='q4')q4Leave();if(k==='hr')hrStop();if(k==='tk')tkLeave();MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
 function mgBack(k){
+ if(k==='hr'&&HR.run){toast('Course en cours','Attends l’arrivée des chevaux','tip');return}
+ if(k==='tk'&&!$('#tkPlay').hidden){tkToShop();return}
  if(k==='cr'&&CR.fly&&CR.out){crBoom(Math.log(CR.m)/CRK);mgClose(k);return}
  if(!MG.play){mgClose(k);return}
  openSheet('Abandonner la partie ?',`<p class="q" style="margin-bottom:14px">Si tu quittes maintenant, la partie est perdue et ta mise de ${fmt(MG.bet)} coins aussi.</p><div class="stack-btns"><button class="btn" id="mgStay">Continuer</button><button class="btn danger" id="mgQuit">Abandonner</button></div>`);
@@ -4095,12 +4110,15 @@ function mgEnd(r,quit){
  setTimeout(()=>{if(MG.k!==k)return;mgLobby(k,`<div class="mgres ${r}"><b>${t}</b><span>${sub}</span></div>`);
   if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,700)},D(r==='w'?1300:1000))}
 function mgRules(k){
+ if(k==='hr'){hrRules();return}if(k==='tk'){tkRules();return}
  if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. 1 vol sur 20 chute dès le départ.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
  const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
- const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Tu commences toujours.</p>
+ const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Au début, pile ou face décide qui commence.</p>
  <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>${NET.ok?'<p><b>Contre un pote</b> : choisis « Contre un pote », ton pote fait pareil de son côté, puis défie-le. Vous misez la même somme et celui qui défie commence. Le gagnant rafle les deux mises (×2). Si quelqu’un quitte la partie ou reste déconnecté plus de 30 secondes, l’autre gagne.</p>':''}`
  :`<p><b>Le jeu</b> : chacun reçoit 7 cartes. À ton tour, pose une carte de la même couleur ou du même chiffre ou symbole que la carte du dessus. Sinon, pioche une carte : si elle se pose, tu peux la jouer tout de suite.</p>
- <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse (à deux, ça fait passer le tour) · <b>Joker</b> tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur et le suivant pioche 4 cartes et passe son tour.</p>
+ <p><b>Ce qui se pose</b> : une carte de la même couleur, ou du même chiffre, ou du même symbole. Un <b>+2</b> se pose sur sa couleur ou sur un autre +2, jamais sur un simple 2 d’une autre couleur. Même chose pour Passe et Sens.</p>
+ <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour (on ne cumule pas) · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse (à deux, ça fait passer le tour) · <b>Joker</b> se pose sur tout, tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur, le suivant pioche 4 cartes et passe son tour. Il se pose <b>seulement si tu n’as aucune carte de la couleur demandée</b>.</p>
+ <p><b>Carte de départ</b> : si c’est une carte spéciale, elle compte pour toi (Passe, +2, Sens). Un Joker : tu choisis la couleur. Un Joker +4 retourne dans le paquet.</p>
  <p><b>Dernière carte</b> : quand il te reste 2 cartes, touche « Dernière carte ! » avant de poser l’avant-dernière. Si tu oublies, tu pioches 2 cartes de pénalité.</p>
  <p><b>Victoire</b> : le premier qui pose sa dernière carte gagne la partie.</p>`;
  openSheet(MGDEF[k].n,`<div class="rules">${body}<p><b>Gains</b> : tu mises avant la partie. Si tu gagnes, tu touches :</p><table class="ptab">${tb}</table><p>Si tu quittes une partie en cours, ta mise est perdue.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
@@ -4114,7 +4132,9 @@ function q4New(){
  if(Q4M.on){Q4.turn=Q4M.s===0?1:2;$('#q4BotN').textContent=Q4M.opN;$('#q4Stake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(2)}`;q4Draw();q4Turn(Q4.turn);q4Say();return}
  const lv=MGDEF.q4.lv[MG.lv.q4];
  $('#q4BotN').textContent='Bot '+lv.n.toLowerCase();$('#q4Stake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;
- q4Draw();q4Turn(1);$('#q4Msg').textContent='À toi : touche une colonne'}
+ q4Draw();
+ if(Math.random()<.5){q4Turn(1);$('#q4Msg').textContent='Pile ou face : tu commences. Touche une colonne'}
+ else{Q4.turn=2;Q4.busy=true;q4Turn(2);$('#q4Msg').textContent='Pile ou face : le bot commence';q4Draw();setTimeout(q4BotTurn,D(900))}}
 function q4Turn(t){$('#q4Me').classList.toggle('on',t===1);$('#q4Bot').classList.toggle('on',t===2)}
 function q4Draw(){
  const B=$('#q4B');if(!B.firstChild){let h='';for(let c=0;c<7;c++){h+=`<div class="q4c" data-c="${c}" role="button" aria-label="Colonne ${c+1}">`;for(let r=0;r<6;r++)h+=`<i data-r="${r}"></i>`;h+='</div>'}B.innerHTML=h;
@@ -4137,8 +4157,11 @@ async function q4Play(c){
  if(Q4M.on){Q4.busy=true;Q4M.mv+=c;q4Pub();await q4Drop(c,1);Q4.busy=false;if(q4Check(1))return;Q4.turn=2;q4Turn(2);q4Say();q4Draw();q4Sync();return}
  Q4.busy=true;await q4Drop(c,1);
  if(q4Check(1)){Q4.busy=false;return}
- Q4.turn=2;q4Turn(2);$('#q4Msg').textContent='Le bot réfléchit…';q4Draw();
- await wait(420);
+ await q4BotTurn()}
+async function q4BotTurn(){
+ if(!MG.play||Q4.over||MG.k!=='q4'||Q4M.on)return;
+ Q4.turn=2;Q4.busy=true;q4Turn(2);$('#q4Msg').textContent='Le bot réfléchit…';q4Draw();
+ await wait(420);if(!MG.play||Q4.over||MG.k!=='q4')return;
  const lv=MGDEF.q4.lv[MG.lv.q4];const mv=q4Bot(lv);
  await q4Drop(mv,2);
  if(q4Check(2)){Q4.busy=false;return}
@@ -4610,7 +4633,11 @@ function lcCard(cd,cls=''){
  const C=LCC[cd.c],l=lcLab(cd);
  return`<div class="lcc ${cls}" style="--lc:${C.h};--ld:${C.d}"><b class="lcbig${cd.v.length>2?' ic':''}">${l}</b><em class="lccn">${l}</em><em class="lccn b">${l}</em></div>`}
 const lcBack=()=>`<div class="lcc bk"><span>${coinSVG()}</span></div>`;
-function lcOk(cd){const top=LC.disc[LC.disc.length-1];return cd.c===4||cd.c===LC.col||(top&&cd.v===top.v&&top.c!==4)}
+function lcMatch(cd){const top=LC.disc[LC.disc.length-1];return cd.c===4||cd.c===LC.col||(!!top&&top.c!==4&&cd.v===top.v)}
+/* règle officielle : un +2 se pose sur sa couleur ou sur un autre +2 (jamais sur un simple 2) ;
+   le Joker +4 se pose seulement si on n'a aucune carte de la couleur demandée */
+function lcOk(cd,H){return lcMatch(cd)&&(cd.v!=='+4'||!(H||[]).some(x=>x!==cd&&x.c===LC.col))}
+function lcWhy(cd){const n=LCC[LC.col]?LCC[LC.col].n.toLowerCase():'';if(cd.v==='+4'&&lcMatch(cd))return['Le Joker +4 est bloqué',`Il se pose seulement si tu n’as aucune carte ${n}`];return['Cette carte ne se pose pas',`Il faut la couleur ${n}, le même chiffre ou le même symbole`]}
 function lcPick(i){if(!LC.deck.length){const top=LC.disc.pop();LC.deck=LC.disc.map(x=>x.c===4?{c:4,v:x.v}:x);for(let k=LC.deck.length-1;k>0;k--){const j=rnd(k+1);[LC.deck[k],LC.deck[j]]=[LC.deck[j],LC.deck[k]]}LC.disc=[top];if(!LC.deck.length)return null}
  const cd=LC.deck.pop();LC.hands[i].push(cd);return cd}
 function lcIdle(){LC.over=true;clearTimeout(LC.t);LC.hands=[[]];LC.n=2;LC.ops=[];LC.disc=[];$('#lcOps').innerHTML='';$('#lcHand').innerHTML='';$('#lcDisc').innerHTML='';$('#lcDraw').innerHTML=lcBack();$('#lcMsg').textContent='';$('#lcStake').textContent='';$('#lcCol').style.background='transparent';$('#lcDir').textContent='';lcCtl()}
@@ -4619,9 +4646,17 @@ function lcNew(){
  const nm=[...LCBOT].sort(()=>Math.random()-.5),av=[...Array(AVAS.length).keys()].filter(i=>i!==(prof().opt.ava|0)).sort(()=>Math.random()-.5);
  LC.ops=Array.from({length:lv.o},(_,i)=>({n:nm[i],a:av[i]}));
  for(let k=0;k<7;k++)for(let i=0;i<LC.n;i++)lcPick(i);
- let top;do{top=LC.deck.pop();if(top.c===4){LC.deck.unshift(top);top=null}}while(!top);LC.disc.push(top);LC.col=top.c;
+ /* carte de départ : un Joker +4 retourne dans le paquet, les autres cartes spéciales comptent */
+ let top;for(;;){top=LC.deck.pop();if(top.v!=='+4')break;LC.deck.splice(rnd(LC.deck.length+1),0,top)}LC.disc.push(top);LC.col=top.c;
  $('#lcStake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;$('#lcDraw').innerHTML=lcBack();
  lcDraw();SFX.shuffle&&SFX.shuffle();
+ lcStart(top)}
+async function lcStart(top){
+ const v=top.v,nb=LC.n===2?'Le bot':(LC.ops[LC.n-2]||{}).n;
+ if(v==='wild'){LC.busy=true;lcCtl();lcMsg('Carte de départ : Joker. Choisis la couleur');const c=await lcColor();LC.busy=false;if(LC.over)return;LC.col=c;lcDraw();lcMsg(`Couleur : ${LCC[c].n} · à toi de jouer`);return}
+ if(v==='skip'){lcGo(lcNext(0),'Carte de départ : Passe. Tu passes ton tour');return}
+ if(v==='+2'){lcPick(0);lcPick(0);lcGo(lcNext(0),'Carte de départ : +2. Tu pioches 2 cartes et tu passes ton tour');return}
+ if(v==='rev'){if(LC.n===2){lcGo(1,'Carte de départ : Sens. Le bot commence');return}LC.dir=-1;lcGo(LC.n-1,`Carte de départ : Sens. ${nb} commence, dans l’autre sens`);return}
  lcMsg('À toi de jouer');lcCtl()}
 function lcMsg(t){$('#lcMsg').textContent=t}
 function lcDraw(){
@@ -4632,7 +4667,7 @@ function lcDraw(){
  const my=LC.turn===0&&!LC.over&&!LC.busy;
  const box=$('#lcHand'),W=box.clientWidth||340,cw=Math.min(70,W/4.6),n=H.length,step=n>1?Math.min(cw*.82,(W-cw-8)/(n-1)):0,x0=(W-(cw+step*(n-1)))/2;
  box.style.setProperty('--cw',cw+'px');
- box.innerHTML=H.map((cd,i)=>{const ok=my&&lcOk(cd)&&(!LC.drawn||cd===LC.drawn);return`<button class="lchc${ok?' ok':my?' no':''}" data-i="${i}" style="left:${(x0+i*step).toFixed(1)}px;z-index:${i+1}" aria-label="${cd.c===4?(cd.v==='+4'?'Joker +4':'Joker'):LCC[cd.c].n+' '+(cd.v==='skip'?'Passe':cd.v==='rev'?'Sens':cd.v)}">${lcCard(cd)}</button>`}).join('');
+ box.innerHTML=H.map((cd,i)=>{const ok=my&&lcOk(cd,H)&&(!LC.drawn||cd===LC.drawn);return`<button class="lchc${ok?' ok':my?' no':''}" data-i="${i}" style="left:${(x0+i*step).toFixed(1)}px;z-index:${i+1}" aria-label="${cd.c===4?(cd.v==='+4'?'Joker +4':'Joker'):LCC[cd.c].n+' '+(cd.v==='skip'?'Passe':cd.v==='rev'?'Sens':cd.v)}">${lcCard(cd)}</button>`}).join('');
  lcCtl()}
 function lcCtl(){const my=LC.turn===0&&!LC.over&&!LC.busy&&MG.play;
  $('#lcPick').hidden=!!LC.drawn;$('#lcPick').disabled=!my;$('#lcKeep').hidden=!LC.drawn||!my;
@@ -4669,7 +4704,7 @@ function lcGo(nx,msg=''){LC.turn=nx;LC.drawn=null;lcDraw();
  lcMsg(msg||`Au tour de ${LC.ops[nx-1].n}`);
  LC.busy=true;lcCtl();LC.t=setTimeout(()=>lcBot(nx),D(820))}
 function lcBest(i){
- const H=LC.hands[i],ok=H.map((c,k)=>[c,k]).filter(([c])=>lcOk(c));if(!ok.length)return null;
+ const H=LC.hands[i],ok=H.map((c,k)=>[c,k]).filter(([c])=>lcOk(c,H));if(!ok.length)return null;
  const nx=lcNext(i),danger=LC.hands[nx].length<=2,cnt=[0,0,0,0];H.forEach(c=>{if(c.c<4)cnt[c.c]++});
  const sc=([c])=>{let s=0;if(c.c===4)s=danger?50:(H.length<=2?30:-40);else{s=cnt[c.c]*2;if(c.v==='+2')s+=danger?40:6;if(c.v==='skip'||c.v==='rev')s+=danger?30:4;if(/^\d$/.test(c.v))s+=+c.v*.3}if(c.v==='+4')s+=danger?20:-10;return s+Math.random()*2};
  ok.sort((a,b)=>sc(b)-sc(a));return ok[0]}
@@ -4678,7 +4713,7 @@ async function lcBot(i){
  if(LC.over||!MG.play||MG.k!=='lc')return;
  let mv=lcBest(i);
  if(!mv){const cd=lcPick(i);lcDraw();await lcFly($('#lcDraw'),$(`#lcOps [data-i="${i}"] .pav`),lcBack(),260);
-  if(cd&&lcOk(cd)){await wait(380);mv=[cd,LC.hands[i].length-1]}else{LC.busy=false;lcGo(lcNext(i),`${LC.ops[i-1].n} pioche`);return}}
+  if(cd&&lcOk(cd,LC.hands[i])){await wait(380);mv=[cd,LC.hands[i].length-1]}else{LC.busy=false;lcGo(lcNext(i),`${LC.ops[i-1].n} pioche`);return}}
  LC.busy=false;await lcPlay(i,mv[1],mv[0].c===4?lcBotCol(i):undefined)}
 function lcColor(){return new Promise(res=>{
  openSheet('Choisis une couleur',`<div class="lccolp">${LCC.map((c,i)=>`<button data-c="${i}" style="--lc:${c.h};--ld:${c.d}"><b>${c.n}</b></button>`).join('')}</div>`,true);
@@ -4686,19 +4721,262 @@ function lcColor(){return new Promise(res=>{
 async function lcTap(idx){
  if(LC.turn!==0||LC.over||LC.busy||!MG.play)return;const cd=LC.hands[0][idx];if(!cd)return;
  if(LC.drawn&&cd!==LC.drawn){toast('Pose la carte piochée','ou touche Garder pour passer ton tour','tip');return}
- if(!lcOk(cd)){toast('Cette carte ne se pose pas',`Il faut du ${LCC[LC.col].n.toLowerCase()} ou le même symbole`,'tip');return}
+ if(!lcOk(cd,LC.hands[0])){const w=lcWhy(cd);toast(w[0],w[1],'tip');return}
  LC.busy=true;let col;if(cd.c===4){col=await lcColor()}LC.busy=false;
  await lcPlay(0,idx,col)}
 async function lcPickMe(){
  if(LC.turn!==0||LC.over||LC.busy||LC.drawn||!MG.play)return;
  const cd=lcPick(0);if(!cd)return;LC.busy=true;await lcFly($('#lcDraw'),$('#lcHand'),lcCard(cd),280);LC.busy=false;
- if(lcOk(cd)){LC.drawn=cd;lcDraw();lcMsg('Tu peux poser la carte piochée, ou la garder')}
+ if(lcOk(cd,LC.hands[0])){LC.drawn=cd;lcDraw();lcMsg('Tu peux poser la carte piochée, ou la garder')}
  else{lcDraw();lcMsg('Elle ne se pose pas : tu la gardes');LC.busy=true;lcCtl();setTimeout(()=>{LC.busy=false;lcGo(lcNext(0))},D(750))}}
 $('#lcHand').addEventListener('click',e=>{const b=e.target.closest('.lchc');if(b)lcTap(+b.dataset.i)});
 $('#lcDraw').onclick=lcPickMe;$('#lcPick').onclick=lcPickMe;
 $('#lcKeep').onclick=()=>{if(!LC.drawn)return;LC.drawn=null;lcGo(lcNext(0))};
 $('#lcLast').onclick=()=>{if(LC.turn!==0||LC.hands[0].length!==2)return;LC.said=true;toast('Dernière carte !','Tu peux poser ton avant-dernière carte','ok');lcCtl()};
 addEventListener('resize',()=>{if(MG.k==='lc'&&!LC.over)lcDraw()});
+
+/* ---------------- Courses : 6 chevaux, cotes fixes ----------------
+   Chaque cheval a une valeur (sa forme). Le temps d'arrivée = valeur + part de hasard.
+   Les chances de chacun sont mesurées en simulant 4 000 courses, puis la cote paie
+   85 % de la mise « juste » : comme au PMU, la maison garde 15 %. */
+const HRE=.15,HRN=6,HRSIM=4000;
+const HRNAMES=['Éclair d’Or','Minuit Noir','Flèche Royale','Belle Étoile','Duc de Velours','Tonnerre','Rubis Noir','Comète','Sirocco','Baron Pourpre','Lune d’Argent','Fortune','Prince Noir','Brise du Soir','Vent d’Ouest','Sultane','As de Cœur','Grand Chelem','Mistral','Velours Bleu'];
+const HRSILK=[['#c8323a','#f4efe2'],['#2f63c9','#f2d68e'],['#169063','#f4efe2'],['#d9a53c','#1a1306'],['#7b3fb4','#f2d68e'],['#e8e3d6','#c8323a'],['#e2731f','#1a1306'],['#1f2229','#f2d68e']];
+const HR={h:[],sel:-1,ty:'w',bet:100,run:false,done:false,raf:0,t0:0,res:null,last:''};
+function hrP(){const P=S;if(!P.hr)P.hr={n:0,bet:0,won:0,best:0,w:0};return P.hr}
+function hrN(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const hrTime=h=>(1-.045*h.r)*Math.exp(.03*hrN());
+const hrOdd=(p,min)=>Math.min(60,Math.max(min,Math.floor((1-HRE)/Math.max(p,.0005)*10)/10));
+const hrX=o=>'×'+o.toFixed(1).replace('.',',');
+function hrField(){
+ const nm=[...HRNAMES].sort(()=>Math.random()-.5),cl=[...HRSILK.keys()].sort(()=>Math.random()-.5);
+ const H=Array.from({length:HRN},(_,i)=>({i,n:nm[i],c:HRSILK[cl[i]],r:Math.random()*2-1}));
+ const W=Array(HRN).fill(0),Q=Array(HRN).fill(0);
+ for(let k=0;k<HRSIM;k++){let a=-1,b=-1,ta=9,tb=9;for(let i=0;i<HRN;i++){const t=hrTime(H[i]);if(t<ta){b=a;tb=ta;a=i;ta=t}else if(t<tb){b=i;tb=t}}W[a]++;Q[a]++;Q[b]++}
+ H.forEach((h,i)=>{h.p=W[i]/HRSIM;h.q=Q[i]/HRSIM;h.o=hrOdd(h.p,1.2);h.op=hrOdd(h.q,1.1);h.f=Math.max(1,Math.min(5,Math.round((h.r+1)*2+1)))});
+ return H}
+function hrHorse(c,num,id){
+ return`<svg class="hrh" viewBox="0 0 64 40" aria-hidden="true"><path d="M17 19Q9 16 4 25Q10 21 17 22Z" fill="#1a120c"/>
+ <g class="hrl a" stroke="#3b2416" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M41 25L50 30L54 30.5"/><path d="M38 26L43 32L46 34.5"/><path d="M21 25L12 29L8 30"/><path d="M24 26L18 32L15 34.5"/></g>
+ <g class="hrl b" stroke="#3b2416" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M41 25L42 31L46 35"/><path d="M38 26L36 32L39 35"/><path d="M21 25L24 31L22 35"/><path d="M24 26L20 31L23 35"/></g>
+ <ellipse cx="30" cy="21" rx="14" ry="6.6" fill="url(#${id})"/><path d="M38 18L46 8Q49 5 52 7L45 23Z" fill="url(#${id})"/><path d="M46 7Q50 3 54 5L60 11Q61 13.5 58.5 14L51 12Z" fill="url(#${id})"/><path d="M48 6L49 1L51 5Z" fill="#4a2e1b"/><path d="M44 9Q41 13 39 18L41 18Q43 13 46 9Z" fill="#1a120c"/>
+ <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset="1" stop-color="#4a2c18"/></linearGradient></defs>
+ <rect x="23" y="16" width="10" height="8.5" rx="1.6" fill="#f6f1e4"/><text x="28" y="22.6" text-anchor="middle" font-size="7" font-weight="800" font-family="Manrope,system-ui,sans-serif" fill="#111">${num}</text>
+ <path d="M28 15L33.5 8.5L36.5 10.5L31.5 16.5Z" fill="${c[0]}"/><path d="M33 10L39 12" stroke="${c[0]}" stroke-width="2.2" stroke-linecap="round"/><circle cx="35.4" cy="6.6" r="2.7" fill="${c[1]}"/><path d="M33 6.2Q35.4 3.4 38 6.2Z" fill="${c[0]}"/></svg>`}
+function hrSilk(c,num){return`<span class="hrsk" style="--s1:${c[0]};--s2:${c[1]}"><b>${num}</b></span>`}
+function hrIdle(){if(!HR.h.length||HR.done)hrNew();else hrRender()}
+function hrNew(){HR.h=hrField();HR.sel=-1;HR.done=false;HR.res=null;HR.run=false;$('#hrRes').innerHTML='';hrCom('Les partants sont sur la piste');hrRender()}
+function hrStop(){cancelAnimationFrame(HR.raf);if(HR.run){HR.run=false;hrFinish(true)}}
+function hrCom(t){$('#hrCom').textContent=t}
+function hrRender(){
+ const L=$('#hrLanes');
+ L.innerHTML=HR.h.map((h,i)=>`<div class="hrln${HR.sel===i?' me':''}"><span class="hrno">${i+1}</span><i class="hrrun" id="hrR${i}" style="transform:translateX(0)">${hrHorse(h.c,i+1,'hrg'+i)}</i></div>`).join('');
+ $('#hrCard').innerHTML=HR.h.map((h,i)=>{const pl=HR.res?HR.res.indexOf(i)+1:0;
+  return`<button class="hrrow${HR.sel===i?' on':''}${pl?' pl'+pl:''}" data-i="${i}" ${HR.run||HR.done?'disabled':''}>${hrSilk(h.c,i+1)}<span class="hrnm"><b>${esc(h.n)}</b><small>Forme ${'★'.repeat(h.f)}<i>${'★'.repeat(5-h.f)}</i></small></span>${pl?`<em class="hrpl">${pl}<sup>${pl===1?'er':'e'}</sup></em>`:''}<span class="hrod${HR.ty==='w'?' on':''}"><small>Gagnant</small>${hrX(h.o)}</span><span class="hrod${HR.ty==='p'?' on':''}"><small>Placé</small>${hrX(h.op)}</span></button>`}).join('');
+ hrCtl()}
+function hrCtl(){
+ const ok=MGB.filter(v=>v<=S.bal);if(!HR.run&&HR.bet>S.bal&&ok.length)HR.bet=ok.pop();
+ $('#hrType').innerHTML=[['w','Gagnant','1er'],['p','Placé','1er ou 2e']].map(([k,n,s])=>`<button data-t="${k}" class="${HR.ty===k?'on':''}" ${HR.run||HR.done?'disabled':''}><b>${n}</b><small>${s}</small></button>`).join('');
+ $('#hrBets').innerHTML=MGB.map(v=>`<button data-b="${v}" class="${v===HR.bet?'on':''}" ${HR.run||HR.done||v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('');
+ const b=$('#hrGo');
+ if(HR.run){b.className='crgo off';b.innerHTML='<b>Course en cours</b><small>croise les doigts…</small>';b.disabled=true;return}
+ if(HR.done){b.className='crgo';b.innerHTML='<b>Nouvelle course</b><small>de nouveaux partants</small>';b.disabled=false;return}
+ if(S.bal<MGB[0]){b.className='crgo off';b.innerHTML='<b>Plus assez de coins</b><small>Touche pour en récupérer</small>';b.disabled=false;return}
+ if(HR.sel<0){b.className='crgo off';b.innerHTML='<b>Choisis un cheval</b><small>touche une ligne du tableau</small>';b.disabled=true;return}
+ const h=HR.h[HR.sel],o=HR.ty==='w'?h.o:h.op;
+ b.className='crgo';b.innerHTML=`<b>Parier ${fmt(HR.bet)} sur le n°${HR.sel+1}</b><small>${HR.ty==='w'?'Gagnant':'Placé'} ${hrX(o)} · gain possible +${fmt(Math.floor(HR.bet*o)-HR.bet)}</small>`;b.disabled=false}
+function hrGo(){
+ if(HR.run)return;
+ if(HR.done){hrNew();return}
+ if(S.bal<MGB[0]){gameOver();return}
+ if(HR.sel<0||HR.bet>S.bal)return;
+ const P=hrP();S.bal-=HR.bet;P.n++;P.bet+=HR.bet;save();mgBal();SFX.chip&&SFX.chip();
+ /* le résultat est tiré maintenant, avec le même modèle que les cotes */
+ const T=HR.h.map(h=>hrTime(h)),ord=T.map((t,i)=>[t,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ HR.prof=HR.h.map((h,i)=>{const w=Array.from({length:7},()=>.7+Math.random()*.6),s=w.reduce((a,b)=>a+b,0);let c=0;return{T:T[i],cum:w.map(x=>(c+=x/s))}});
+ HR.ord=ord;HR.tmin=T[ord[0]];HR.tmax=T[ord[HRN-1]];HR.photo=(T[ord[1]]-T[ord[0]])<.004*T[ord[0]];
+ HR.run=true;HR.t0=performance.now();HR.lead=-1;HR.stage=0;$('#hrRes').innerHTML='';hrRender();
+ $('#hrTrack').classList.add('go');hrCom('Et c’est parti !');
+ HR.raf=requestAnimationFrame(hrStep)}
+/* position (0 → 1) d'un cheval au temps t de course : 7 tronçons de même longueur, vitesses différentes */
+function hrPos(p,t){if(t>=p.T)return 1;const f=t/p.T,K=p.cum.length;let k=0;while(k<K-1&&p.cum[k]<f)k++;const a=k?p.cum[k-1]:0,b=p.cum[k];return(k+(f-a)/(b-a))/K}
+function hrStep(now){
+ if(!HR.run)return;
+ const dur=RM?2600:D(8600),real=now-HR.t0,t=real/dur*HR.tmin,L=$('#hrLanes'),W=L.clientWidth,hw=58,x0=24,span=W-hw-x0-14;
+ let best=-1,bx=-1;
+ HR.prof.forEach((p,i)=>{const x=hrPos(p,t),e=$('#hrR'+i);if(e)e.style.transform=`translateX(${(x*span).toFixed(1)}px)`;if(x>bx){bx=x;best=i}});
+ const f=t/HR.tmin;
+ if(f>.12&&HR.stage===0){HR.stage=1;hrCom(`${HR.h[best].n} prend la tête`)}
+ else if(f>.45&&HR.stage===1){HR.stage=2;hrCom(best===HR.sel?`${HR.h[best].n} mène toujours… c’est ton cheval !`:`${HR.h[best].n} est en tête à mi-course`)}
+ else if(f>.75&&HR.stage===2){HR.stage=3;hrCom('Dernière ligne droite !')}
+ else if(HR.stage>=1&&HR.stage<3&&best!==HR.lead&&HR.lead>=0&&f>.2)hrCom(`${HR.h[best].n} passe en tête !`);
+ HR.lead=best;
+ if(t>=HR.tmax*1.002){hrFinish(false);return}
+ HR.raf=requestAnimationFrame(hrStep)}
+function hrFinish(quiet){
+ HR.run=false;HR.done=true;HR.res=HR.ord;$('#hrTrack').classList.remove('go');
+ const P=hrP(),h=HR.h[HR.sel],rk=HR.ord.indexOf(HR.sel)+1,win=HR.ty==='w'?rk===1:rk<=2,o=HR.ty==='w'?h.o:h.op,pay=win?Math.floor(HR.bet*o):0;
+ S.bal+=pay;S.best=Math.max(S.best,S.bal);if(win){P.w++;P.won+=pay;P.best=Math.max(P.best,pay-HR.bet)}
+ addXp(4);save();mgBal();progress();
+ const p1=HR.h[HR.ord[0]];
+ if(!quiet){hrCom(HR.photo?`Photo-finish ! ${p1.n} l’emporte d’un souffle`:`${p1.n} l’emporte !`);
+  if(win){SFX.coins(o);if(prof().opt.fx!==false&&o>=5)chipRain(24)}else SFX.lose()}
+ $('#hrRes').innerHTML=`<div class="mgres ${win?'w':'l'}"><b>${win?'Gagné !':'Perdu'}</b><span>${win?`+${fmt(pay-HR.bet)} coins`:`−${fmt(HR.bet)} coins`} · ton cheval : ${rk}<sup>${rk===1?'er':'e'}</sup></span></div>`;
+ hrRender();
+ if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,1200)}
+function hrRules(){
+ openSheet('Courses',`<div class="rules"><p><b>Le jeu</b> : 6 chevaux au départ. Choisis un cheval en touchant sa ligne, le type de pari et ta mise, puis touche Parier.</p>
+ <p><b>Gagnant</b> : ton cheval doit finir 1<sup>er</sup>. <b>Placé</b> : il doit finir 1<sup>er</sup> ou 2<sup>e</sup>. La cote paie moins, mais tu gagnes plus souvent.</p>
+ <p><b>La forme</b> : plus un cheval a d’étoiles, plus il a de chances. Les favoris paient peu, les outsiders paient gros.</p>
+ <p><b>Équité</b> : chaque cote est calculée à partir des vraies chances du cheval, mesurées sur 4 000 courses simulées. Comme au PMU, la maison garde environ 15 % des mises sur la durée, un peu plus sur les gros outsiders. Le résultat est tiré au moment où tu paries.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
+$('#hrCard').addEventListener('click',e=>{const b=e.target.closest('.hrrow');if(!b||HR.run||HR.done)return;HR.sel=+b.dataset.i;SFX.chip&&SFX.chip();hrRender()});
+$('#hrType').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||HR.run||HR.done)return;HR.ty=b.dataset.t;hrRender()});
+$('#hrBets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;HR.bet=+b.dataset.b;SFX.chip&&SFX.chip();hrCtl()});
+$('#hrGo').onclick=hrGo;
+
+/* ---------------- Tickets à gratter ----------------
+   Chaque ticket a son prix, son gain maximum et son niveau. Le résultat est tiré à l'achat
+   avec une table de gains : 15 % de tickets remboursés, puis des gains de ×2 jusqu'au gros lot,
+   de plus en plus rares. Sur la durée, les tickets rendent 72 % des mises. */
+const TKR=.72,TKP1=.15;
+const TKT=[
+ {id:'tref',n:'Trèfle d’Or',p:10,lv:1,mx:'m3',nc:6,top:50,a:'#1d6b45',b:'#06261a',ic:'clover'},
+ {id:'pile',n:'Pile ou Face',p:25,lv:2,mx:'find',nc:6,top:60,a:'#8a6a1e',b:'#241a06',ic:'coin'},
+ {id:'fer',n:'Fer à Cheval',p:50,lv:4,mx:'find',nc:9,top:80,a:'#7a1c2c',b:'#25060c',ic:'shoe'},
+ {id:'nuit',n:'Nuit Étoilée',p:100,lv:6,mx:'num',nc:8,top:100,a:'#1f3d73',b:'#071229',ic:'star'},
+ {id:'xp21',n:'21 Express',p:200,lv:9,mx:'bj',nc:4,top:100,a:'#15703f',b:'#04291a',ic:'cards'},
+ {id:'roue',n:'Roue d’Or',p:300,lv:12,mx:'m3',nc:9,top:150,a:'#4b2a86',b:'#13082a',ic:'wheel'},
+ {id:'cof',n:'Coffre-Fort',p:500,lv:15,mx:'find',nc:9,top:150,a:'#3a3b42',b:'#08080a',ic:'key'},
+ {id:'diam',n:'Diamant Noir',p:1000,lv:20,mx:'num',nc:10,top:200,a:'#13707a',b:'#032126',ic:'gem'},
+ {id:'ling',n:'Lingots',p:2500,lv:25,mx:'m3',nc:9,top:200,a:'#9a7420',b:'#2a1f06',ic:'bar'},
+ {id:'roy',n:'Jackpot Royal',p:5000,lv:30,mx:'num',nc:10,top:250,a:'#6e1020',b:'#1a0307',ic:'crown'}];
+const TK={t:null,o:null,hide:0,shown:false,cv:null,cx:null,n:0,drag:false};
+function tkP(){const P=S;if(!P.tk)P.tk={n:0,bet:0,won:0,best:0};return P.tk}
+/* table de gains : multiplicateurs de 1 au gros lot, probabilités calées pour rendre 72 % */
+function tkTab(t){
+ const L=[2,3,5,10,20,50,100,150,200].filter(m=>m<t.top).concat([t.top]),k=1.7;
+ const a=(TKR-TKP1)/L.reduce((s,m)=>s+m*Math.pow(m,-k),0);
+ return[[1,TKP1],...L.map(m=>[m,a*Math.pow(m,-k)])]}
+function tkOdds(t){const p=tkTab(t).reduce((s,x)=>s+x[1],0);return 1/p}
+function tkDraw(t){const u=Math.random();let c=0;for(const[m,p]of tkTab(t)){c+=p;if(u<c)return m*t.p}return 0}
+const tkLv=()=>lvOf(prof().xp).L;
+const TKI={
+ clover:'<svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8.5" r="4"/><circle cx="15.5" cy="8.5" r="4"/><circle cx="8.5" cy="15.5" r="4"/><circle cx="15.5" cy="15.5" r="4"/></g><path d="M12 12Q15 18 19 22" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>',
+ coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M12 7.5C10 10 7.8 11 7.8 13C7.8 14.4 9.4 15.1 10.6 14.2C10.4 15.4 9.8 16.2 9 16.6H15C14.2 16.2 13.6 15.4 13.4 14.2C14.6 15.1 16.2 14.4 16.2 13C16.2 11 14 10 12 7.5Z" fill="rgba(0,0,0,.45)"/></svg>',
+ shoe:'<svg viewBox="0 0 24 24"><path d="M5 3H9V12C9 14 10.3 15.5 12 15.5S15 14 15 12V3H19V12C19 16.4 15.9 20 12 20S5 16.4 5 12Z" fill="currentColor"/><g fill="rgba(0,0,0,.4)"><circle cx="7" cy="6" r=".9"/><circle cx="7" cy="10" r=".9"/><circle cx="17" cy="6" r=".9"/><circle cx="17" cy="10" r=".9"/></g></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 2.5L14.8 8.6L21.4 9.3L16.4 13.7L17.9 20.3L12 16.9L6.1 20.3L7.6 13.7L2.6 9.3L9.2 8.6Z" fill="currentColor"/></svg>',
+ cards:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2" fill="currentColor" opacity=".55" transform="rotate(-12 8.5 12.5)"/><rect x="9" y="4" width="11" height="15" rx="2" fill="currentColor"/><path d="M14.5 8C13.2 9.8 11.6 10.6 11.6 12C11.6 13 12.8 13.5 13.7 12.8C13.6 13.7 13.1 14.3 12.5 14.6H16.5C15.9 14.3 15.4 13.7 15.3 12.8C16.2 13.5 17.4 13 17.4 12C17.4 10.6 15.8 9.8 14.5 8Z" fill="rgba(0,0,0,.55)"/></svg>',
+ wheel:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6"><path d="M12 2.5V21.5M2.5 12H21.5M5.3 5.3L18.7 18.7M18.7 5.3L5.3 18.7"/></g></svg>',
+ key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12.5 12H21M17 12V15.5M20 12V14.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ gem:'<svg viewBox="0 0 24 24"><path d="M6 4H18L22 9.5L12 21L2 9.5Z" fill="currentColor"/><path d="M2 9.5H22M8.5 4L12 21L15.5 4M6 4L8.5 9.5L12 4L15.5 9.5L18 4" stroke="rgba(0,0,0,.3)" stroke-width="1" fill="none"/></svg>',
+ bar:'<svg viewBox="0 0 24 24"><path d="M3 18L6 11H18L21 18Z" fill="currentColor"/><path d="M7 10L9 5H15L17 10Z" fill="currentColor" opacity=".75"/></svg>',
+ crown:'<svg viewBox="0 0 24 24"><path d="M3 8L7.5 12L12 5L16.5 12L21 8L19 18H5Z" fill="currentColor"/><rect x="5" y="19" width="14" height="2.2" rx="1" fill="currentColor"/></svg>'};
+const TKDECOY=['bell','lemon','cherry','moon','dice','heart'];
+const TKD={bell:'<svg viewBox="0 0 24 24"><path d="M12 3C8 3 6.5 6.5 6.5 10V14L4.5 17H19.5L17.5 14V10C17.5 6.5 16 3 12 3Z" fill="currentColor"/><circle cx="12" cy="19.5" r="2" fill="currentColor"/></svg>',
+ lemon:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5" fill="currentColor" transform="rotate(-30 12 12)"/></svg>',
+ cherry:'<svg viewBox="0 0 24 24"><circle cx="7.5" cy="16" r="4" fill="currentColor"/><circle cx="16" cy="17" r="4" fill="currentColor"/><path d="M8 12Q11 5 17 3M16 13Q15 7 17 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',
+ moon:'<svg viewBox="0 0 24 24"><path d="M15 3A9 9 0 1 0 21 15A7 7 0 1 1 15 3Z" fill="currentColor"/></svg>',
+ dice:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="currentColor"/><g fill="rgba(0,0,0,.45)"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/></g></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 6A4.5 4.5 0 0 1 21 8.5C21 14 12 20 12 20Z" fill="currentColor"/></svg>'};
+const tkAmt=t=>{const L=tkTab(t).map(x=>x[0]*t.p);return L};
+const tkPickAmt=(t,not)=>{const L=tkAmt(t).filter(v=>v!==not),w=L.map((v,i)=>1/(i+1));let u=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){u-=w[i];if(u<=0)return L[i]}return L[0]};
+const tkShuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* construit la grille à partir du gain déjà tiré, comme un vrai ticket imprimé */
+function tkBuild(t,win){
+ const o={t,win,cells:[],extra:null};
+ if(t.mx==='m3'){
+  let cells=[];if(win){cells=[win,win,win]}
+  const cnt={};cells.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  while(cells.length<t.nc){const v=tkPickAmt(t,win||-1);if((cnt[v]||0)>=2)continue;cnt[v]=(cnt[v]||0)+1;cells.push(v)}
+  o.cells=tkShuf(cells).map(v=>({v,w:!!win&&v===win}))}
+ else if(t.mx==='find'){
+  o.cells=Array.from({length:t.nc},()=>({s:TKDECOY[rnd(TKDECOY.length)],v:tkPickAmt(t,-1),w:false}));
+  if(win){const i=rnd(t.nc);o.cells[i]={s:t.ic,v:win,w:true}}}
+ else if(t.mx==='num'){
+  const nw=t.p>=1000?4:3,pool=tkShuf(Array.from({length:40},(_,i)=>i+1)),wn=pool.slice(0,nw),rest=pool.slice(nw);
+  o.extra=wn;o.cells=rest.slice(0,t.nc).map(n=>({n,v:tkPickAmt(t,-1),w:false}));
+  if(win){const i=rnd(t.nc);o.cells[i]={n:wn[rnd(nw)],v:win,w:true}}}
+ else{
+  o.cells=Array.from({length:t.nc},()=>{let me,dl;do{me=12+rnd(10);dl=15+rnd(7)}while(me>dl);return{me,dl,v:tkPickAmt(t,-1),w:false}});
+  if(win){const i=rnd(t.nc);let me,dl;do{me=14+rnd(8);dl=12+rnd(9)}while(me<=dl);o.cells[i]={me,dl,v:win,w:true}}}
+ return o}
+function tkIdle(){TK.t=null;$('#tkPlay').hidden=true;$('#tkShop').hidden=false;tkShop()}
+function tkLeave(){if(TK.hide){TK.hide=0}TK.t=null}
+function tkBal(){document.querySelectorAll('#tk .mgbal').forEach(e=>e.textContent=fmt(S.bal-TK.hide))}
+function tkShop(){
+ const L=tkLv(),P=tkP();
+ $('#tkShop').innerHTML=`<p class="tkintro">Gratte et découvre si tu as gagné. De nouveaux tickets se débloquent avec ton niveau.</p><div class="tkgrid">${TKT.map(t=>{const lock=L<t.lv;
+  return`<div class="tkc${lock?' lock':''}" style="--ta:${t.a};--tb:${t.b}"><div class="tkci">${TKI[t.ic]}</div><b>${t.n}</b><small>Gain max <em>${fmt(t.p*t.top)}</em></small><small>1 chance sur ${tkOdds(t).toFixed(1).replace('.',',')}</small>
+  ${lock?`<span class="tkbuy tklk">${LOCK}Niveau ${t.lv}</span>`:`<button class="tkbuy" data-t="${t.id}" ${S.bal<t.p?'disabled':''}>${fmt(t.p)} <span>${coinSVG()}</span></button>`}</div>`}).join('')}</div>
+  ${P.n?`<p class="tkst">Tickets grattés <b>${fmt(P.n)}</b> · Plus gros gain <b>${fmt(P.best)}</b></p>`:''}`;
+ tkBal()}
+function tkBuy(id){
+ const t=TKT.find(x=>x.id===id);if(!t)return;
+ if(tkLv()<t.lv){toast('Ticket verrouillé',`Disponible au niveau ${t.lv}`,'tip');return}
+ if(S.bal<t.p){if(S.bal<MGB[0])gameOver();else toast('Plus assez de coins','Choisis un ticket moins cher','tip');return}
+ const win=tkDraw(t),P=tkP();
+ S.bal-=t.p;S.bal+=win;P.n++;P.bet+=t.p;if(win){P.won+=win;P.best=Math.max(P.best,win-t.p)}S.best=Math.max(S.best,S.bal);addXp(3);save();
+ TK.t=t;TK.o=tkBuild(t,win);TK.hide=win;TK.shown=false;SFX.chip&&SFX.chip();
+ $('#tkShop').hidden=true;$('#tkPlay').hidden=false;tkPlay()}
+function tkCell(c,t){
+ const amt=`<em>${fmt(c.v)}</em>`;
+ if(t.mx==='m3')return`<div class="tkx${c.w?' w':''}"><span class="tkcoin">${coinSVG()}</span>${amt}</div>`;
+ if(t.mx==='find')return`<div class="tkx${c.w?' w':''}"><span class="tksy${c.s===t.ic?' lucky':''}">${c.s===t.ic?TKI[t.ic]:TKD[c.s]}</span>${amt}</div>`;
+ if(t.mx==='num')return`<div class="tkx${c.w?' w':''}"><span class="tkn">${c.n}</span>${amt}</div>`;
+ return`<div class="tkx bj${c.w?' w':''}"><span class="tkbj"><small>Toi</small><b>${c.me}</b></span><span class="tkbj d"><small>Croupier</small><b>${c.dl}</b></span>${amt}</div>`}
+function tkHow(t){return t.mx==='m3'?'3 montants identiques = tu gagnes ce montant':t.mx==='find'?`Trouve le symbole ${t.ic==='coin'?'pièce':t.ic==='shoe'?'fer à cheval':'clé'} : tu gagnes le montant en dessous`:t.mx==='num'?'Un de tes numéros = un numéro gagnant : tu gagnes le montant en dessous':'Ta main bat celle du croupier : tu gagnes le montant de la ligne'}
+function tkPlay(){
+ const t=TK.t,o=TK.o;
+ $('#tkWrap').innerHTML=`<div class="tkt t-${t.mx}" style="--ta:${t.a};--tb:${t.b}">
+  <div class="tkth"><span class="tkci">${TKI[t.ic]}</span><div><b>${t.n}</b><small>${tkHow(t)}</small></div><em>${fmt(t.p)}</em></div>
+  ${t.mx==='num'?`<div class="tkwn"><small>Numéros gagnants</small><div>${o.extra.map(n=>`<span>${n}</span>`).join('')}</div></div>`:''}
+  <div class="tkzone" id="tkZone"><div class="tkg n${t.nc}">${o.cells.map(c=>tkCell(c,t)).join('')}</div><canvas id="tkCv"></canvas></div>
+  <div class="tkft">Gain max ${fmt(t.p*t.top)} · 1 chance sur ${tkOdds(t).toFixed(1).replace('.',',')}</div></div>`;
+ $('#tkRes').innerHTML='<p class="tkhint">Gratte la zone argentée avec ton doigt</p>';
+ $('#tkAll').hidden=false;$('#tkAgain').hidden=true;$('#tkShopB').hidden=true;
+ tkBal();requestAnimationFrame(tkCanvas)}
+function tkCanvas(){
+ const z=$('#tkZone'),cv=$('#tkCv');if(!z||!cv)return;const r=Math.min(2,devicePixelRatio||1),W=z.clientWidth,H=z.clientHeight;
+ cv.width=W*r;cv.height=H*r;const x=cv.getContext('2d',{willReadFrequently:true});x.scale(r,r);TK.cv=cv;TK.cx=x;TK.r=r;TK.n=0;
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#d9dde3');g.addColorStop(.45,'#9aa0aa');g.addColorStop(.55,'#c9ced6');g.addColorStop(1,'#7d838d');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalAlpha=.16;x.fillStyle='#000';for(let i=0;i<W;i+=6)for(let j=(i/6%2)*3;j<H;j+=6)x.fillRect(i,j,1.5,1.5);x.globalAlpha=1;
+ x.fillStyle='rgba(40,42,48,.55)';x.font='800 15px Manrope,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+ for(let j=H/6;j<H;j+=H/3)x.fillText('GRATTE ICI  ✦  GRATTE ICI',W/2,j);
+ x.globalCompositeOperation='destination-out'}
+function tkScratch(e){
+ if(!TK.cx||TK.shown)return;const b=TK.cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,x=TK.cx;
+ x.beginPath();if(TK.lx!=null){x.lineWidth=34;x.lineCap='round';x.moveTo(TK.lx,TK.ly);x.lineTo(px,py);x.stroke()}x.arc(px,py,17,0,Math.PI*2);x.fill();TK.lx=px;TK.ly=py;
+ if(++TK.n%10===0)tkCheck()}
+function tkCheck(){
+ const d=TK.cx.getImageData(0,0,TK.cv.width,TK.cv.height).data,st=24;let a=0,n=0;
+ for(let y=st/2;y<TK.cv.height;y+=st)for(let x=st/2;x<TK.cv.width;x+=st){n++;if(d[(Math.floor(y)*TK.cv.width+Math.floor(x))*4+3]<40)a++}
+ if(a/n>.62)tkReveal()}
+function tkReveal(){
+ if(TK.shown||!TK.t)return;TK.shown=true;const t=TK.t,o=TK.o,win=o.win;
+ TK.cv&&TK.cv.classList.add('gone');TK.hide=0;tkBal();
+ document.querySelectorAll('#tkZone .tkx.w').forEach(e=>e.classList.add('hit'));
+ $('#tkRes').innerHTML=`<div class="mgres ${win?'w':'l'}"><b>${win>=t.p*20?'Gros lot !':win>t.p?'Gagné !':win===t.p?'Remboursé':'Perdu'}</b><span>${win?`Tu gagnes ${fmt(win)} coins`:`Pas de chance cette fois`}</span></div>`;
+ if(win>t.p){SFX.coins(win/t.p);if(prof().opt.fx!==false&&win>=t.p*10)chipRain(28)}else if(!win)SFX.lose();
+ progress();
+ $('#tkAll').hidden=true;$('#tkAgain').hidden=false;$('#tkShopB').hidden=false;
+ $('#tkAgain').innerHTML=`<b>Racheter</b><small>${esc(t.n)} · ${fmt(t.p)}</small>`;$('#tkAgain').disabled=S.bal<t.p&&S.bal>=MGB[0];
+ if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,1200)}
+function tkToShop(){if(TK.t&&!TK.shown)tkReveal();TK.t=null;$('#tkPlay').hidden=true;$('#tkShop').hidden=false;tkShop()}
+function tkRules(){
+ const rows=TKT.map(t=>`<tr><td>${t.n}</td><td>${fmt(t.p)}</td><td>${fmt(t.p*t.top)}</td><td>Niv. ${t.lv}</td></tr>`).join('');
+ openSheet('Tickets à gratter',`<div class="rules"><p><b>Le jeu</b> : achète un ticket avec tes coins, puis gratte la zone argentée avec ton doigt. Le bouton « Tout gratter » découvre tout d’un coup.</p>
+ <p><b>Les tickets</b> : chacun a sa façon de gagner (3 montants identiques, un symbole à trouver, des numéros gagnants ou une main qui bat le croupier). Ils se débloquent avec ton niveau.</p>
+ <table class="ptab"><tr><td><b>Ticket</b></td><td><b>Prix</b></td><td><b>Gain max</b></td><td></td></tr>${rows}</table>
+ <p><b>Équité</b> : le résultat est tiré au moment de l’achat. Environ 1 ticket sur 3 gagne (15 % sont juste remboursés). Sur la durée, les tickets rendent 72 % des mises, comme les vrais jeux de grattage.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
+$('#tkShop').addEventListener('click',e=>{const b=e.target.closest('.tkbuy[data-t]');if(b&&!b.disabled)tkBuy(b.dataset.t)});
+$('#tkAll').onclick=()=>{if(TK.t&&!TK.shown)tkReveal()};
+$('#tkAgain').onclick=()=>{if(TK.t)tkBuy(TK.t.id)};
+$('#tkShopB').onclick=tkToShop;
+(()=>{const z=$('#tkWrap');
+ z.addEventListener('pointerdown',e=>{if(!e.target.closest('#tkCv'))return;TK.drag=true;TK.lx=null;try{e.target.setPointerCapture(e.pointerId)}catch(_){}tkScratch(e);e.preventDefault()});
+ z.addEventListener('pointermove',e=>{if(TK.drag)tkScratch(e)});
+ const up=()=>{if(TK.drag){TK.drag=false;TK.lx=null;if(TK.cx&&!TK.shown)tkCheck()}};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)})();
 
 /* ---------------- Envol : le multiplicateur monte, encaisse avant la chute ----------------
    Point de chute tiré au départ : la chance de dépasser ×x vaut 0,95 / x (le casino garde 5 %).
@@ -4985,6 +5263,126 @@ PZ.h0=S.st.h;PZ.b0=S.bal;newsCheck();
 .gt-cr{background:radial-gradient(120% 120% at 75% 15%,#1c2b55,#0b1124 55%,#04060d)}
 .crart{right:4px;top:6px;width:132px;height:88px}
 .crart i{right:0;top:-2px;width:28px;height:28px}
+</style>
+<style id="v48">
+/* ---------- Courses ---------- */
+.hrs{--mgt:rgba(30,110,70,.35);gap:8px}
+.hrtrack{position:relative;flex:none;padding:6px 0 24px;background:linear-gradient(180deg,#123f29,#0a2a1b);overflow:hidden;
+ box-shadow:inset 0 0 0 1px rgba(217,180,95,.55),inset 0 0 0 3px #06170f,inset 0 0 0 4px rgba(217,180,95,.22),inset 0 0 40px rgba(0,0,0,.55);
+ clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.hrtrack::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 22px,transparent 22px 44px);pointer-events:none}
+.hrlanes{position:relative}
+.hrln{position:relative;height:clamp(24px,3.6vh,31px);border-bottom:1px dashed rgba(242,214,142,.14)}
+.hrln:last-child{border-bottom:0}
+.hrln.me{background:linear-gradient(90deg,rgba(242,214,142,.18),transparent 75%)}
+.hrno{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:800 10px/1 Manrope,system-ui,sans-serif;color:rgba(242,214,142,.75)}
+.hrrun{position:absolute;left:22px;top:50%;margin-top:-18px;width:58px;height:36px;will-change:transform;z-index:1}
+.hrh{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.hrl.b{opacity:0}
+.hrtrack.go .hrl.a{animation:hrga .26s steps(1,end) infinite}
+.hrtrack.go .hrl.b{animation:hrgb .26s steps(1,end) infinite}
+.hrtrack.go .hrh{animation:hrbob .26s ease-in-out infinite}
+@keyframes hrga{0%{opacity:1}50%{opacity:0}}
+@keyframes hrgb{0%{opacity:0}50%{opacity:1}}
+@keyframes hrbob{50%{transform:translateY(-2px)}}
+.hrfin{position:absolute;right:16px;top:6px;bottom:24px;width:6px;background:repeating-linear-gradient(180deg,#f2d68e 0 6px,#101010 6px 12px);opacity:.9}
+.hrcom{position:absolute;left:8px;right:8px;bottom:5px;text-align:center;font:700 12px/1.2 Manrope,system-ui,sans-serif;color:#f2d68e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrres{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+.hrres .mgres{background:rgba(5,10,8,.9);box-shadow:0 8px 24px rgba(0,0,0,.6);white-space:nowrap;padding:10px 18px;text-align:center}
+.hrres:empty{display:none}
+.hrcard{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow:auto}
+.hrrow{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 48px 48px;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.035);color:#eef0f3;font:inherit;text-align:left;cursor:pointer}
+.hrrow.on{border-color:#f2d68e;background:rgba(242,214,142,.1);box-shadow:inset 0 0 0 1px #f2d68e}
+.hrrow:disabled{cursor:default}
+.hrrow.pl1{background:rgba(242,214,142,.16)}
+.hrsk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--s1) 0 56%,var(--s2) 56%);box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.hrsk b{font:800 11px/1 Manrope,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+.hrnm{min-width:0}
+.hrnm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrnm small{display:block;font-size:10px;color:#f2d68e;letter-spacing:.06em}
+.hrnm small i{font-style:normal;color:rgba(255,255,255,.18)}
+.hrod{display:flex;flex-direction:column;align-items:flex-end;font:800 14px/1.1 Manrope,system-ui,sans-serif;color:rgba(255,255,255,.4)}
+.hrod small{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hrod.on{color:#f2d68e}
+.hrpl{position:absolute;left:-2px;top:-5px;z-index:2;font:800 10px/1 Manrope,system-ui,sans-serif;font-style:normal;padding:3px 5px;border-radius:8px;color:#1a1306;background:#f2d68e}
+.hrrow.pl2 .hrpl{background:#c9ced6}.hrrow.pl3 .hrpl,.hrrow.pl4 .hrpl,.hrrow.pl5 .hrpl,.hrrow.pl6 .hrpl{background:rgba(255,255,255,.16);color:#c9ced6}
+.hrctl{display:flex;flex-direction:column;gap:8px}
+.hrtype{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hrtype button{height:40px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04);color:#c9ced6;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.hrtype button b{font-size:13px}.hrtype button small{font-size:10px;opacity:.7}
+.hrtype button.on{border-color:#f2d68e;color:#f2d68e;background:rgba(242,214,142,.1)}
+.hrtype button:disabled{opacity:.5;cursor:default}
+.hrs .crgo b{font-size:15px;letter-spacing:.04em}
+@media (max-height:700px){.hrrow{min-height:34px;padding:2px 8px}.hrtype button{height:34px}.hrs .crgo{height:54px}}
+.gt-hr{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%2365c99a' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 120% at 75% 20%,#1d6b45,#0b2e1d 55%,#04100a)}
+.hrart{right:-2px;top:14px;width:124px;height:78px}
+.hrart .hrl.b{opacity:0}
+.hrart::after{content:"";position:absolute;right:16px;top:-6px;bottom:-14px;width:5px;background:repeating-linear-gradient(180deg,#f2d68e 0 5px,#101010 5px 10px);opacity:.7;z-index:-1}
+/* ---------- Tickets à gratter ---------- */
+.tks{--mgt:rgba(140,100,30,.35)}
+.tkshop{flex:1;min-height:0;overflow:auto;padding:2px 2px 10px}
+.tkshop[hidden],.tkplay[hidden]{display:none}
+.tkintro{margin:0 0 10px;font-size:12px;line-height:1.4;color:#aab0ba;text-align:center}
+.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tkc{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 12px 10px;border-radius:14px;color:#fff;overflow:hidden;background:linear-gradient(160deg,var(--ta),var(--tb));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(242,214,142,.28),0 6px 16px rgba(0,0,0,.45)}
+.tkc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 6px,transparent 6px 12px);pointer-events:none}
+.tkc .tkci{width:34px;height:34px;color:#f2d68e;margin-bottom:4px}
+.tkci svg,.tksy svg{display:block;width:100%;height:100%}
+.tkc b{font-family:Cinzel,Georgia,serif;font-size:15px;line-height:1.1}
+.tkc small{font-size:11px;color:rgba(255,255,255,.72)}
+.tkc small em{font-style:normal;font-weight:800;color:#f2d68e}
+.tkbuy{position:relative;margin-top:8px;height:36px;border:0;border-radius:18px;font:800 14px/1 Manrope,system-ui,sans-serif;color:#1a1306;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#fbe7a6,#d9b45c 55%,#a8822f);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(0,0,0,.35)}
+.tkbuy span{width:16px;height:16px;display:inline-flex}.tkbuy span svg{width:100%;height:100%}
+.tkbuy:disabled{opacity:.4;cursor:default}
+.tkbuy.tklk{background:rgba(0,0,0,.4);color:#c9ced6;font-size:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.tkbuy.tklk svg{fill:none;stroke:currentColor;stroke-width:2.2;width:12px;height:12px}
+.tkc.lock{filter:saturate(.3) brightness(.72)}
+.tkst{margin:12px 0 0;text-align:center;font-size:12px;color:#aab0ba}.tkst b{color:#f2d68e}
+.tkplay{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-bottom:4px}
+.tkt{position:relative;padding:14px;border-radius:16px;color:#fff;background:linear-gradient(160deg,var(--ta),var(--tb));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 6px rgba(242,214,142,.4),0 10px 30px rgba(0,0,0,.5)}
+.tkth{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
+.tkth .tkci{width:40px;height:40px;color:#f2d68e}
+.tkth b{display:block;font-family:Cinzel,Georgia,serif;font-size:19px;line-height:1.1}
+.tkth small{display:block;margin-top:2px;font-size:11px;line-height:1.3;color:rgba(255,255,255,.78)}
+.tkth>em{font-style:normal;font-weight:800;font-size:13px;color:#1a1306;background:#f2d68e;padding:4px 8px;border-radius:8px}
+.tkwn{text-align:center;margin-bottom:10px}
+.tkwn small{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f2d68e}
+.tkwn div{display:flex;justify-content:center;gap:8px;margin-top:5px}
+.tkwn span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 Manrope,system-ui,sans-serif;color:#1a1306;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b45c 70%,#8d6420)}
+.tkzone{position:relative;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tkzone canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .5s}
+.tkzone canvas.gone{opacity:0;pointer-events:none}
+.tkg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.tkg.n8{grid-template-columns:repeat(4,1fr)}
+.tkg.n10{grid-template-columns:repeat(5,1fr);gap:5px;padding:8px}
+.tkg.n4{grid-template-columns:1fr}
+.tkx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;padding:6px 2px;border-radius:8px;background:rgba(255,255,255,.07);transition:box-shadow .3s,background .3s}
+.tkx em{font-style:normal;font-weight:800;font-size:13px;color:#fff;white-space:nowrap}
+.tkg.n10 .tkx em{font-size:11px}
+.tkx .tkcoin{width:26px;height:26px}.tkx .tkcoin svg{width:100%;height:100%}
+.tkx .tksy{width:28px;height:28px;color:rgba(255,255,255,.5)}.tkx .tksy.lucky{color:#f2d68e}
+.tkx .tkn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 Manrope,system-ui,sans-serif;background:rgba(255,255,255,.14)}
+.tkx.bj{flex-direction:row;justify-content:space-between;min-height:46px;padding:6px 14px}
+.tkbj{display:flex;flex-direction:column;align-items:center;min-width:60px}
+.tkbj small{font-size:9px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.tkbj b{font-size:19px}
+.tkbj.d b{color:#ffc2c2}
+.tkx.hit{background:rgba(242,214,142,.28);box-shadow:0 0 0 2px #f2d68e,0 0 18px rgba(242,214,142,.65)}
+.tkft{margin-top:8px;text-align:center;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.62)}
+.tkres{min-height:52px;display:flex;justify-content:center;align-items:center}
+.tkhint{margin:0;font-size:12px;color:#aab0ba}
+.tkbtns{display:flex;flex-direction:column;gap:8px}
+.tkbtns [hidden]{display:none}
+.tkbtns .btn{height:46px}
+.gt-tk{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%23e0b65a' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 140% at 85% 40%,#5a4216,#241a08 55%,#0a0703)}
+.tkart{right:10px;top:14px;width:150px;height:110px}
+.tkart .k{position:absolute;width:86px;height:58px;border-radius:8px;padding:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 3px rgba(0,0,0,.25),inset 0 0 0 4px rgba(242,214,142,.4),0 8px 14px rgba(0,0,0,.5)}
+.tkart .k1{right:44px;top:20px;background:linear-gradient(160deg,#1d6b45,#06261a);transform:rotate(-12deg)}
+.tkart .k2{right:0;top:8px;background:linear-gradient(160deg,#7a1c2c,#25060c);transform:rotate(9deg)}
+.tkart .k span{position:absolute;left:6px;top:6px;width:18px;height:18px;color:#f2d68e}
+.tkart .k i{position:absolute;left:28px;right:6px;top:8px;bottom:8px;border-radius:4px;background:linear-gradient(135deg,#d9dde3,#8a9099 50%,#c9ced6)}
+.tkart .k2 i{clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,48% 60%,30% 100%,0 100%)}
+.tkart .k2 i::after{content:"";position:absolute}
 </style>
 </body>
 </html>
