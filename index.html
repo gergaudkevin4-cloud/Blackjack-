@@ -5301,7 +5301,7 @@ addEventListener('resize',()=>{if(MG.k==='tk'&&!$('#tkShop').hidden)tkZoom()});
 /* ---------------- Envol : le multiplicateur monte, encaisse avant la chute ----------------
    Point de chute tiré au départ : la chance de dépasser ×x vaut 0,95 / x (le casino garde 5 %).
    5 % des vols chutent tout de suite à ×1,00. */
-const CRE=.95,CRK=.14,CRAUTO=[0,1.5,2,3,5,10];
+const CRE=.95,CRK=.1733,CRAUTO=[0,1.5,2,3,5,10];
 const CR={fly:false,t0:0,crash:1,m:1,out:0,bet:100,auto:0,raf:0,W:0,H:0,ex:0,ey:0,pt:[],fx:0,mile:1};
 function crP(){const P=S;if(!P.cr)P.cr={n:0,bet:0,won:0,best:0,bx:0,h:[]};if(!Array.isArray(P.cr.h))P.cr.h=[];return P.cr}
 const crF=m=>m.toFixed(2).replace('.',',')+'×';
