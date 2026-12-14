@@ -546,11 +546,28 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .crgrid line{stroke:rgba(255,255,255,.07)}
 .crgrid text{fill:rgba(232,235,240,.42);font:700 10px Manrope,sans-serif;text-anchor:end}
 .crout line{stroke:#6fe3a5;stroke-dasharray:4 4;opacity:.8}.crout circle{fill:#6fe3a5;stroke:#05040c;stroke-width:2}
-.crcoin{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;filter:drop-shadow(0 0 10px rgba(242,214,142,.85));will-change:transform}
-.crcoin svg{display:block;width:100%;height:100%}
-.crgraph.fly .crcoin svg{animation:crspin 1.1s linear infinite}
+.crcoin{position:absolute;left:0;top:0;width:64px;height:44px;z-index:3;filter:drop-shadow(0 0 10px rgba(242,214,142,.85));will-change:transform}
+.crcoin::before{content:"";position:absolute;left:50%;top:70%;width:84px;height:22px;margin-left:-42px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,214,142,.55),rgba(242,214,142,0));transition:opacity .3s}
+.crgraph.fly .crcoin::before{opacity:0}
+.crwc{position:absolute;inset:0}
+.crgraph:not(.fly) .crwc{animation:crbob 2.4s ease-in-out infinite}
+@keyframes crbob{50%{translate:0 -5px}}
+.crwc .cn{position:absolute;left:15px;top:5px;width:34px;height:34px}
+.crwc .cn svg{display:block;width:100%;height:100%}
+.crwc .wl,.crwc .wr{position:absolute;top:-5px;width:34px;height:40px;overflow:visible}
+.crwc .wr{left:41px;transform-origin:2px 25px;animation:crflapR 1.8s ease-in-out infinite}
+.crwc .wl{left:19px;scale:-1 1;transform-origin:2px 25px;animation:crflapL 1.8s ease-in-out infinite}
+@keyframes crflapR{50%{rotate:22deg}}@keyframes crflapL{50%{rotate:-22deg}}
+.crgraph.fly .crwc .wr,.crgraph.fly .crwc .wl{animation-duration:.34s}
+.crgraph.fly .crcoin .cn svg{animation:crspin 1.1s linear infinite}
+.crspd{position:absolute;inset:-25%;pointer-events:none;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(242,214,142,.11) 26px 27px,transparent 27px 61px);-webkit-mask:radial-gradient(60% 55% at 50% 50%,transparent 25%,#000 80%);mask:radial-gradient(60% 55% at 50% 50%,transparent 25%,#000 80%);animation:crspd .55s linear infinite}
+@keyframes crspd{to{translate:-29px 13.5px}}
+.crgraph.fly .crspd{opacity:.45}.crgraph.fly.t5 .crspd{opacity:.85}.crgraph.fly.t10 .crspd{opacity:1;animation-duration:.3s}
+.crcen::before{content:"";position:absolute;left:50%;top:62px;width:360px;height:360px;margin:-180px 0 0 -180px;z-index:-1;background:repeating-conic-gradient(rgba(242,214,142,.1) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 60%);mask:radial-gradient(circle,#000 14%,transparent 60%);animation:rays 32s linear infinite;opacity:.55;transition:opacity .4s}
+.crgraph.fly .crcen::before{opacity:1;animation-duration:12s}.crgraph.fly.t10 .crcen::before{animation-duration:6s}
 @keyframes crspin{to{rotate:360deg}}
-.crcoin.gone{opacity:0;transition:opacity .15s}
+.crcoin.gone .wl{animation:crwL .9s ease-in forwards}.crcoin.gone .wr{animation:crwR .9s ease-in forwards}.crcoin.gone .cn{animation:crcnF .9s ease-in forwards}.crcoin.gone::before{opacity:0}
+@keyframes crwL{to{translate:-34px 46px;rotate:120deg;opacity:0}}@keyframes crwR{to{translate:34px 46px;rotate:120deg;opacity:0}}@keyframes crcnF{to{translate:0 70px;rotate:260deg;opacity:0}}
 .crcen{position:absolute;left:0;right:0;top:17%;text-align:center;pointer-events:none;z-index:2}
 .crlab{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(232,235,240,.6);padding:3px 10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.35)}
 .crm{margin-top:6px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(50px,16vw,70px);line-height:1;font-variant-numeric:tabular-nums;
@@ -627,6 +644,17 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .mggo{width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mggo small{font-weight:600}
 .mgrec{margin:10px 0 0;font-size:12px;color:var(--dim)}
+.mglob{background:radial-gradient(60% 42% at 50% 40%,rgba(217,180,95,.13),transparent 70%),rgba(4,4,5,.78)}
+.mgcard{border-color:rgba(217,180,95,.42);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 40px rgba(217,180,95,.05)}
+.mghero{position:relative;height:136px;margin:-20px -18px 14px;overflow:hidden}
+.mghero::after{content:"";position:absolute;inset:0;pointer-events:none;border:10px solid transparent;border-image:var(--fr) 10 / 10px stretch}
+.mghero .ga{left:50%;top:50%;right:auto;bottom:auto}
+.mghero .amart{transform:translate(-50%,-50%) scale(1.06)}
+.mghero .q4art{transform:translate(-50%,-50%) rotate(-6deg) scale(1.32)}
+.mghero .lcart{transform:translate(-50%,-50%) scale(1.4)}
+.mgcard .mggo:not(.poor){border:0;border-image:none;border-radius:29px;background:linear-gradient(180deg,#fbe7a6,#d9b45c 55%,#a8822f);color:#1a1306;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 18px rgba(217,180,95,.35)}
+.mgcard .mggo:not(.poor) b{font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.mgcard .mggo:not(.poor) small{color:rgba(26,19,6,.75)}
 .mgres{padding:4px 0 2px}.mgres b{display:block;font-family:Cinzel,Georgia,serif;font-size:30px;line-height:1.15}
 .mgres span{font-size:15px;font-weight:800}.mgres.w b{color:#f2d68e}.mgres.w span{color:#7fe0a8}.mgres.l b{color:#e6e9ee}.mgres.l span{color:#ff8a8a}.mgres.d span{color:#e6e9ee}
 /* ---------- Quatre en ligne ---------- */
@@ -774,6 +802,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <div class="crhist" id="crHist" aria-label="Derniers vols"></div>
  <div class="crgraph" id="crG">
   <div class="crsky" aria-hidden="true"><i></i><i></i></div>
+  <i class="crspd" aria-hidden="true"></i>
   <svg id="crSvg" aria-hidden="true"></svg>
   <canvas id="crFx" aria-hidden="true"></canvas>
   <i class="crcoin" id="crCoin"></i>
@@ -1020,6 +1049,21 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .fxc.r{background:radial-gradient(circle,#7d1720 0 36%,#f4efe4 37% 41%,transparent 42%),repeating-conic-gradient(#f4efe4 0 22.5deg,#a4232b 22.5deg 45deg)}
 @keyframes fxfall{from{transform:translate3d(0,0,0) rotateX(0) rotate(0)}to{transform:translate3d(var(--x),112vh,0) rotateX(var(--rx)) rotate(var(--r))}}
 .fxb{position:fixed;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.95) 0,rgba(233,196,92,.55) 22%,rgba(233,196,92,0) 60%),repeating-conic-gradient(rgba(255,226,140,.35) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:fxburst 1.1s ease-out both}
+.fxcoin{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fffbe6 0,#f6d77b 26%,#c99a3e 60%,#7a5418 100%);box-shadow:inset 0 0 0 1.5px rgba(122,84,24,.6),inset 0 0 0 3.5px rgba(255,244,194,.35),0 0 10px rgba(242,214,142,.7);will-change:transform}
+.bank.fxhit{animation:fxhit .32s ease-out}
+@keyframes fxhit{40%{scale:1.1;filter:drop-shadow(0 0 10px rgba(242,214,142,.8))}}
+.bigfx{position:fixed;z-index:68}
+.bigfx .bw{z-index:1}
+.bigfx .bw em{display:inline-block;margin-bottom:12px;padding:4px 14px;border:1px solid rgba(242,214,142,.55);border-radius:20px;background:rgba(12,9,4,.65);font-style:normal;font-weight:800;font-size:15px;letter-spacing:.06em;color:#f2d68e}
+.bigfx::after{content:"";position:absolute;left:50%;top:50%;width:min(92vw,440px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(242,214,142,.3),rgba(242,214,142,0) 65%);animation:bfglow 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bfglow{50%{scale:1.14;opacity:.65}}
+.bigfx.t2 .bw b{font-size:clamp(32px,10vw,50px)}
+.bigfx.t3 .bw b{font-size:clamp(36px,12vw,58px);background-image:linear-gradient(100deg,#fff3c4 20%,#fff 35%,#f2c64b 50%,#9a7428 70%,#fff3c4 90%);background-size:250% 100%;animation:bfshine 2.2s linear infinite}
+@keyframes bfshine{to{background-position:-250% 0}}
+.bigfx.t3::before{animation-duration:10s;background:repeating-conic-gradient(rgba(242,214,142,.26) 0 9deg,transparent 9deg 18deg)}
+.bfsp{position:absolute;inset:0;pointer-events:none}
+.bfsp i{position:absolute;width:calc(16px*var(--s,1));aspect-ratio:1;background:#fff6d4;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px #f2d68e);opacity:0;animation:bftw 1.6s ease-in-out infinite}
+@keyframes bftw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
 @keyframes fxburst{from{transform:scale(.2) rotate(0);opacity:1}60%{opacity:.9}to{transform:scale(1.7) rotate(40deg);opacity:0}}
 .fxf{position:fixed;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,226,140,.28),transparent 60%);animation:fxflash .8s ease-out both}
 @keyframes fxflash{from{opacity:1}to{opacity:0}}
@@ -1868,6 +1912,37 @@ function shake(){if(RMfx())return;const t=$('#table');t.classList.remove('shake'
 function winFx(net){if(TRN||net<=0)return;const O=prof().opt,m=T().min;
  if(O.fx!==false){for(const h of R.hands)if(h.res==='bj'&&isBJ(h))goldBurst(h.spot);if(net>=3*m)chipRain(Math.min(44,Math.max(12,Math.round(net/m*2))))}
  if(O.shake!==false&&net>=10*m)setTimeout(shake,D(120))}
+/* ---------- gains : pièces qui volent jusqu'au solde, écran « Gros gain » à paliers ---------- */
+const FXB={b:null,cur:0,raf:0,hold:0};
+function fxBank(){for(const e of document.querySelectorAll('.bank')){const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const t=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2).find(x=>!x.closest('#bigfx,#fx'));if(t&&e.contains(t))return e}return null}
+function fxPt(src){if(src&&src.getBoundingClientRect){const r=src.getBoundingClientRect();if(r.width)return{x:r.left+r.width/2,y:r.top+r.height/2}}if(src&&Number.isFinite(src.x))return src;return{x:innerWidth/2,y:innerHeight*.45}}
+function bankPulse(bk){bk.classList.remove('fxhit');void bk.offsetWidth;bk.classList.add('fxhit')}
+function bankRoll(b,from){cancelAnimationFrame(FXB.raf);FXB.b=b;FXB.hold=0;const t0=performance.now(),du=700;
+ const st=now=>{const k=Math.min(1,(now-t0)/du);FXB.cur=Math.round(from+(S.bal-from)*(1-Math.pow(1-k,3)));b.textContent=fmt(FXB.cur);FXB.raf=k<1?requestAnimationFrame(st):0};FXB.raf=requestAnimationFrame(st)}
+function coinsFly(win,bet,src){
+ if(!(win>0))return;const bk=fxBank(),b=bk&&bk.querySelector('b');if(!b)return;
+ if(prof().opt.fx===false||RMfx()){bankPulse(bk);return}
+ const from=FXB.b===b&&(FXB.raf||FXB.hold)?FXB.cur:Math.max(0,S.bal-win);cancelAnimationFrame(FXB.raf);FXB.raf=0;FXB.b=b;FXB.cur=from;FXB.hold=1;b.textContent=fmt(from);
+ const hold=setTimeout(()=>{if(FXB.hold&&FXB.b===b){FXB.hold=0;b.textContent=fmt(S.bal)}},2600);
+ const p=fxPt(src),ic=(bk.querySelector('svg')||bk).getBoundingClientRect(),tx=ic.left+ic.width/2,ty=ic.top+ic.height/2;
+ const m=win/Math.max(1,bet),n=Math.max(3,Math.min(16,Math.round(3+Math.log2(Math.max(1,m))*3))),lay=fxLayer();let hit=0;
+ for(let i=0;i<n;i++){const c=document.createElement('i');c.className='fxcoin';lay.appendChild(c);
+  const a=Math.random()*6.283,r=18+Math.random()*44,bx=p.x+Math.cos(a)*r,by=p.y+Math.sin(a)*r*.7-24;
+  const an=c.animate([{transform:`translate(${p.x-9}px,${p.y-9}px) scale(.3)`,opacity:0},{transform:`translate(${bx-9}px,${by-9}px) scale(1.15)`,opacity:1,offset:.3,easing:'cubic-bezier(.55,0,.8,.35)'},{transform:`translate(${tx-9}px,${ty-9}px) scale(.6)`,opacity:.95}],{duration:760+Math.random()*200,delay:i*45,fill:'both'});
+  an.onfinish=()=>{c.remove();if(!hit++){clearTimeout(hold);bankRoll(b,from)}bankPulse(bk)}}}
+function bigWin(win,bet,title){
+ const m=win/Math.max(1,bet);if(m<10||prof().opt.fx===false)return Promise.resolve();
+ const tier=m>=50?3:m>=25?2:1;let o=$('#bigfx');
+ if(!o){o=document.createElement('div');o.id='bigfx';o.innerHTML='<div class="bfsp" aria-hidden="true">'+'<i></i>'.repeat(14)+'</div><div class="bw"><em></em><b></b><strong>0</strong><small>Touche pour continuer</small></div>';document.body.appendChild(o)}
+ o.className='bigwin bigfx t'+tier;o.querySelector('em').textContent='×'+String(Math.round(m*100)/100).replace('.',',');
+ o.querySelector('b').textContent=title||['','Gros gain','Énorme gain','Jackpot !'][tier];
+ o.querySelectorAll('.bfsp i').forEach(i=>{i.style.left=(6+Math.random()*88).toFixed(1)+'%';i.style.top=(8+Math.random()*80).toFixed(1)+'%';i.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';i.style.setProperty('--s',(.6+Math.random()*.9).toFixed(2))});
+ const n=o.querySelector('strong'),net=Math.max(0,win-bet);let raf=0,done=false;
+ return new Promise(res=>{void o.offsetWidth;o.classList.add('on');if(!RMfx())chipRain(10+tier*10);
+  const t0=performance.now(),du=RMfx()?0:1100+tier*500,st=now=>{const k=du?Math.min(1,(now-t0)/du):1;n.textContent='+'+fmt(Math.round(net*(1-Math.pow(1-k,2))));if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st);
+  const end=()=>{if(done)return;done=true;cancelAnimationFrame(raf);n.textContent='+'+fmt(net);o.classList.remove('on');o.onclick=null;setTimeout(res,250)};
+  setTimeout(()=>{o.onclick=end},350);setTimeout(end,D(2600+tier*700))})}
+function winShow(win,bet,src,title){if(!(win>0))return;const p=fxPt(src);bigWin(win,bet,title).then(()=>coinsFly(win,bet,p))}
 /* ---------- boutique : billets (monnaie fictive du jeu) ---------- */
 const CRN='<svg class="crn" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5.5" width="21" height="13" rx="1.6"/><circle cx="12" cy="12" r="3.2" fill="#15161a" fill-opacity=".5"/><path d="M5 9.5v5M19 9.5v5" stroke="#15161a" stroke-opacity=".5" stroke-width="1.5"/></svg>';
 const SHOPT=[{id:'t0',t:'High roller',p:80},{id:'t1',t:'Le Boss',p:120},{id:'t2',t:'Main d’or',p:150}];
@@ -3504,6 +3579,7 @@ ${hgRays('hr',55,46,64,18,'#f2d68e',.22)}
 ${hgCoin('hr',6,94,4.4,-18)}${hgCoin('hr',-4,82,3.4,20)}
 ${hgSpark(22,28,2.4)}${hgSpark(97,62,1.8,.9)}${hgSpark(70,8,1.5,.8)}
 </svg></div>`}
+function lcArt(){return`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`}
 const GAMES=[
  {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''}`:'Bats le croupier'},
   art:()=>`<div class="ga bjart"><div class="c c1">${face({r:'A',s:0})}</div><div class="c c2">${face({r:'K',s:1})}</div><div class="ch h1">${chipSVG(500)}</div><div class="ch h2">${chipSVG(1000)}</div></div>`,
@@ -3513,7 +3589,7 @@ const GAMES=[
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
    {id:'cr',n:'Envol',k:'cr',sub:()=>'Encaisse avant la chute',art:()=>crArt(),go:()=>mgOpen('cr')},
- {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,3',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
+ {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,3',art:()=>lcArt(),go:()=>mgOpen('lc')},
  {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,2',art:()=>q4Art(),go:()=>mgOpen('q4')},
  {id:'horse',n:'Courses',k:'hr',sub:()=>'6 chevaux · jusqu’à ×60',art:()=>hrArt(),go:()=>mgOpen('hr')},
  {id:'cz',n:'Cascade',k:'cz',isNew:1,sub:()=>'La bille tombe · jusqu’à ×170',art:()=>czArt(),go:()=>mgOpen('cz')},
@@ -3897,8 +3973,8 @@ async function rlSpin(){
  const cell=$(`#rlTab [data-k="n${x}"]`);cell&&cell.classList.add('win');wins.forEach(kk=>{const e=document.querySelector(`#rlTab [data-k="${kk}"]`);e&&e.classList.add('win')});
  $('#rlRes').innerHTML=`<b class="${rlCol(x)}">${x}</b><small>${x===0?'Zéro':RLRED.has(x)?'Rouge':'Noir'}${x?` · ${x%2?'Impair':'Pair'} · ${x<=18?'1 à 18':'19 à 36'}`:''}</small>`;
  $('#rlMsg').textContent=net>0?`Gagné : +${fmt(net)} coins`:ret>0?`Tu récupères ${fmt(ret)} sur ${fmt(t)}`:'Perdu cette fois';
- if(net>0){SFX.coins(ret/t);if(net>=t*10&&prof().opt.fx!==false)chipRain(30)}else if(!ret)SFX.lose();
- save();addXp(XPH.rl);dcAdd('rl');if(bets['n'+x])dcAdd('rlpl');progress();RL.busy=false;rlDraw();
+ if(net>0)SFX.coins(ret/t);else if(!ret)SFX.lose();
+ save();addXp(XPH.rl);dcAdd('rl');if(bets['n'+x])dcAdd('rlpl');progress();RL.busy=false;rlDraw();winShow(ret,t,$('#rlWheel'));
  if(S.bal<RLCH[0]&&S.bal<SLMIN&&S.bal<TABLE.min)setTimeout(gameOver,900);
 }
 async function rlZoom(on){const wi=$('#rlWi'),hold=$('#rlWheel'),f=$('#rlFocus');if(!wi)return;const r=hold.getBoundingClientRect();
@@ -4206,7 +4282,7 @@ const MG={k:null,bet:10,lv:{q4:1,lc:0,am:1},play:false};
 function mgP(k){const P=S;if(!P.mg)P.mg={};if(!P.mg[k])P.mg[k]={n:0,w:0,d:0,bet:0,won:0,best:0};return P.mg[k]}
 const mgX=m=>'×'+String(m).replace('.',',');
 const mgEl=k=>$('#'+k);
-function mgBal(){document.querySelectorAll('.mgbal').forEach(e=>e.textContent=fmt(S.bal))}
+function mgBal(){document.querySelectorAll('.mgbal').forEach(e=>{if(FXB.b===e&&(FXB.raf||FXB.hold))return;e.textContent=fmt(S.bal)})}
 function mgOpen(k){
  if(busy||R.phase!=='bet'){toast('Termine la main en cours','Le jeu sera accessible juste après','tip');return}
  refundBets();if(TOUR)tourEnd(false);exitTrain();
@@ -4231,7 +4307,7 @@ function mgLobby(k,res){
  const D0=MGDEF[k],lv=D0.lv[MG.lv[k]],box=$('#'+k+'Lob');
  const ok=MGB.filter(v=>v<=S.bal);if(MG.bet>S.bal||!MGB.includes(MG.bet))MG.bet=ok.pop()||MGB[0];
  const P=mgP(k);
- box.innerHTML=`<div class="mgcard">${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}${k==='q4'&&NET.ok?q4Modes():''}
+ box.innerHTML=`<div class="mgcard"><div class="mghero gt-${k}" aria-hidden="true">${k==='am'?amArt():k==='q4'?q4Art():lcArt()}</div>${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}${k==='q4'&&NET.ok?q4Modes():''}
  <h3>${D0.lvT}</h3><div class="seg mgseg">${D0.lv.map((x,i)=>`<button data-lv="${i}" class="${i===MG.lv[k]?'on':''}"><b>${x.n}</b><small>${mgX(x.m)}</small></button>`).join('')}</div>
  <h3>Ta mise</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===MG.bet?'on':''}" ${v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('')}</div>
  <p class="mggain">Si tu gagnes : <b>+${fmt(Math.floor(MG.bet*lv.m)-MG.bet)}</b> coins</p>
@@ -4254,7 +4330,7 @@ function mgEnd(r,quit){
  if(!quit){addXp(5+(r==='w'?10:0));progress()}
  save();mgBal();
  if(quit)return;
- if(r==='w'){SFX.coins(MG.m);if(prof().opt.fx!==false&&MG.m>=2.5)chipRain(24)}else if(r==='l')SFX.lose();
+ if(r==='w'){SFX.coins(MG.m);if(prof().opt.fx!==false&&MG.m>=2.5)chipRain(24);winShow(pay,MG.bet,mgEl(k).querySelector('.q4wrap,.amwrap,.lcmid')||mgEl(k))}else if(r==='l')SFX.lose();
  const t=r==='w'?'Gagné !':r==='d'?'Égalité':'Perdu';
  const sub=r==='w'?`+${fmt(pay-MG.bet)} coins`:r==='d'?`Ta mise de ${fmt(MG.bet)} coins t’est rendue`:`−${fmt(MG.bet)} coins`;
  setTimeout(()=>{if(MG.k!==k)return;mgLobby(k,`<div class="mgres ${r}"><b>${t}</b><span>${sub}</span></div>`);
@@ -5271,9 +5347,9 @@ function hrFinish(quiet){
  addXp(4);dcAdd('hr');if(win)dcAdd('hrw');save();mgBal();progress();
  const p1=HR.h[HR.ord[0]];
  if(!quiet){hrCom(HR.photo?`Photo-finish ! ${p1.n} l’emporte d’un souffle`:`${p1.n} l’emporte !`);
-  if(win){SFX.coins(o);if(prof().opt.fx!==false&&o>=5)chipRain(24)}else SFX.lose()}
+  if(win){SFX.coins(o);if(prof().opt.fx!==false&&o>=5&&o<10)chipRain(24)}else SFX.lose()}
  $('#hrRes').innerHTML=`<div class="mgres ${win?'w':'l'}"><b>${win?'Gagné !':'Perdu'}</b><span>${win?`+${fmt(pay-HR.bet)} coins`:`−${fmt(HR.bet)} coins`} · ton cheval : ${rk}<sup>${rk===1?'er':'e'}</sup></span></div>`;
- hrRender();hrLive();
+ hrRender();hrLive();if(!quiet&&win)winShow(pay,HR.bet,$('#hrTrack'));
  if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,1200)}
 function hrRules(){
  openSheet('Courses',`<div class="rules"><p><b>Le jeu</b> : 6 chevaux au départ d’un 1 200 m. Choisis un cheval en touchant sa ligne, le type de pari et ta mise, puis touche Parier.</p>
@@ -5642,8 +5718,8 @@ function czLand(b,quiet){
  addXp(1);dcAdd('cz');if(b.m>=5)dcAdd('czx');
  if(!quiet){CZ.sf[b.s]=1;const t=czTier(b.m);
   CZ.fl.push({x:czSlotX(b.s),y:CZ.g.sy-6,txt:win>b.bet?`+${fmt(win-b.bet)}`:czX(b.m),c:CZC[t][1],t:1.2,big:b.m>=5});
-  if(b.m>=20){SFX.coins(b.m);if(prof().opt.fx!==false)chipRain(18)}else if(b.m>=2)SFX.coins(Math.min(6,b.m));else if(b.m>=1)SFX.tn(0,1200,.08,'triangle',.08);else SFX.tn(0,330,.12,'sine',.07,260);
-  mgBal();czHist()}
+  if(b.m>=20)SFX.coins(b.m);else if(b.m>=2)SFX.coins(Math.min(6,b.m));else if(b.m>=1)SFX.tn(0,1200,.08,'triangle',.08);else SFX.tn(0,330,.12,'sine',.07,260);
+  mgBal();czHist();if(b.m>=1){const r=$('#czCv').getBoundingClientRect();winShow(win,b.bet,{x:r.left+czSlotX(b.s)*r.width/(CZ.W||r.width),y:r.top+CZ.g.sy*r.height/(CZ.H||r.height)})}}
  save();progress();
  if(!quiet&&!CZ.balls.some(x=>!x.done)){czCtl();if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,900)}}
 function czLoop(){cancelAnimationFrame(CZ.raf);CZ.lt=0;const f=now=>{if(MG.k!=='cz'){CZ.raf=0;return}const dt=Math.min(.05,(now-(CZ.lt||now))/1000);CZ.lt=now;czFrame(dt);CZ.raf=requestAnimationFrame(f)};CZ.raf=requestAnimationFrame(f)}
@@ -5784,7 +5860,7 @@ function gwStop(quiet){
  S.bal+=win;S.best=Math.max(S.best,S.bal);P.won+=win;if(win)P.w++;P.best=Math.max(P.best,win-tot);if(v===40&&stake)P.jp=(P.jp||0)+1;P.h.push(v);if(P.h.length>14)P.h=P.h.slice(-14);
  addXp(4);dcAdd('gw');if(win>tot)dcAdd('gww');save();mgBal();progress();
  const e=$('#gwRes');
- if(win){e.className='gwres w'+(v>=20?' big':'');e.innerHTML=`<b>${v===40?'Couronne ! ':''}×${v}</b><span>+${fmt(win-tot)} coins</span>`;if(!quiet){SFX.coins(v);if(v>=20&&prof().opt.fx!==false)chipRain(v>=40?40:24)}}
+ if(win){e.className='gwres w'+(v>=20?' big':'');e.innerHTML=`<b>${v===40?'Couronne ! ':''}×${v}</b><span>+${fmt(win-tot)} coins</span>`;if(!quiet){SFX.coins(v);if(v>=20&&win<tot*10&&prof().opt.fx!==false)chipRain(v>=40?40:24);winShow(win,tot,$('#gwCv'),v===40?'La Couronne !':'')}}
  else{e.className='gwres l';e.innerHTML=`<b>×${v}</b><span>${tot?`−${fmt(tot)} coins`:''}</span>`;if(!quiet)SFX.lose()}
  gwHist();gwBoard();gwCtl();
  if(gwTot()>S.bal&&S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,1200)}
@@ -5979,14 +6055,19 @@ function openShop(tab){
    Point de chute tiré au départ : la chance de dépasser ×x vaut 0,95 / x (le casino garde 5 %).
    5 % des vols chutent tout de suite à ×1,00. */
 const CRE=.95,CRK=.1733,CRAUTO=[0,1.5,2,3,5,10];
+/* Envol : le jeton ailé qui vole sur la courbe */
+function crWingC(){
+ const w='<path d="M2 2C10-4 20-12 27-23C25-11 18-3 6 5Z"/><path d="M3 5C12 1 21-4 30-10C26-1 17 5 5 9Z"/><path d="M4 9C12 7 19 5 27 3C21 9 14 12 5 13Z"/>';
+ const wing=c=>`<svg class="${c}" viewBox="-2 -25 34 40" aria-hidden="true"><g fill="url(#ffcrWg)" stroke="#6b4a14" stroke-width=".55">${w}</g><path d="M1 1C6-3 11-6 14-11C13-4 8 2 3 6Z" fill="#fff4c2" opacity=".8"/><path d="M8 0L22-15M9 5L26-6M9 9L23 5" stroke="#8a5f17" stroke-width=".5" opacity=".7"/></svg>`;
+ return`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ffcrWg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a5f17"/><stop offset=".4" stop-color="#f2c64b"/><stop offset=".7" stop-color="#fff4c2"/><stop offset="1" stop-color="#d9a640"/></linearGradient></defs></svg><div class="crwc">${wing('wl')}${wing('wr')}<span class="cn">${coinSVG()}</span></div>`}
 const CR={fly:false,t0:0,crash:1,m:1,out:0,bet:100,auto:0,raf:0,W:0,H:0,ex:0,ey:0,pt:[],fx:0,mile:1};
 function crP(){const P=S;if(!P.cr)P.cr={n:0,bet:0,won:0,best:0,bx:0,h:[]};if(!Array.isArray(P.cr.h))P.cr.h=[];return P.cr}
 const crF=m=>m.toFixed(2).replace('.',',')+'×';
 function crPoint(){const u=Math.random();return Math.min(1000,Math.max(1,Math.floor(100*CRE/(1-u))/100))}
-function crIdle(){CR.fly=false;cancelAnimationFrame(CR.raf);const cc=$('#crCoin');if(!cc.firstChild)cc.innerHTML=coinSVG();cc.classList.remove('gone');$('#crG').classList.remove('fly');
+function crIdle(){CR.fly=false;cancelAnimationFrame(CR.raf);const cc=$('#crCoin');if(!cc.querySelector('.crwc'))cc.innerHTML=crWingC();cc.classList.remove('gone');$('#crG').classList.remove('fly','t5','t10');
  const ok=MGB.filter(v=>v<=S.bal);if(CR.bet>S.bal||!MGB.includes(CR.bet))CR.bet=ok.pop()||MGB[0];
  $('#crM').textContent='1,00×';$('#crM').className='crm';$('#crLab').textContent='Prêt au décollage';$('#crSub').textContent='Mise, puis encaisse avant la chute';
- crSize();crPlot(0,1,false);crHist();crStats();crCtl()}
+ crSize();crPlot(0,1,false);crHist();crStats();crCtl();setTimeout(()=>{if(!CR.fly&&MG.k==='cr'){crSize();crPlot(0,1,false)}},380)}
 function crSize(){const g=$('#crG').getBoundingClientRect(),c=$('#crFx'),r=Math.min(2,devicePixelRatio||1);CR.W=Math.max(200,g.width);CR.H=Math.max(160,g.height);
  $('#crSvg').setAttribute('viewBox',`0 0 ${CR.W} ${CR.H}`);c.width=CR.W*r;c.height=CR.H*r;CR.dpr=r}
 function crHist(){$('#crHist').innerHTML=crP().h.slice(-14).reverse().map((x,i)=>`<span class="${x<2?'lo':x<10?'md':'hi'}${i?'':' nw'}">${crF(x)}</span>`).join('')||'<em>Les derniers vols s’affichent ici</em>'}
@@ -6014,7 +6095,8 @@ function crPlot(t,m,crashed){
  let mk='';if(CR.out){const ts=Math.log(CR.out)/CRK;mk=`<g class="crout"><line x1="${X(ts).toFixed(1)}" x2="${X(ts).toFixed(1)}" y1="${pt}" y2="${pt+ih}"/><circle cx="${X(ts).toFixed(1)}" cy="${Y(CR.out).toFixed(1)}" r="6"/></g>`}
  $('#crSvg').innerHTML=`<defs><linearGradient id="crLn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="crFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity=".32"/><stop offset="1" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity="0"/></linearGradient><filter id="crGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
  <g class="crgrid">${grid}</g>${t>0?`<path d="${d}L${ex.toFixed(1)} ${pt+ih}L${pl} ${pt+ih}Z" fill="url(#crFill)"/><path d="${d}" fill="none" stroke="${c2}" stroke-width="9" opacity=".35" filter="url(#crGlow)"/><path d="${d}" fill="none" stroke="url(#crLn)" stroke-width="3.5" stroke-linecap="round"/>`:''}${mk}`;
- $('#crCoin').style.transform=`translate(${(ex-17).toFixed(1)}px,${(ey-17).toFixed(1)}px)`}
+ $('#crCoin').style.transform=`translate(${(ex-32+(t>0?0:10)).toFixed(1)}px,${(ey-22-(t>0?0:16)).toFixed(1)}px)`;
+ {const s2=t+.08,a=t>0?Math.atan2(Y(Math.exp(CRK*s2))-ey,X(s2)-ex)*57.3:-14,wc=$('#crCoin .crwc');if(wc)wc.style.rotate=Math.max(-62,Math.min(0,a)).toFixed(1)+'deg'}}
 /* étincelles : traînée pendant le vol, éclats à la chute, gerbe à l'encaissement */
 function crSpark(x,y,n,o){for(let i=0;i<n;i++){const a=(o.a??Math.PI)+(Math.random()-.5)*(o.sp??1),v=(o.v??1.5)*(.4+Math.random());CR.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.g??0,l:1,d:o.d??.025,r:(o.r??2)*(.6+Math.random()*.8),c:o.c[Math.floor(Math.random()*o.c.length)]})}if(!CR.fx)CR.fx=requestAnimationFrame(crFxLoop)}
 function crFxLoop(){const c=$('#crFx'),x=c.getContext('2d'),r=CR.dpr||1;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,CR.W,CR.H);x.globalCompositeOperation='lighter';
@@ -6033,7 +6115,7 @@ function crGo(){
   if(m>=CR.crash){CR.m=CR.crash;crBoom(Math.log(CR.crash)/CRK);return}
   CR.m=m;if(CR.auto&&!CR.out&&m>=CR.auto)crCash(CR.auto);
   const e=$('#crM');e.textContent=crF(m);crPlot(t,m,false);
-  if(!CR.out)e.className='crm fly'+(m>=10?' t10':m>=5?' t5':'');
+  if(!CR.out)e.className='crm fly'+(m>=10?' t10':m>=5?' t5':'');{const g=$('#crG');g.classList.toggle('t5',m>=5);g.classList.toggle('t10',m>=10)}
   const ms=[2,3,5,10,20,50,100].find(v=>m>=v&&CR.mile<v);if(ms){CR.mile=ms;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');crSpark(CR.ex,CR.ey,14,{a:0,sp:6.3,v:2.4,d:.03,c:['#fff3c4','#f2d68e']})}
   if(!RM)crSpark(CR.ex-6,CR.ey+4,2,{a:Math.PI*.82,sp:.7,v:1.4,d:.035,r:2.2,c:['#fff3c4','#f2d68e','#ffb547']});
   if(!CR.out)$('#crGo small').textContent=`+${fmt(Math.max(0,Math.floor(CR.bet*Math.floor(m*100)/100)-CR.bet))} coins`;
@@ -6043,7 +6125,7 @@ function crGo(){
 function crCash(m){
  if(!CR.fly||CR.out)return;m=Math.floor(m*100)/100;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
  S.bal+=win;S.best=Math.max(S.best,S.bal);P.won+=win;P.best=Math.max(P.best,win-CR.bet);P.bx=Math.max(P.bx,Math.round(m*100)/100);
- save();mgBal();SFX.coins(m);
+ save();mgBal();SFX.coins(m);{const gr=$('#crG').getBoundingClientRect();winShow(win,CR.bet,{x:gr.left+CR.ex,y:gr.top+CR.ey})}
  $('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · +${fmt(win-CR.bet)} coins`;$('#crM').className='crm won';$('#crLab').textContent='Encaissé';
  crFlash('green');crSpark(CR.ex,CR.ey,30,{a:0,sp:6.3,v:3,g:.04,d:.02,r:2.4,c:['#b6f6d2','#6fe3a5','#fff3c4']});
  const p=document.createElement('div');p.className='crplus';p.textContent='+'+fmt(win-CR.bet);p.style.left=Math.min(CR.W-70,Math.max(4,CR.ex-24))+'px';p.style.top=Math.max(4,CR.ey-30)+'px';$('#crG').appendChild(p);setTimeout(()=>p.remove(),1400);
