@@ -3607,7 +3607,7 @@ const SHEETS=['sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','
 function openBJ(){
  const P=prof(),t=P.tr,sv=P.sv;
  openSheet('Blackjack',`<p class="osub" style="margin-top:0">Approche 21 sans dépasser et bats le croupier.</p><div class="hl">
- ${hli('play',P.st.h?'Continuer la partie':'Partie normale',P.st.h?`${fmt(P.st.h)} mains jouées · tes vrais coins`:'Tes vrais coins · le blackjack paie 3 contre 2','au')}
+ ${hli('play',P.st.h?'Continuer la partie':'Partie normale',P.st.h?`${fmt(P.st.h)} mains jouées · tes vrais coins`:'Tes vrais coins · le blackjack paie 6 contre 5','au')}
  ${hli('sv','Mode survie',sv&&sv.n?`Ton record : ${fmt(sv.best)} main${sv.best>1?'s':''}`:'500 coins · la mise minimum monte')}
  ${hli('tour','Tournoi',P.tn&&P.tn.n?`Ton record : ${fmt(P.tn.best)}`:'30 mains avec 1 000 coins de tournoi')}
  ${hli('chal','Défi entre amis','Les mêmes cartes que ton ami, comparez vos scores')}
@@ -4337,7 +4337,7 @@ function mgEnd(r,quit){
   if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,700)},D(r==='w'?1300:1000))}
 function mgRules(k){
  if(k==='hr'){hrRules();return}if(k==='tk'){tkRules();return}if(k==='cz'){czRules();return}if(k==='gw'){gwRules();return}
- if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. 1 vol sur 20 chute dès le départ.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
+ if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. Environ 1 vol sur 17 chute dès le départ, à ×1,00 : impossible d’encaisser ce vol-là.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
  const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
  const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Au début, pile ou face décide qui commence.</p>
  <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>${NET.ok?'<p><b>Contre un pote</b> : choisis « Contre un pote », ton pote fait pareil de son côté, puis défie-le. Vous misez la même somme et celui qui défie commence. Le gagnant rafle les deux mises (×2). Si quelqu’un quitte la partie ou reste déconnecté plus de 30 secondes, l’autre gagne.</p>':''}`
@@ -5158,7 +5158,7 @@ addEventListener('resize',()=>{if(MG.k==='lc'&&!LC.over)lcDraw()});
    Les chances de chacun sont mesurées en simulant 4 000 courses, puis la cote paie
    85 % de la mise « juste » : comme au PMU, la maison garde environ 15 %.
    La course est filmée comme à la télé : hippodrome de nuit, caméra qui suit la tête. */
-const HRE=.15,HRN=6,HRSIM=4000,HRL=1900,HRM=1200;
+const HRE=.15,HRN=6,HRSIM=20000,HRL=1900,HRM=1200;
 const HRNAMES=['Éclair d’Or','Minuit Noir','Flèche Royale','Belle Étoile','Duc de Velours','Tonnerre','Rubis Noir','Comète','Sirocco','Baron Pourpre','Lune d’Argent','Fortune','Prince Noir','Brise du Soir','Vent d’Ouest','Sultane','As de Cœur','Grand Chelem','Mistral','Velours Bleu'];
 const HRSILK=[['#c8323a','#f4efe2'],['#2f63c9','#f2d68e'],['#169063','#f4efe2'],['#d9a53c','#1a1306'],['#7b3fb4','#f2d68e'],['#e8e3d6','#c8323a'],['#e2731f','#1a1306'],['#1f2229','#f2d68e']];
 /* robes : clair, foncé, crins */
@@ -5171,9 +5171,12 @@ const hrOdd=(p,min)=>Math.min(60,Math.max(min,Math.floor((1-HRE)/Math.max(p,.000
 const hrX=o=>'×'+o.toFixed(1).replace('.',',');
 function hrField(){
  const nm=[...HRNAMES].sort(()=>Math.random()-.5),cl=[...HRSILK.keys()].sort(()=>Math.random()-.5);
- const H=Array.from({length:HRN},(_,i)=>({i,n:nm[i],c:HRSILK[cl[i]],co:HRCOAT[rnd(HRCOAT.length)],r:Math.random()*2-1,x:0,ph:Math.random(),sp:0}));
- const W=Array(HRN).fill(0),Q=Array(HRN).fill(0);
+ /* un favori trop sûr est retiré : sinon la cote plancher (×1,2 / ×1,1) rendrait plus que la mise */
+ let H,W,Q;for(let g=0;g<30;g++){
+ H=Array.from({length:HRN},(_,i)=>({i,n:nm[i],c:HRSILK[cl[i]],co:HRCOAT[rnd(HRCOAT.length)],r:Math.random()*2-1,x:0,ph:Math.random(),sp:0}));
+ W=Array(HRN).fill(0);Q=Array(HRN).fill(0);
  for(let k=0;k<HRSIM;k++){let a=-1,b=-1,ta=9,tb=9;for(let i=0;i<HRN;i++){const t=hrTime(H[i]);if(t<ta){b=a;tb=ta;a=i;ta=t}else if(t<tb){b=i;tb=t}}W[a]++;Q[a]++;Q[b]++}
+ if(Math.max(...W)<=.6*HRSIM&&Math.max(...Q)<=.8*HRSIM)break}
  H.forEach((h,i)=>{h.p=W[i]/HRSIM;h.q=Q[i]/HRSIM;h.o=hrOdd(h.p,1.2);h.op=Math.min(hrOdd(h.q,1.1),25,h.o);h.f=Math.max(1,Math.min(5,Math.round((h.r+1)*2+1)))});
  return H}
 /* petit cheval de la tuile d'accueil */
@@ -5355,7 +5358,7 @@ function hrRules(){
  openSheet('Courses',`<div class="rules"><p><b>Le jeu</b> : 6 chevaux au départ d’un 1 200 m. Choisis un cheval en touchant sa ligne, le type de pari et ta mise, puis touche Parier.</p>
  <p><b>Gagnant</b> : ton cheval doit finir 1<sup>er</sup>. <b>Placé</b> : il doit finir 1<sup>er</sup> ou 2<sup>e</sup>. La cote paie moins, mais tu gagnes plus souvent.</p>
  <p><b>La forme</b> : plus un cheval a d’étoiles, plus il a de chances. Les favoris paient peu, les outsiders paient gros.</p>
- <p><b>Équité</b> : chaque cote est calculée à partir des vraies chances du cheval, mesurées sur 4 000 courses simulées. Comme au PMU, la maison garde environ 15 % des mises sur la durée, un peu plus sur les gros outsiders. Le résultat est tiré au moment où tu paries.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
+ <p><b>Équité</b> : chaque cote est calculée à partir des vraies chances du cheval, mesurées sur 20 000 courses simulées. Comme au PMU, la maison garde environ 20 % des mises sur la durée, un peu plus sur les gros outsiders. Le résultat est tiré au moment où tu paries.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
 $('#hrCard').addEventListener('click',e=>{const b=e.target.closest('.hrrow');if(!b||HR.run||HR.done)return;HR.sel=+b.dataset.i;SFX.chip&&SFX.chip();hrRender();hrLive()});
 $('#hrType').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||HR.run||HR.done)return;HR.ty=b.dataset.t;hrRender()});
 $('#hrBets').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;HR.bet=+b.dataset.b;SFX.chip&&SFX.chip();hrCtl()});
@@ -6112,7 +6115,7 @@ function crGo(){
  CR.crash=crPoint();CR.fly=true;CR.out=0;CR.m=1;CR.mile=1;CR.t0=performance.now();MG.play=true;MG.k='cr';
  $('#crM').className='crm fly';$('#crLab').textContent='En vol';$('#crSub').textContent='';$('#crCoin').classList.remove('gone');$('#crG').classList.add('fly');crSize();crCtl();SFX.chip();
  const step=now=>{if(!CR.fly)return;const t=(now-CR.t0)/1000;let m=Math.exp(CRK*t);
-  if(m>=CR.crash){CR.m=CR.crash;crBoom(Math.log(CR.crash)/CRK);return}
+  if(m>=CR.crash){if(CR.auto&&!CR.out&&CR.crash>=CR.auto)crCash(CR.auto);CR.m=CR.crash;crBoom(Math.log(CR.crash)/CRK);return}
   CR.m=m;if(CR.auto&&!CR.out&&m>=CR.auto)crCash(CR.auto);
   const e=$('#crM');e.textContent=crF(m);crPlot(t,m,false);
   if(!CR.out)e.className='crm fly'+(m>=10?' t10':m>=5?' t5':'');{const g=$('#crG');g.classList.toggle('t5',m>=5);g.classList.toggle('t10',m>=10)}
@@ -6123,7 +6126,7 @@ function crGo(){
  if(CR.crash<=1){CR.m=1;setTimeout(()=>crBoom(0),D(350));return}
  CR.raf=requestAnimationFrame(step)}
 function crCash(m){
- if(!CR.fly||CR.out)return;m=Math.floor(m*100)/100;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
+ if(!CR.fly||CR.out||CR.crash<=1)return;m=Math.floor(m*100)/100;if(m<1.01)return;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
  S.bal+=win;S.best=Math.max(S.best,S.bal);P.won+=win;P.best=Math.max(P.best,win-CR.bet);P.bx=Math.max(P.bx,Math.round(m*100)/100);
  save();mgBal();SFX.coins(m);{const gr=$('#crG').getBoundingClientRect();winShow(win,CR.bet,{x:gr.left+CR.ex,y:gr.top+CR.ey})}
  $('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · +${fmt(win-CR.bet)} coins`;$('#crM').className='crm won';$('#crLab').textContent='Encaissé';
