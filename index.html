@@ -5041,14 +5041,14 @@ addEventListener('resize',()=>{if(MG.k==='hr')hrSize()});
    Chaque ticket a son propre dessin (thème, bords, logo, forme des zones à gratter). */
 const TKR=.72,TKP1=.15;
 const TKT=[
- {id:'tref',n:'Trèfle d’Or',p:10,lv:1,mx:'m3',nc:6,top:50,a:'#1d6b45',b:'#06261a',ic:'clover',lay:'g3',sh:'clover',lx:'silver',ed:'zig'},
- {id:'pile',n:'Pile ou Face',p:25,lv:2,mx:'find',nc:6,top:60,a:'#8a6a1e',b:'#241a06',ic:'coin',lay:'g3',sh:'circle',lx:'silver',ed:'notch'},
- {id:'fer',n:'Fer à Cheval',p:50,lv:4,mx:'find',nc:9,top:80,a:'#7a1c2c',b:'#25060c',ic:'shoe',lay:'g3',sh:'arch',lx:'silver',ed:'perf'},
- {id:'nuit',n:'Nuit Étoilée',p:100,lv:6,mx:'num',nc:8,top:100,a:'#1f3d73',b:'#071229',ic:'star',lay:'g4',sh:'star',wsh:'circle',lx:'silver',ed:'notch'},
- {id:'xp21',n:'21 Express',p:200,lv:9,mx:'bj',nc:4,top:100,a:'#15703f',b:'#04291a',ic:'cards',lay:'rows',sh:'rect',lx:'silver',ed:'zig'},
- {id:'roue',n:'Roue d’Or',p:300,lv:12,mx:'m3',nc:9,top:150,a:'#4b2a86',b:'#13082a',ic:'wheel',lay:'ring',sh:'circle',lx:'gold',ed:'notch'},
- {id:'cof',n:'Coffre-Fort',p:500,lv:15,mx:'find',nc:9,top:150,a:'#3a3b42',b:'#08080a',ic:'key',lay:'g3',sh:'rect',lx:'steel',ed:'perf'},
- {id:'diam',n:'Diamant Noir',p:1000,lv:20,mx:'num',nc:10,top:200,a:'#13707a',b:'#032126',ic:'gem',lay:'g5',sh:'hex',wsh:'hex',lx:'holo',ed:'zig'},
+ {id:'tref',n:'Trèfle d’Or',p:100,lv:1,mx:'m3',nc:6,top:50,a:'#1d6b45',b:'#06261a',ic:'clover',lay:'g3',sh:'clover',lx:'silver',ed:'zig'},
+ {id:'pile',n:'Pile ou Face',p:150,lv:2,mx:'find',nc:6,top:60,a:'#8a6a1e',b:'#241a06',ic:'coin',lay:'g3',sh:'circle',lx:'silver',ed:'notch'},
+ {id:'fer',n:'Fer à Cheval',p:200,lv:4,mx:'find',nc:9,top:80,a:'#7a1c2c',b:'#25060c',ic:'shoe',lay:'g3',sh:'arch',lx:'silver',ed:'perf'},
+ {id:'nuit',n:'Nuit Étoilée',p:300,lv:6,mx:'num',nc:8,top:100,a:'#1f3d73',b:'#071229',ic:'star',lay:'g4',sh:'star',wsh:'circle',lx:'silver',ed:'notch'},
+ {id:'xp21',n:'21 Express',p:500,lv:9,mx:'bj',nc:4,top:100,a:'#15703f',b:'#04291a',ic:'cards',lay:'rows',sh:'rect',lx:'silver',ed:'zig'},
+ {id:'roue',n:'Roue d’Or',p:750,lv:12,mx:'m3',nc:9,top:150,a:'#4b2a86',b:'#13082a',ic:'wheel',lay:'ring',sh:'circle',lx:'gold',ed:'notch'},
+ {id:'cof',n:'Coffre-Fort',p:1000,lv:15,mx:'find',nc:9,top:150,a:'#3a3b42',b:'#08080a',ic:'key',lay:'g3',sh:'rect',lx:'steel',ed:'perf'},
+ {id:'diam',n:'Diamant Noir',p:1500,lv:20,mx:'num',nc:10,top:200,a:'#13707a',b:'#032126',ic:'gem',lay:'g5',sh:'hex',wsh:'hex',lx:'holo',ed:'zig'},
  {id:'ling',n:'Lingots',p:2500,lv:25,mx:'m3',nc:9,top:200,a:'#9a7420',b:'#2a1f06',ic:'bar',lay:'pyr',sh:'trap',lx:'silver',ed:'notch'},
  {id:'roy',n:'Jackpot Royal',p:5000,lv:30,mx:'num',nc:10,top:250,a:'#6e1020',b:'#1a0307',ic:'crown',lay:'g5',sh:'circle',wsh:'circle',lx:'gold',ed:'scal'}];
 const TK={t:null,o:null,hide:0,shown:false,cv:null,cx:null,n:0,drag:false,z:[]};
