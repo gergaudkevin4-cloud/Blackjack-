@@ -406,6 +406,7 @@ body.trn .bank{border-color:#8fd3ff;color:#bfe6ff;font-size:14px}
  </div>
  <nav class="hnav" aria-label="Navigation">
   <button data-tab="games" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>Jeux</button>
+  <button data-tab="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 6h19v3.6a2.4 2.4 0 0 0 0 4.8V18h-19v-3.6a2.4 2.4 0 0 0 0-4.8zM15 7.6h1.6v2.1H15zM15 11h1.6v2H15zM15 14.3h1.6v2.1H15z"/></svg>Tickets</button>
   <button data-tab="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM4 5h3v2a2 2 0 0 1-3-2zM17 5h3a2 2 0 0 1-3 2zM10.5 12h3v4h-3zM8 17h8v3H8z"/></svg>Classement</button>
   <button data-tab="rew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4zM3 6h18v4H3zM11 6h2v15h-2z"/></svg>Récompenses<i class="mdot" id="hDot" hidden></i></button>
   <button data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1.5-5 5-7 9-7s7.5 2 9 7z"/></svg>Profil</button>
@@ -746,6 +747,10 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .amb svg{width:22px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .amb[aria-pressed="false"]{border-color:rgba(226,230,236,.3);background:rgba(255,255,255,.04);color:var(--dim)}
 .amb.ds{border-color:#d9b45f;background:rgba(217,180,95,.14);color:#f2d68e}
+.amrow{align-items:center}
+.amb.fire{position:relative;overflow:hidden;width:clamp(58px,17.5vw,74px);border-color:#ff8a7a;background:radial-gradient(circle at 50% 40%,rgba(255,110,90,.32),rgba(150,20,30,.25));color:#ffe1dc;font-size:11px;box-shadow:0 0 14px rgba(255,90,70,.25)}
+.amb.fire svg{width:26px;height:26px}
+.amb.fire:active{transform:scale(.94);filter:brightness(1.3)}
 .amb .amcd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.55);pointer-events:none}
 .ammid small{font-size:10.5px;color:var(--dim);text-align:center;line-height:1.25}
 .amkb{display:none;margin:0;text-align:center;font-size:12px;color:var(--dim)}
@@ -758,7 +763,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <p class="mgmsg" id="amMsg"></p>
  <div class="amctl" id="amCtl">
   <div class="amstk" id="amStL" aria-hidden="true"><i></i></div>
-  <div class="ammid"><div class="amrow"><button class="amb ds" id="amDs" aria-label="Dash"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M3 2l5 4-5 4M10 2l5 4-5 4M17 2l3 4-3 4"/></svg>Dash<span class="amcd"></span></button></div><small>Joystick droit :<br>relâche pour tirer</small></div>
+  <div class="ammid"><div class="amrow"><button class="amb fire" id="amFire" aria-label="Tirer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>Tirer<span class="amcd"></span></button><button class="amb ds" id="amDs" aria-label="Dash"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M3 2l5 4-5 4M10 2l5 4-5 4M17 2l3 4-3 4"/></svg>Dash<span class="amcd"></span></button></div><small>Joystick droit : viser</small></div>
   <div class="amstk aim" id="amStR" aria-hidden="true"><i></i></div>
  </div>
  <p class="amkb">ZQSD ou flèches : bouger · souris : viser · clic : tirer · Espace : dash</p>
@@ -1556,8 +1561,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-14f';
-const WHATSNEW=[['Économie revue','Tickets à partir de 100 coins, récompenses (coffre, défis, missions, succès, niveaux) plus petites, aide de la banque à 200 coins. Envol monte plus vite.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée. Une seule carte par tour, et des bots plus posés.'],['Mise à Mort','Nouveau jeu de duel vu de dessus : de vrais personnages armés dans une salle de casino. Les balles sont à anticiper et rebondissent une fois sur les murs.'],['Tickets à gratter','10 vrais tickets à gratter au doigt, chacun avec son style, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Course filmée de nuit, avec stalles de départ et photo-finish.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-14g';
+const WHATSNEW=[['Tickets à part','Les tickets à gratter ont leur propre onglet dans la barre du bas. Mise à Mort : un vrai bouton Tirer, le joystick droit sert à viser.'],['Économie revue','Tickets à partir de 100 coins, récompenses (coffre, défis, missions, succès, niveaux) plus petites, aide de la banque à 200 coins. Envol monte plus vite.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée. Une seule carte par tour, et des bots plus posés.'],['Mise à Mort','Nouveau jeu de duel vu de dessus : de vrais personnages armés dans une salle de casino. Les balles sont à anticiper et rebondissent une fois sur les murs.'],['Tickets à gratter','10 vrais tickets à gratter au doigt, chacun avec son style, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Course filmée de nuit, avec stalles de départ et photo-finish.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -2835,7 +2840,7 @@ function openRules(){
  <p><b>Défis du jour</b> : trois petits objectifs chaque jour, récompensés en coins dès qu’ils sont réussis.</p>
 
  <p><b>Lire le score</b> : « 7/17 » veut dire que ta main vaut 7 ou 17 grâce à l’As.</p>
- <p><b>Niveaux</b> : chaque main jouée avec de vrais coins, à la table ou en tournoi, rapporte de l’XP : 10 par main, 5 de plus si elle est gagnée, 10 de plus pour un blackjack. Un tour de machine à sous rapporte 3 XP, un tour de roulette 4 XP, un vol à Envol 3 XP, une partie de mini-jeu 5 XP (15 si elle est gagnée). Un défi du jour réussi donne 50 XP, une mission de la semaine 100 XP. Chaque niveau donne un petit bonus de coins (5 × le niveau), et les niveaux débloquent ${SVLOCK?`le mode survie (niveau ${SVLV}), `:''}${SLLOCK?`les machines à sous (niveau ${SLLV}), `:''}de nouveaux tapis, dos de cartes et avatars.</p>
+ <p><b>Niveaux</b> : chaque main jouée avec de vrais coins, à la table ou en tournoi, rapporte de l’XP : 10 par main, 5 de plus si elle est gagnée, 10 de plus pour un blackjack. Un tour de machine à sous rapporte 3 XP, un tour de roulette 4 XP, un vol à Envol 3 XP, une partie de mini-jeu 5 XP (15 si elle est gagnée). Un défi du jour réussi donne 50 XP, une mission de la semaine 100 XP. Chaque niveau donne un petit bonus de coins (1,5 × le niveau), et les niveaux débloquent ${SVLOCK?`le mode survie (niveau ${SVLV}), `:''}${SLLOCK?`les machines à sous (niveau ${SLLV}), `:''}de nouveaux tapis, dos de cartes et avatars.</p>
  <p><b>Défi entre amis</b> : depuis le menu Tournoi, crée un défi de 20 mains. Le code obtenu permet à un ami de jouer exactement les mêmes cartes et de comparer vos scores.</p>
  <p><b>Machines à sous</b> : règle ta mise avec − et +, puis touche SPIN ou tire le levier. Les gains dépendent des symboles alignés sur les lignes ; la table complète est derrière le bouton ⓘ. Elles redistribuent environ 90 % des mises.</p>
  <p><b>Salons VIP</b> : en partie normale, la mise minimum monte avec ton solde. Salon Argent dès 5 000 coins (minimum 50), Salon Or dès 20 000 (200), Salon Platine dès 100 000 (1 000), Salon Royal dès 500 000 (5 000). Si ton solde redescend, tu reviens au salon précédent.</p>
@@ -3398,8 +3403,7 @@ const GAMES=[
    {id:'cr',n:'Envol',k:'cr',sub:()=>'Encaisse avant la chute',art:()=>`<div class="ga crart"><svg viewBox="0 0 124 82"><defs><radialGradient id="crTg" cx=".95" cy=".05" r=".6"><stop offset="0" stop-color="#f2d68e" stop-opacity=".45"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></radialGradient><linearGradient id="crTf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d68e" stop-opacity=".32"/><stop offset="1" stop-color="#f2d68e" stop-opacity="0"/></linearGradient></defs><rect width="124" height="82" fill="url(#crTg)"/><g fill="#fff3c4">${[[14,10,.9],[34,22,.6],[58,8,1],[72,30,.5],[22,40,.7],[90,14,.6],[46,48,.5],[104,46,.4],[10,62,.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".8"/>`).join('')}</g><path d="M4 78C40 76 70 64 96 36S118 6 120 4V82H4Z" fill="url(#crTf)"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f2d68e" stroke-width="6" stroke-linecap="round" opacity=".25"/><path d="M4 78C40 76 70 64 96 36S118 6 120 4" fill="none" stroke="#f6dc8e" stroke-width="2.6" stroke-linecap="round"/></svg><i>${coinSVG()}</i></div>`,go:()=>mgOpen('cr')},
  {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,3',art:()=>`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`,go:()=>mgOpen('lc')},
  {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,2',art:()=>`<div class="ga q4art">${'..ab.bab.aab'.split('').map(x=>`<i class="${x==='.'?'':x}"></i>`).join('')}</div>`,go:()=>mgOpen('q4')},
- {id:'horse',n:'Courses',k:'hr',sub:()=>'6 chevaux · jusqu’à ×60',art:()=>`<div class="ga hrart">${hrHorse(['#c8323a','#f4efe2'],7,'hrga')}</div>`,go:()=>mgOpen('hr')},
- {id:'tk',n:'Tickets à gratter',k:'tk',big:1,isNew:1,sub:()=>`10 tickets · gros lot ${fmt(1250000)}`,art:()=>`<div class="ga tkart"><div class="k k1"><span><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8.5" r="4"/><circle cx="15.5" cy="8.5" r="4"/><circle cx="8.5" cy="15.5" r="4"/><circle cx="15.5" cy="15.5" r="4"/></g></svg></span><i></i></div><div class="k k2"><span><svg viewBox="0 0 24 24"><path d="M12 2.5L14.8 8.6L21.4 9.3L16.4 13.7L17.9 20.3L12 16.9L6.1 20.3L7.6 13.7L2.6 9.3L9.2 8.6Z" fill="currentColor"/></svg></span><i></i></div></div>`,go:()=>mgOpen('tk')}
+ {id:'horse',n:'Courses',k:'hr',sub:()=>'6 chevaux · jusqu’à ×60',art:()=>`<div class="ga hrart">${hrHorse(['#c8323a','#f4efe2'],7,'hrga')}</div>`,go:()=>mgOpen('hr')}
 ];
 function hubGames(){
  const box=$('#hGames');if(!box)return;
@@ -3460,6 +3464,7 @@ function openMe(){
  hliBind(SHEETS);
 }
 function hubTab(t){
+ if(t==='tk'){mgOpen('tk');return}
  document.querySelectorAll('.hnav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  if(t==='games'){$('#hScroll').scrollTo({top:0,behavior:'smooth'});return}
  if(t==='rank')openRank();else if(t==='rew')openRew();else if(t==='me')openMe();
@@ -4350,7 +4355,7 @@ const AMMAP=(()=>{
  const R=[...W,...T],g=new Uint8Array(AMGX*AMGY),pad=AMR+3;
  for(let j=0;j<AMGY;j++)for(let i=0;i<AMGX;i++){const cx=i*AMC+AMC/2,cy=j*AMC+AMC/2;g[j*AMGX+i]=R.some(([x,y,w,h])=>cx>x-pad&&cx<x+w+pad&&cy>y-pad&&cy<y+h+pad)?1:0}
  return{W,T,R,seg,pts,g}})();
-const AM={ph:'idle',bul:[],bid:0,bfl:0,raf:0,last:0,time:0,cv:null,cx:null,bg:null,fg:null,fog:null,fc:null,s:1,k:1,cw:0,dpr:0,
+const AM={ph:'idle',bul:[],bid:0,bfl:0,aimT:-9,raf:0,last:0,time:0,cv:null,cx:null,bg:null,fg:null,fog:null,fc:null,s:1,k:1,cw:0,dpr:0,
  me:null,bot:null,B:null,lv:null,sc:[0,0],round:0,pt:0,rt:0,fx:[],bv:false,keys:{},mouse:false,mx:0,my:0,
  sL:{id:null,on:false,x:0,y:0,m:0},sR:{id:null,on:false,x:0,y:0,m:0},hud:{},banT:0};
 
@@ -4473,8 +4478,8 @@ function amPlayer(dt){
  const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
  if(m.chg<=0){
   if(AM.mouse)m.a=Math.atan2(AM.my-m.y,AM.mx-m.x);
-  else if(AM.sR.on&&AM.sR.m>.3)m.a=Math.atan2(AM.sR.y,AM.sR.x);
-  else if(!AM.sR.on&&l>.25){const d=amAD(Math.atan2(my,mx),m.a),st=6*dt;m.a+=Math.abs(d)<st?d:Math.sign(d)*st}}
+  else if(AM.sR.on&&AM.sR.m>.3){m.a=Math.atan2(AM.sR.y,AM.sR.x);AM.aimT=AM.time}
+  else if(!AM.sR.on&&l>.25&&AM.time-AM.aimT>1.5){const d=amAD(Math.atan2(my,mx),m.a),st=6*dt;m.a+=Math.abs(d)<st?d:Math.sign(d)*st}}
  return[mx,my]}
 function amLaser(){const m=AM.me;if(!m)return;m.laser=!m.laser;const b=$('#amLz');b.setAttribute('aria-pressed',m.laser);b.setAttribute('aria-label',m.laser?'Laser allumé':'Laser coupé');SFX.tn(0,m.laser?880:440,.06,'triangle',.1)}
 
@@ -4520,7 +4525,7 @@ function amRound(){
  AM.round++;const sw=AM.round%2===0,p=AMSP[sw?1:0],q=AMSP[sw?0:1];
  const laser=AM.me?AM.me.laser:true;AM.me=amEnt(p[0],p[1]);AM.me.laser=laser;AM.bot=amEnt(q[0],q[1]);
  AM.B={know:null,sight:0,err:0,errT:0,st:1,stT:0,goal:null,goalT:0,path:[],pathT:0,pgx:-999,pgy:-999,dodged:-1,dodgeAt:0,sw:0};
- AM.fx=[];AM.bul=[];AM.bfl=0;AM.ph='ready';AM.pt=1.2;AM.rt=AMRT;amBan(`Manche ${AM.round}`,`${AM.sc[0]} – ${AM.sc[1]} · premier à ${AMWIN}`,'')}
+ AM.fx=[];AM.bul=[];AM.bfl=0;AM.aimT=-9;AM.ph='ready';AM.pt=1.2;AM.rt=AMRT;amBan(`Manche ${AM.round}`,`${AM.sc[0]} – ${AM.sc[1]} · premier à ${AMWIN}`,'')}
 function amOver(){
  AM.ph='over';const w=AM.sc[0]>=AMWIN;
  $('#amMsg').textContent=w?`Victoire ${AM.sc[0]} – ${AM.sc[1]}`:`Défaite ${AM.sc[0]} – ${AM.sc[1]}`;
@@ -4550,6 +4555,7 @@ function amHud(){
  let t='';if(m&&AM.ph==='ready')t=`Manche ${AM.round}`;else if(m&&AM.ph==='fight')t=`Manche ${AM.round} · ${Math.max(0,Math.ceil(AM.rt))} s`;else if(AM.ph==='end')t=H.t;else if(AM.ph==='over'||AM.ph==='idle')t=$('#amMsg').textContent;
  if(H.t!==t){H.t=t;$('#amMsg').textContent=t}
  const c=m&&m.dcd>0?Math.round(m.dcd/AMDCD*100):0;if(H.c!==c){H.c=c;const e=$('#amDs .amcd');if(e)e.style.height=c+'%'}
+ const fc=m&&m.cd>0?Math.round(m.cd/AMCD*100):0;if(H.fc!==fc){H.fc=fc;const e=$('#amFire .amcd');if(e)e.style.height=fc+'%'}
  const on=AM.ph==='fight';if(H.on!==on){H.on=on;$('#amMe').classList.toggle('on',on);$('#amBot').classList.toggle('on',on)}}
 
 /* ---------- dessin ---------- */
@@ -4746,7 +4752,8 @@ const AMKEY={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',
 function amBind(){
  const cv=$('#amCv');
  amStick($('#amStL'),AM.sL);
- amStick($('#amStR'),AM.sR,(m,x,y)=>{const me=AM.me;if(m>=.3&&me&&me.chg<=0&&AM.ph==='fight'){me.a=Math.atan2(y,x);amTry(me)}});
+ amStick($('#amStR'),AM.sR);
+ $('#amFire').addEventListener('pointerdown',e=>{e.preventDefault();if(AM.me)amTry(AM.me)});
  $('#amCtl').addEventListener('contextmenu',e=>e.preventDefault());
  $('#amDs').onclick=()=>{if(AM.me)amDash(AM.me,AM.sL.x,AM.sL.y)};
  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!AM.cv)return;AM.mouse=true;[AM.mx,AM.my]=amWorld(e)});
@@ -4780,7 +4787,7 @@ const AMRULES=`<p><b>Le jeu</b> : un duel vu de dessus contre un bot, dans l’a
  <p><b>Les balles</b> : elles mettent un peu de temps à arriver, vise là où le bot va être. Elles rebondissent une fois sur les murs et les piliers : de quoi toucher un adversaire caché. Esquive avec le dash, qui se recharge en 3,5 s.</p>
  <p><b>Se faire repérer</b> : chaque tir fait un éclair qui montre le tireur pendant une seconde. Le bot entend tes tirs, et tu vois ses balles arriver même dans le noir.</p>
  <p><b>Le décor</b> : murs et piliers bloquent la vue, et les balles rebondissent dessus. Les tables de jeu bloquent le passage, mais la vue et les balles passent par-dessus.</p>
- <p><b>Commandes</b> : joystick gauche pour bouger. Joystick droit pour viser : relâche-le pour tirer, ou ramène-le au centre pour annuler. Sur ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic pour tirer, Espace pour le dash.</p>
+ <p><b>Commandes</b> : joystick gauche pour bouger, joystick droit pour viser, bouton Tirer pour tirer. Quand tu lâches le joystick droit, ta visée reste en place un instant. Le bouton Dash fait un bond rapide pour esquiver une balle, rechargé en 3,5 s. Sur ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic pour tirer, Espace pour le dash.</p>
  <p><b>Manche nulle</b> : si personne n’est touché en ${AMRT} s, la manche est rejouée.</p>`;
 
 /* ---------------- Dernière Carte ---------------- */
