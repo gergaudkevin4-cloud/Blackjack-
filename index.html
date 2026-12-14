@@ -575,6 +575,8 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .crm.fly{background-image:linear-gradient(180deg,#fff7d6,#f2d68e 55%,#c99a3e)}
 .crm.t5{background-image:linear-gradient(180deg,#fff1c2,#ffb547 55%,#e07b1e);filter:drop-shadow(0 0 16px rgba(255,170,60,.45)) drop-shadow(0 4px 14px rgba(0,0,0,.8))}
 .crm.t10{background-image:linear-gradient(180deg,#e8fff2,#6fe3a5 55%,#21a463);filter:drop-shadow(0 0 20px rgba(80,230,150,.5)) drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.crm.neg{background-image:linear-gradient(180deg,#f4f6f8,#aab1ba 55%,#6f7680)}
+.crgrid line.one{stroke:rgba(242,214,142,.4);stroke-dasharray:5 4}
 .crm.won{background-image:linear-gradient(180deg,#e8fff2,#6fe3a5 60%,#21a463)}
 .crm.boom{background-image:linear-gradient(180deg,#ffd0d0,#ff5a5a 60%,#b0182a);animation:crshake .45s}
 .crm.pop{animation:crpop .35s}
@@ -4271,7 +4273,7 @@ document.addEventListener('keydown',e=>{if($('#tut').hidden)return;if(e.key==='E
    ===================================================================== */
 const MGB=[10,50,100,500,1000,5000];
 const MGDEF={
- q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.1,d:2,r:.15},{n:'Moyen',m:1.7,d:6,r:0},{n:'Expert',m:2.2,d:8,r:0}],lvT:'Niveau du bot',
+ q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.05,d:2,r:.15},{n:'Moyen',m:1.6,d:6,r:0},{n:'Expert',m:2.2,d:8,r:0}],lvT:'Niveau du bot',
   desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
  am:{n:'Mise à Mort',lv:[{n:'Facile',m:1.2,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25,ld:.15},{n:'Moyen',m:1.9,re:.6,er:.1,tu:4.5,dg:.3,dr:.14,ns:50,sp:1,sf:.45,ld:.45},{n:'Expert',m:2.8,re:.4,er:.06,tu:6,dg:.55,dr:.1,ns:25,sp:1.03,sf:.55,sk:1,ld:.8}],lvT:'Niveau du bot',
   desc:'Duel au pistolet dans l’arrière-salle du casino. Tes balles ricochent une fois sur les murs : joue les angles. Premier à 5 manches.'},
@@ -4298,7 +4300,7 @@ function mgBack(k){
  if(k==='gw'&&GW.spin){toast('La roue tourne','Attends qu’elle s’arrête','tip');return}
  if(k==='cz'){mgClose(k);return}
  if(k==='tk'&&!$('#tkPlay').hidden){tkToShop();return}
- if(k==='cr'&&CR.fly&&CR.out){crBoom(Math.log(CR.m)/CRK);mgClose(k);return}
+ if(k==='cr'&&CR.fly&&CR.out){crBoom(Math.log(CR.m/CRS)/CRK);mgClose(k);return}
  if(!MG.play){mgClose(k);return}
  openSheet('Abandonner la partie ?',`<p class="q" style="margin-bottom:14px">Si tu quittes maintenant, la partie est perdue et ta mise de ${fmt(MG.bet)} coins aussi.</p><div class="stack-btns"><button class="btn" id="mgStay">Continuer</button><button class="btn danger" id="mgQuit">Abandonner</button></div>`);
  $('#mgStay').onclick=()=>closeSheet();$('#mgQuit').onclick=()=>{closeSheet(true);if(k==='cr'){cancelAnimationFrame(CR.raf);CR.fly=false;MG.play=false;const P=crP();P.h.push(CR.crash);if(P.h.length>14)P.h=P.h.slice(-14);save()}else{if(k==='q4')q4Fin('l');mgEnd('l',true)}mgClose(k)}}
@@ -4337,7 +4339,7 @@ function mgEnd(r,quit){
   if(S.bal<MGB[0]&&S.bal<SLMIN&&S.bal<TABLE.min&&S.bal<RLCH[0])setTimeout(gameOver,700)},D(r==='w'?1300:1000))}
 function mgRules(k){
  if(k==='hr'){hrRules();return}if(k==='tk'){tkRules();return}if(k==='cz'){czRules();return}if(k==='gw'){gwRules();return}
- if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×1,00 et monte de plus en plus vite. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. Environ 1 vol sur 17 chute dès le départ, à ×1,00 : impossible d’encaisser ce vol-là.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
+ if(k==='cr'){openSheet('Envol',`<div class="rules"><p><b>Le jeu</b> : choisis ta mise et touche Miser. Le multiplicateur part de ×0,80 et monte de plus en plus vite. Tu ne gagnes qu’au-dessus de ×1. Touche Encaisser quand tu veux : tu gagnes ta mise multipliée par la valeur affichée.</p><p><b>La chute</b> : à un moment, tout chute. Si tu n’as pas encaissé avant, ta mise est perdue. Le point de chute est tiré au hasard dès le départ : personne ne peut le prévoir.</p><p><b>Encaisser tout seul</b> : choisis un multiplicateur (×1,5, ×2…) et le jeu encaisse pour toi dès qu’il est atteint.</p><p><b>Équité</b> : la chance de dépasser ×2 est de 47,5 %, ×5 de 19 %, ×10 de 9,5 %. Sur la durée, le casino garde 5 % des mises. Le vol part de ×0,80 : tant qu’il n’a pas dépassé ×1, encaisser te rend moins que ta mise. Environ 1 vol sur 10 chute avant ×1.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet();return}
  const tb=MGDEF[k].lv.map(x=>`<tr><td>${x.n}</td><td>${mgX(x.m)} la mise</td></tr>`).join('');
  const body=k==='am'?AMRULES:k==='q4'?`<p><b>Le jeu</b> : à tour de rôle, toi et le bot faites tomber un pion dans une colonne. Le premier qui aligne 4 pions (en ligne, en colonne ou en diagonale) gagne. Au début, pile ou face décide qui commence.</p>
  <p><b>Égalité</b> : si le plateau est plein sans alignement, ta mise t’est rendue.</p>${NET.ok?'<p><b>Contre un pote</b> : choisis « Contre un pote », ton pote fait pareil de son côté, puis défie-le. Vous misez la même somme et celui qui défie commence. Le gagnant rafle les deux mises (×2). Si quelqu’un quitte la partie ou reste déconnecté plus de 30 secondes, l’autre gagne.</p>':''}`
@@ -6058,6 +6060,9 @@ function openShop(tab){
    Point de chute tiré au départ : la chance de dépasser ×x vaut 0,95 / x (le casino garde 5 %).
    5 % des vols chutent tout de suite à ×1,00. */
 const CRE=.95,CRK=.1733,CRAUTO=[0,1.5,2,3,5,10];
+/* le vol part de ×0,80 : sous ×1, encaisser rend moins que la mise. Environ 1 vol sur 10 chute avant ×1,
+   aucun n'atteint ×1,12 sans avoir eu sa chance de chuter, et au-delà la maison garde 5 % quelle que soit la cible */
+const CRS=.8,CRB=Math.log(CRE/1.12)/Math.log(CRS/1.12),crG=n=>(n>=0?'+':'−')+fmt(Math.abs(n));
 /* Envol : le jeton ailé qui vole sur la courbe */
 function crWingC(){
  const w='<path d="M2 2C10-4 20-12 27-23C25-11 18-3 6 5Z"/><path d="M3 5C12 1 21-4 30-10C26-1 17 5 5 9Z"/><path d="M4 9C12 7 19 5 27 3C21 9 14 12 5 13Z"/>';
@@ -6066,10 +6071,10 @@ function crWingC(){
 const CR={fly:false,t0:0,crash:1,m:1,out:0,bet:100,auto:0,raf:0,W:0,H:0,ex:0,ey:0,pt:[],fx:0,mile:1};
 function crP(){const P=S;if(!P.cr)P.cr={n:0,bet:0,won:0,best:0,bx:0,h:[]};if(!Array.isArray(P.cr.h))P.cr.h=[];return P.cr}
 const crF=m=>m.toFixed(2).replace('.',',')+'×';
-function crPoint(){const u=Math.random();return Math.min(1000,Math.max(1,Math.floor(100*CRE/(1-u))/100))}
+function crPoint(){const v=1-Math.random(),x=v>=CRE/1.12?CRS*Math.pow(v,-1/CRB):CRE/v;return Math.min(1000,Math.max(CRS,Math.floor(x*100)/100))}
 function crIdle(){CR.fly=false;cancelAnimationFrame(CR.raf);const cc=$('#crCoin');if(!cc.querySelector('.crwc'))cc.innerHTML=crWingC();cc.classList.remove('gone');$('#crG').classList.remove('fly','t5','t10');
  const ok=MGB.filter(v=>v<=S.bal);if(CR.bet>S.bal||!MGB.includes(CR.bet))CR.bet=ok.pop()||MGB[0];
- $('#crM').textContent='1,00×';$('#crM').className='crm';$('#crLab').textContent='Prêt au décollage';$('#crSub').textContent='Mise, puis encaisse avant la chute';
+ $('#crM').textContent=crF(CRS);$('#crM').className='crm neg';$('#crLab').textContent='Prêt au décollage';$('#crSub').textContent='Le vol part de ×0,80 : dépasse ×1 pour gagner';
  crSize();crPlot(0,1,false);crHist();crStats();crCtl();setTimeout(()=>{if(!CR.fly&&MG.k==='cr'){crSize();crPlot(0,1,false)}},380)}
 function crSize(){const g=$('#crG').getBoundingClientRect(),c=$('#crFx'),r=Math.min(2,devicePixelRatio||1);CR.W=Math.max(200,g.width);CR.H=Math.max(160,g.height);
  $('#crSvg').setAttribute('viewBox',`0 0 ${CR.W} ${CR.H}`);c.width=CR.W*r;c.height=CR.H*r;CR.dpr=r}
@@ -6081,7 +6086,7 @@ function crCtl(){
  $('#crAuto').innerHTML=CRAUTO.map(v=>`<button data-a="${v}" class="${v===CR.auto?'on':''}" ${CR.fly?'disabled':''}>${v?crF(v).replace(',00',''):'Non'}</button>`).join('');
  const b=$('#crGo');
  if(CR.cool){b.className='crgo off';b.innerHTML='<b>Chute !</b><small>nouveau vol dans un instant</small>';b.disabled=true}
- else if(CR.fly&&!CR.out){b.className='crgo cash';b.innerHTML=`<b>Encaisser</b><small>+${fmt(Math.max(0,Math.floor(CR.bet*CR.m)-CR.bet))} coins</small>`;b.disabled=false}
+ else if(CR.fly&&!CR.out){b.className='crgo cash';b.innerHTML=`<b>Encaisser</b><small>${crG(Math.floor(CR.bet*CR.m)-CR.bet)} coins</small>`;b.disabled=false}
  else if(CR.fly){b.className='crgo off';b.innerHTML=`<b>Encaissé à ${crF(CR.out)}</b><small>le vol continue…</small>`;b.disabled=true}
  else if(S.bal<MGB[0]){b.className='crgo off';b.innerHTML='<b>Plus assez de coins</b><small>Touche pour en récupérer</small>';b.disabled=false}
  else{b.className='crgo';b.innerHTML=`<b>Miser ${fmt(CR.bet)}</b><small>${CR.auto?'Encaisse tout seul à '+crF(CR.auto):'Tu encaisses quand tu veux'}</small>`;b.disabled=false}}
@@ -6089,17 +6094,17 @@ function crCtl(){
 function crPlot(t,m,crashed){
  const W=CR.W,H=CR.H,pl=34,pb=22,pt=16,pr=22,iw=W-pl-pr,ih=H-pb-pt;
  const tx=Math.max(8,t*1.12),my=Math.max(2,m*1.18);
- const X=s=>pl+s/tx*iw,Y=v=>pt+ih-(v-1)/(my-1)*ih;
- let grid='';const steps=my<=3?[1,1.5,2,2.5,3]:my<=6?[1,2,3,4,5,6]:my<=12?[1,2,4,6,8,10,12]:[1,...[5,10,20,50,100,200,500,1000].filter(v=>v<=my)];
- steps.forEach(v=>{const y=Y(v).toFixed(1);grid+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${(+y+4).toFixed(1)}">${String(v).replace('.',',')}×</text>`});
- let d='';const n=70;for(let i=0;i<=n;i++){const s=t*i/n,v=Math.exp(CRK*s);d+=(i?'L':'M')+X(s).toFixed(1)+' '+Y(Math.min(v,m)).toFixed(1)}
+ const X=s=>pl+s/tx*iw,Y=v=>pt+ih-(v-CRS)/(my-CRS)*ih;
+ let grid='';const steps=my<=3?[CRS,1,1.5,2,2.5,3]:my<=6?[1,2,3,4,5,6]:my<=12?[1,2,4,6,8,10,12]:[1,...[5,10,20,50,100,200,500,1000].filter(v=>v<=my)];
+ steps.forEach(v=>{const y=Y(v).toFixed(1);grid+=`<line${v===1?' class="one"':''} x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${(+y+4).toFixed(1)}">${String(v).replace('.',',')}×</text>`});
+ let d='';const n=70;for(let i=0;i<=n;i++){const s=t*i/n,v=CRS*Math.exp(CRK*s);d+=(i?'L':'M')+X(s).toFixed(1)+' '+Y(Math.min(v,m)).toFixed(1)}
  const ex=X(t),ey=Y(m);CR.ex=ex;CR.ey=ey;
  const c1=crashed?'#7a1a26':'#8d6420',c2=crashed?'#ff5a5a':'#fff3c4';
- let mk='';if(CR.out){const ts=Math.log(CR.out)/CRK;mk=`<g class="crout"><line x1="${X(ts).toFixed(1)}" x2="${X(ts).toFixed(1)}" y1="${pt}" y2="${pt+ih}"/><circle cx="${X(ts).toFixed(1)}" cy="${Y(CR.out).toFixed(1)}" r="6"/></g>`}
+ let mk='';if(CR.out){const ts=Math.log(CR.out/CRS)/CRK;mk=`<g class="crout"><line x1="${X(ts).toFixed(1)}" x2="${X(ts).toFixed(1)}" y1="${pt}" y2="${pt+ih}"/><circle cx="${X(ts).toFixed(1)}" cy="${Y(CR.out).toFixed(1)}" r="6"/></g>`}
  $('#crSvg').innerHTML=`<defs><linearGradient id="crLn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="crFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity=".32"/><stop offset="1" stop-color="${crashed?'#ff5a5a':'#f2d68e'}" stop-opacity="0"/></linearGradient><filter id="crGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
  <g class="crgrid">${grid}</g>${t>0?`<path d="${d}L${ex.toFixed(1)} ${pt+ih}L${pl} ${pt+ih}Z" fill="url(#crFill)"/><path d="${d}" fill="none" stroke="${c2}" stroke-width="9" opacity=".35" filter="url(#crGlow)"/><path d="${d}" fill="none" stroke="url(#crLn)" stroke-width="3.5" stroke-linecap="round"/>`:''}${mk}`;
  $('#crCoin').style.transform=`translate(${(ex-32+(t>0?0:10)).toFixed(1)}px,${(ey-22-(t>0?0:16)).toFixed(1)}px)`;
- {const s2=t+.08,a=t>0?Math.atan2(Y(Math.exp(CRK*s2))-ey,X(s2)-ex)*57.3:-14,wc=$('#crCoin .crwc');if(wc)wc.style.rotate=Math.max(-62,Math.min(0,a)).toFixed(1)+'deg'}}
+ {const s2=t+.08,a=t>0?Math.atan2(Y(CRS*Math.exp(CRK*s2))-ey,X(s2)-ex)*57.3:-14,wc=$('#crCoin .crwc');if(wc)wc.style.rotate=Math.max(-62,Math.min(0,a)).toFixed(1)+'deg'}}
 /* étincelles : traînée pendant le vol, éclats à la chute, gerbe à l'encaissement */
 function crSpark(x,y,n,o){for(let i=0;i<n;i++){const a=(o.a??Math.PI)+(Math.random()-.5)*(o.sp??1),v=(o.v??1.5)*(.4+Math.random());CR.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.g??0,l:1,d:o.d??.025,r:(o.r??2)*(.6+Math.random()*.8),c:o.c[Math.floor(Math.random()*o.c.length)]})}if(!CR.fx)CR.fx=requestAnimationFrame(crFxLoop)}
 function crFxLoop(){const c=$('#crFx'),x=c.getContext('2d'),r=CR.dpr||1;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,CR.W,CR.H);x.globalCompositeOperation='lighter';
@@ -6112,26 +6117,26 @@ function crGo(){
  if(S.bal<MGB[0]){gameOver();return}
  if(S.bal<CR.bet){crCtl();return}
  const P=crP();S.bal-=CR.bet;P.n++;P.bet+=CR.bet;save();mgBal();
- CR.crash=crPoint();CR.fly=true;CR.out=0;CR.m=1;CR.mile=1;CR.t0=performance.now();MG.play=true;MG.k='cr';
+ CR.crash=crPoint();CR.fly=true;CR.out=0;CR.m=CRS;CR.mile=1;CR.t0=performance.now();MG.play=true;MG.k='cr';
  $('#crM').className='crm fly';$('#crLab').textContent='En vol';$('#crSub').textContent='';$('#crCoin').classList.remove('gone');$('#crG').classList.add('fly');crSize();crCtl();SFX.chip();
- const step=now=>{if(!CR.fly)return;const t=(now-CR.t0)/1000;let m=Math.exp(CRK*t);
-  if(m>=CR.crash){if(CR.auto&&!CR.out&&CR.crash>=CR.auto)crCash(CR.auto);CR.m=CR.crash;crBoom(Math.log(CR.crash)/CRK);return}
+ const step=now=>{if(!CR.fly)return;const t=(now-CR.t0)/1000;let m=CRS*Math.exp(CRK*t);
+  if(m>=CR.crash){if(CR.auto&&!CR.out&&CR.crash>=CR.auto)crCash(CR.auto);CR.m=CR.crash;crBoom(Math.log(CR.crash/CRS)/CRK);return}
   CR.m=m;if(CR.auto&&!CR.out&&m>=CR.auto)crCash(CR.auto);
   const e=$('#crM');e.textContent=crF(m);crPlot(t,m,false);
-  if(!CR.out)e.className='crm fly'+(m>=10?' t10':m>=5?' t5':'');{const g=$('#crG');g.classList.toggle('t5',m>=5);g.classList.toggle('t10',m>=10)}
+  if(!CR.out)e.className='crm fly'+(m<1?' neg':m>=10?' t10':m>=5?' t5':'');{const g=$('#crG');g.classList.toggle('t5',m>=5);g.classList.toggle('t10',m>=10)}
   const ms=[2,3,5,10,20,50,100].find(v=>m>=v&&CR.mile<v);if(ms){CR.mile=ms;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');crSpark(CR.ex,CR.ey,14,{a:0,sp:6.3,v:2.4,d:.03,c:['#fff3c4','#f2d68e']})}
   if(!RM)crSpark(CR.ex-6,CR.ey+4,2,{a:Math.PI*.82,sp:.7,v:1.4,d:.035,r:2.2,c:['#fff3c4','#f2d68e','#ffb547']});
-  if(!CR.out)$('#crGo small').textContent=`+${fmt(Math.max(0,Math.floor(CR.bet*Math.floor(m*100)/100)-CR.bet))} coins`;
+  if(!CR.out)$('#crGo small').textContent=`${crG(Math.floor(CR.bet*Math.floor(m*100)/100)-CR.bet)} coins`;
   CR.raf=requestAnimationFrame(step)};
- if(CR.crash<=1){CR.m=1;setTimeout(()=>crBoom(0),D(350));return}
+ if(CR.crash<=CRS){CR.m=CRS;setTimeout(()=>crBoom(0),D(350));return}
  CR.raf=requestAnimationFrame(step)}
 function crCash(m){
- if(!CR.fly||CR.out||CR.crash<=1)return;m=Math.floor(m*100)/100;if(m<1.01)return;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
+ if(!CR.fly||CR.out||CR.crash<=CRS)return;m=Math.floor(m*100)/100;CR.out=m;const P=crP(),win=Math.floor(CR.bet*m);
  S.bal+=win;S.best=Math.max(S.best,S.bal);P.won+=win;P.best=Math.max(P.best,win-CR.bet);P.bx=Math.max(P.bx,Math.round(m*100)/100);
- save();mgBal();SFX.coins(m);{const gr=$('#crG').getBoundingClientRect();winShow(win,CR.bet,{x:gr.left+CR.ex,y:gr.top+CR.ey})}
- $('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · +${fmt(win-CR.bet)} coins`;$('#crM').className='crm won';$('#crLab').textContent='Encaissé';
- crFlash('green');crSpark(CR.ex,CR.ey,30,{a:0,sp:6.3,v:3,g:.04,d:.02,r:2.4,c:['#b6f6d2','#6fe3a5','#fff3c4']});
- const p=document.createElement('div');p.className='crplus';p.textContent='+'+fmt(win-CR.bet);p.style.left=Math.min(CR.W-70,Math.max(4,CR.ex-24))+'px';p.style.top=Math.max(4,CR.ey-30)+'px';$('#crG').appendChild(p);setTimeout(()=>p.remove(),1400);
+ save();mgBal();const up=win>CR.bet;if(up){SFX.coins(m);const gr=$('#crG').getBoundingClientRect();winShow(win,CR.bet,{x:gr.left+CR.ex,y:gr.top+CR.ey})}else SFX.chip();
+ $('#crSub').innerHTML=`Encaissé à <b>${crF(m)}</b> · ${crG(win-CR.bet)} coins`;$('#crM').className=up?'crm won':'crm neg';$('#crLab').textContent='Encaissé';
+ if(up){crFlash('green');crSpark(CR.ex,CR.ey,30,{a:0,sp:6.3,v:3,g:.04,d:.02,r:2.4,c:['#b6f6d2','#6fe3a5','#fff3c4']})}
+ const p=document.createElement('div');p.className='crplus';p.textContent=crG(win-CR.bet);if(!up)p.style.color='#ff8a8a';p.style.left=Math.min(CR.W-70,Math.max(4,CR.ex-24))+'px';p.style.top=Math.max(4,CR.ey-30)+'px';$('#crG').appendChild(p);setTimeout(()=>p.remove(),1400);
  crCtl()}
 function crBoom(t){
  cancelAnimationFrame(CR.raf);const P=crP();CR.fly=false;MG.play=false;$('#crG').classList.remove('fly');
