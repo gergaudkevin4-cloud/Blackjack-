@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortune Foundry</title>
-<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne, Angle Mort, courses de chevaux et tickets à gratter. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
+<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne, Mise à Mort, courses de chevaux et tickets à gratter. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -719,7 +719,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <div class="mglob" id="q4Lob"></div>
 </section>
 <style>
-/* ---------- Angle Mort ---------- */
+/* ---------- Mise à Mort ---------- */
 .gt-am{--fr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M9.5 .5H30.5L39.5 9.5V30.5L30.5 39.5H9.5L.5 30.5V9.5Z' fill='none' stroke='%233ba7ff' stroke-opacity='.7'/%3E%3C/svg%3E");background:radial-gradient(120% 140% at 85% 50%,#123a52 0%,#0a1c26 45%,#05090c 100%)}
 .amart{right:8px;top:14px;width:160px;height:107px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
 .gnew{position:absolute;left:16px;bottom:14px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.2em;color:#8fd0ff;border:1px solid rgba(59,167,255,.55);background:rgba(5,9,12,.6);padding:2px 6px}
@@ -751,17 +751,17 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .amkb{display:none;margin:0;text-align:center;font-size:12px;color:var(--dim)}
 @media (hover:hover) and (pointer:fine){.amctl{display:none}.amkb{display:block}}
 </style>
-<section class="mgs ams" id="am" aria-label="Angle Mort" aria-hidden="true">
- <header class="shd"><button class="ib mgback" data-mg="am" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="am" aria-label="Règles d’Angle Mort"></button></header>
+<section class="mgs ams" id="am" aria-label="Mise à Mort" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="am" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="am" aria-label="Règles de Mise à Mort"></button></header>
  <div class="mgbar"><div class="mgpl me" id="amMe"><span class="amd p1"></span><b>Toi</b><i class="amsc" id="amS1">0</i></div><div class="mgstake" id="amStake"></div><div class="mgpl bot" id="amBot"><i class="amsc" id="amS2">0</i><b id="amBotN">Bot</b><span class="amd p2"></span></div></div>
  <div class="amwrap" id="amWrap"><canvas id="amCv" role="img" aria-label="Arène du duel vue de dessus"></canvas><div class="amban" id="amBan" hidden></div></div>
  <p class="mgmsg" id="amMsg"></p>
  <div class="amctl" id="amCtl">
   <div class="amstk" id="amStL" aria-hidden="true"><i></i></div>
-  <div class="ammid"><div class="amrow"><button class="amb" id="amLz" aria-pressed="true" aria-label="Laser allumé"><svg viewBox="0 0 22 12" aria-hidden="true"><circle cx="4" cy="6" r="2.5"/><path d="M8 6h13"/></svg>Laser</button><button class="amb ds" id="amDs" aria-label="Dash"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M3 2l5 4-5 4M10 2l5 4-5 4M17 2l3 4-3 4"/></svg>Dash<span class="amcd"></span></button></div><small>Joystick droit :<br>relâche pour tirer</small></div>
+  <div class="ammid"><div class="amrow"><button class="amb ds" id="amDs" aria-label="Dash"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M3 2l5 4-5 4M10 2l5 4-5 4M17 2l3 4-3 4"/></svg>Dash<span class="amcd"></span></button></div><small>Joystick droit :<br>relâche pour tirer</small></div>
   <div class="amstk aim" id="amStR" aria-hidden="true"><i></i></div>
  </div>
- <p class="amkb">ZQSD ou flèches : bouger · souris : viser · clic : tirer · Espace : dash · E : laser</p>
+ <p class="amkb">ZQSD ou flèches : bouger · souris : viser · clic : tirer · Espace : dash</p>
  <div class="mglob" id="amLob"></div>
 </section>
 <section class="mgs crs" id="cr" aria-label="Envol" aria-hidden="true">
@@ -1473,7 +1473,7 @@ const ACH=[
  {id:'rlb',c:10,v:s=>(s.rl&&s.rl.best)||0,s:[['Coup de chance','Gagner 1 000 coins en un tour de roulette',1000,1],['Jackpot de la roue','Gagner 10 000 coins en un tour de roulette',1e4,2]]},
  {id:'cof',c:7,v:s=>(s.opt&&s.opt.cof&&s.opt.cof.st)||0,s:[['Fidèle au poste','Ouvrir le coffre 7 jours d’affilée',7,1],['Pilier du salon','Ouvrir le coffre 30 jours d’affilée',30,2]]}
 ,
-{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0)+((s.mg.am&&s.mg.am.w)||0):0,s:[['Premier pari','Gagner une partie de Dernière Carte, Quatre en ligne ou Angle Mort',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
+{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0)+((s.mg.am&&s.mg.am.w)||0):0,s:[['Premier pari','Gagner une partie de Dernière Carte, Quatre en ligne ou Mise à Mort',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
 {id:'crx',c:9,v:s=>(s.cr&&s.cr.bx)||0,s:[['Décollage','Encaisser à ×5 ou plus à Envol',5,0],['Haute altitude','Encaisser à ×20 ou plus à Envol',20,1],['Dans les étoiles','Encaisser à ×100 ou plus à Envol',100,3]]}];
 const STEPS=new Set(ACH.flatMap(a=>a.s.map((_,k)=>a.id+'.'+k)));
 /* anciens succès de la première version */
@@ -1504,7 +1504,7 @@ function openLvl(){
  const P=prof(),v=lvOf(P.xp),ok=v.L>=SLLV;
  const row=(t,x)=>`<div class="xpr"><span>${t}</span><b>+${fmt(x)} XP</b></div>`;
  openSheet('Niveau',`<div class="rank"><span class="lvb big">${v.L}</span><div><b>Niveau ${v.L}</b><small>${v.need?`${fmt(v.x)} / ${fmt(v.need)} XP · encore ${fmt(v.need-v.x)} XP pour le niveau ${v.L+1}`:'Niveau maximum atteint'}</small>${v.need?`<div class="bar"><i style="width:${(v.x/v.need*100).toFixed(1)}%"></i></div>`:''}<small>XP total : ${fmt(Math.floor(+P.xp||0))}</small></div></div>
- <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Angle Mort',5)}${row('Partie gagnée, en plus',10)}${row('Course de chevaux',4)}${row('Ticket à gratter',3)}
+ <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Mise à Mort',5)}${row('Partie gagnée, en plus',10)}${row('Course de chevaux',4)}${row('Ticket à gratter',3)}
  <p class="osub">Dans tous les jeux et en tournoi. La taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
@@ -1547,8 +1547,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-14c';
-const WHATSNEW=[['Tickets redessinés','10 vrais tickets à gratter, chacun avec son style : bords dentelés, zones en forme de trèfle, étoile, lingot ou diamant.'],['Courses filmées','Hippodrome de nuit, stalles de départ, chevaux au galop, caméra qui suit la course et photo-finish.'],['Angle Mort','De vrais personnages, arme en main, dans une salle de casino détaillée.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Pari Gagnant ou Placé.'],['Tickets à gratter','10 tickets à gratter au doigt, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée, carte de départ.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Angle Mort','Nouveau jeu : un duel vu de dessus contre un bot. Ton laser montre où tu vises, mais il te trahit aussi. Prends le bon angle au bon moment, premier à 5 manches.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-14d';
+const WHATSNEW=[['Mise à Mort','Angle Mort devient Mise à Mort. Fini le laser : de vraies balles à anticiper, qui rebondissent une fois sur les murs. Ta ligne de visée montre le rebond.'],['Tickets redessinés','10 vrais tickets à gratter, chacun avec son style : bords dentelés, zones en forme de trèfle, étoile, lingot ou diamant.'],['Courses filmées','Hippodrome de nuit, stalles de départ, chevaux au galop, caméra qui suit la course et photo-finish.'],['Mise à Mort','De vrais personnages, arme en main, dans une salle de casino détaillée.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Pari Gagnant ou Placé.'],['Tickets à gratter','10 tickets à gratter au doigt, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée, carte de départ.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Mise à Mort','Nouveau jeu : un duel vu de dessus contre un bot. Prends le bon angle au bon moment, premier à 5 manches.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -2909,7 +2909,7 @@ const DCP=[
  {id:'gd25',k:'good',g:25,r:10,t:'Suivre le meilleur coup 25 fois'},{id:'db3',k:'dbust',g:3,r:8,t:'Voir le croupier sauter 3 fois'},
  {id:'sl25',k:'spin',g:25,r:5,t:'Jouer 25 tours de machines à sous'},
  {id:'tn1',k:'tour',g:1,r:12,t:'Finir un tournoi'},
- {id:'rl15',k:'rl',g:15,r:5,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:10,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Angle Mort'},{id:'cr10',k:'crash',g:10,r:5,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:10,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
+ {id:'rl15',k:'rl',g:15,r:5,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:10,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Mise à Mort'},{id:'cr10',k:'crash',g:10,r:5,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:10,t:'Encaisser 3 fois à ×2 ou plus à Envol'}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function dcCheck(){const P=prof(),d=today();if(P.dc&&P.dc.d===d){const ok=P.dc.ids.filter(id=>DCP.some(x=>x.id===id));if(ok.length<3){const kinds=new Set(ok.map(id=>DCP.find(x=>x.id===id).k));for(const c of DCP){if(ok.length>=3)break;if(ok.includes(c.id)||kinds.has(c.k)||(c.k==='spin'&&!slotsOK()))continue;kinds.add(c.k);ok.push(c.id)}P.dc.ids=ok}if(P.dc.ids.length===3)return P.dc}
  let h=2166136261;for(const ch of d+'bj')h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
@@ -3362,7 +3362,7 @@ const GAMES=[
  {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''}`:'Bats le croupier'},
   art:()=>`<div class="ga bjart"><div class="c c1">${face({r:'A',s:0})}</div><div class="c c2">${face({r:'K',s:1})}</div><div class="ch h1">${chipSVG(500)}</div><div class="ch h2">${chipSVG(1000)}</div></div>`,
   modes:[['play','Jouer'],['tour','Tournoi'],['chal','Défi ami']],go:()=>menuAct('play')},
- {id:'am',n:'Angle Mort',k:'am',big:1,isNew:1,sub:()=>'Duel laser contre un bot<br>Jusqu’à ×2,8',art:()=>amArt(),go:()=>mgOpen('am')},
+ {id:'am',n:'Mise à Mort',k:'am',big:1,isNew:1,sub:()=>'Duel au pistolet contre un bot<br>Jusqu’à ×2,8',art:()=>amArt(),go:()=>mgOpen('am')},
  {id:'slots',n:'Machines<br>à sous',k:'sl',lock:()=>!slotsOK(),sub:()=>slotsOK()?'2 machines · 90 %':`${LOCK}Niveau ${SLLV} requis`,
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
@@ -3406,7 +3406,7 @@ function openRank(){
  const r=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
  openSheet('Classement',`<div class="hrkb"><small>Ta fortune</small><b>${fmt(P.bal)}</b><span>Ton record : ${fmt(P.best)} coins</span></div>
  <p class="osub" style="text-align:center">Le but : devenir le plus riche. Le classement en ligne arrive bientôt. En attendant, bats tes propres records.</p>
- <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Courses · plus gros gain',fmt((P.hr&&P.hr.best)||0))}${r('Tickets · plus gros gain',fmt((P.tk&&P.tk.best)||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Angle Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
+ <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Courses · plus gros gain',fmt((P.hr&&P.hr.best)||0))}${r('Tickets · plus gros gain',fmt((P.tk&&P.tk.best)||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Mise à Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
  <div class="hl">${hli('chal','Défier un ami','Les mêmes cartes, comparez vos scores')}</div>`);
  hliBind(SHEETS);
 }
@@ -4049,8 +4049,8 @@ const MGB=[10,50,100,500,1000,5000];
 const MGDEF={
  q4:{n:'Quatre en ligne',lv:[{n:'Facile',m:1.1,d:2,r:.15},{n:'Moyen',m:1.7,d:6,r:0},{n:'Expert',m:2.2,d:8,r:0}],lvT:'Niveau du bot',
   desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
- am:{n:'Angle Mort',lv:[{n:'Facile',m:1.3,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25},{n:'Moyen',m:1.9,re:.5,er:.08,tu:5,dg:.45,dr:.12,ns:40,sp:1,sf:.5},{n:'Expert',m:2.8,re:.28,er:.035,tu:7.5,dg:.8,dr:.08,ns:15,sp:1.05,sf:.6,sk:1}],lvT:'Niveau du bot',
-  desc:'Duel vu de dessus contre un bot. Ton laser montre où tu vises… et te trahit. Prends le bon angle au bon moment : premier à 5 manches.'},
+ am:{n:'Mise à Mort',lv:[{n:'Facile',m:1.3,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25,ld:.15},{n:'Moyen',m:1.9,re:.5,er:.08,tu:5,dg:.45,dr:.12,ns:40,sp:1,sf:.5,ld:.65},{n:'Expert',m:2.8,re:.28,er:.035,tu:7.5,dg:.8,dr:.08,ns:15,sp:1.05,sf:.6,sk:1,ld:1}],lvT:'Niveau du bot',
+  desc:'Duel au pistolet dans l’arrière-salle du casino. Tes balles ricochent une fois sur les murs : joue les angles. Premier à 5 manches.'},
  lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3.3,o:3}],lvT:'Adversaires',
   desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne.'}
 };
@@ -4299,12 +4299,13 @@ function q4Net(){
   if(NET.live&&(!st||st.no===o.g||!st.a)){Q4M.o=null;q4Pub();toast(st&&st.no===o.g?`${q4Nm(st)} a refusé le défi`:`${st?q4Nm(st):'Ton pote'} n’est plus disponible`,'','tip')}}
  q4LobRefresh()}
 
-/* ---------------- Angle Mort : duel laser vu de dessus, contre un bot ----------------
+/* ---------------- Mise à Mort : duel laser vu de dessus, contre un bot ----------------
    Arène de 600 x 800 unités (portrait), symétrique par rotation : aucun camp n'est avantagé.
    Chacun voit dans un cône devant lui ; murs et piliers coupent la vue et les tirs, les tables
-   bloquent seulement le passage. Le laser se voit même dans le noir : il trahit le tireur.
-   Tirer : 0,3 s de charge (le laser s'épaissit), une balle suffit. Premier à 5 manches. */
+   bloquent seulement le passage. Les balles mettent un peu de temps à arriver et rebondissent une fois sur les murs.
+   L'éclair du tir trahit le tireur une seconde. Une balle suffit. Premier à 5 manches. */
 const AMW=600,AMH=800,AMR=14,AMWIN=5,AMCONE=1.92,AMNEAR=46,AMCHG=.3,AMCD=.6,AMDT=.2,AMDCD=3.5,AMSPD=150,AMDSP=380,AMRT=45,AMC=20,AMGX=30,AMGY=40;
+const AMBS=700,AMBR=3.5,AMFL=1;
 const AMN8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 const AMSP=[[80,730],[520,70]];
 const AMMAP=(()=>{
@@ -4319,7 +4320,7 @@ const AMMAP=(()=>{
  const R=[...W,...T],g=new Uint8Array(AMGX*AMGY),pad=AMR+3;
  for(let j=0;j<AMGY;j++)for(let i=0;i<AMGX;i++){const cx=i*AMC+AMC/2,cy=j*AMC+AMC/2;g[j*AMGX+i]=R.some(([x,y,w,h])=>cx>x-pad&&cx<x+w+pad&&cy>y-pad&&cy<y+h+pad)?1:0}
  return{W,T,R,seg,pts,g}})();
-const AM={ph:'idle',raf:0,last:0,time:0,cv:null,cx:null,bg:null,fg:null,fog:null,fc:null,s:1,k:1,cw:0,dpr:0,
+const AM={ph:'idle',bul:[],bid:0,bfl:0,raf:0,last:0,time:0,cv:null,cx:null,bg:null,fg:null,fog:null,fc:null,s:1,k:1,cw:0,dpr:0,
  me:null,bot:null,B:null,lv:null,sc:[0,0],round:0,pt:0,rt:0,fx:[],bv:false,keys:{},mouse:false,mx:0,my:0,
  sL:{id:null,on:false,x:0,y:0,m:0},sR:{id:null,on:false,x:0,y:0,m:0},hud:{},banT:0};
 
@@ -4330,6 +4331,14 @@ function amCast(ox,oy,a){
  for(const s of AMMAP.seg){const ex=s[2]-s[0],ey=s[3]-s[1],den=dx*ey-dy*ex;if(den>-1e-9&&den<1e-9)continue;
   const qx=s[0]-ox,qy=s[1]-oy,t=(qx*ey-qy*ex)/den;if(t<=0||t>=best)continue;const u=(qx*dy-qy*dx)/den;if(u>=0&&u<=1)best=t}
  return best}
+function amCastN(ox,oy,dx,dy){
+ let best=2000,nx=0;
+ for(const s of AMMAP.seg){const ex=s[2]-s[0],ey=s[3]-s[1],den=dx*ey-dy*ex;if(den>-1e-9&&den<1e-9)continue;
+  const qx=s[0]-ox,qy=s[1]-oy,t=(qx*ey-qy*ex)/den;if(t<=1e-6||t>=best)continue;const u=(qx*dy-qy*dx)/den;if(u>=0&&u<=1){best=t;nx=Math.abs(ex)>Math.abs(ey)?0:1}}
+ return[best,nx]}
+/* trajet d'un tir : jusqu'au premier mur, puis le rebond (coupé à 260) */
+function amRico(x,y,a){let dx=Math.cos(a),dy=Math.sin(a);const[t,nx]=amCastN(x,y,dx,dy),x1=x+dx*t,y1=y+dy*t;if(nx)dx=-dx;else dy=-dy;
+ const[t2]=amCastN(x1+dx*.5,y1+dy*.5,dx,dy),l=Math.min(t2+.5,260);return[[x,y],[x1,y1],[x1+dx*l,y1+dy*l]]}
 function amLos(ax,ay,bx,by){const d=Math.hypot(bx-ax,by-ay);return d<1||amCast(ax,ay,Math.atan2(by-ay,bx-ax))>=d-.5}
 function amSeesPt(v,x,y,r){
  const dx=x-v.x,dy=y-v.y,d=Math.hypot(dx,dy);
@@ -4377,9 +4386,29 @@ function amGoal(b){
 
 /* ---------- personnages ---------- */
 function amEnt(x,y){return{x,y,a:Math.atan2(AMH/2-y,AMW/2-x),ca:0,laser:true,chg:0,cd:0,dash:0,dcd:0,dx:0,dy:0,alive:true,trail:[],n:0}}
-function amTry(e){
- if(AM.ph!=='fight'||!e.alive||e.chg>0||e.cd>0)return;
- e.chg=AMCHG;e.ca=e.a;e.n++;SFX.tn(0,520,AMCHG,'sawtooth',.04,1500)}
+function amTry(e){if(AM.ph!=='fight'||!e.alive||e.cd>0)return;amShoot(e)}
+function amSpark(x,y,c,n){for(let i=0;i<n;i++){const b=Math.random()*Math.PI*2,v=40+Math.random()*140;AM.fx.push({k:'sp',x,y,vx:Math.cos(b)*v,vy:Math.sin(b)*v,c,t:.3,T:.3})}}
+function amShoot(e){
+ const a=e.a,c=Math.cos(a),s=Math.sin(a),me=e===AM.me;e.cd=AMCD;e.n++;e.ca=a;
+ const mz=Math.max(0,Math.min(AMR+13,amCast(e.x,e.y,a)-1));
+ AM.bul.push({x:e.x,y:e.y,vx:c,vy:s,o:e,b:1,t:2.4,id:++AM.bid,dg:0,tr:[[e.x+c*mz,e.y+s*mz]]});
+ AM.fx.push({k:'fl',x:e.x+c*mz,y:e.y+s*mz,c:me?'#8fd0ff':'#ffa27a',t:.14,T:.14});
+ if(me){if(AM.B)AM.B.heard={x:e.x,y:e.y}}else AM.bfl=AMFL;
+ SFX.nz(0,.12,2200,.6,.35);SFX.tn(0,900,.14,'square',.06,160)}
+/* les balles avancent, rebondissent une fois, touchent l'adversaire (jamais le tireur) */
+function amBullets(dt){
+ const keep=[];
+ for(const u of AM.bul){u.t-=dt;let left=AMBS*dt,n=0;
+  while(left>0&&u.t>0&&n++<4){
+   const[t,nx]=amCastN(u.x,u.y,u.vx,u.vy),wall=t<=left,l=wall?t:left,tg=u.o===AM.me?AM.bot:AM.me;
+   if(AM.ph==='fight'&&tg&&tg.alive){const fx=tg.x-u.x,fy=tg.y-u.y,pr=fx*u.vx+fy*u.vy,pe=Math.abs(fx*u.vy-fy*u.vx),R=AMR+AMBR;
+    if(pe<R){const k=Math.sqrt(R*R-pe*pe),d=pr-k;if(pr+k>=0&&d<=l){const dd=Math.max(0,d);u.x+=u.vx*dd;u.y+=u.vy*dd;u.tr.push([u.x,u.y]);u.t=0;amSpark(u.x,u.y,'#fff3c4',6);amKill(tg,u.o);break}}}
+   u.x+=u.vx*l;u.y+=u.vy*l;left-=l;
+   if(wall){u.tr.push([u.x,u.y]);
+    if(u.b>0){u.b--;if(nx)u.vx=-u.vx;else u.vy=-u.vy;u.x+=u.vx*.5;u.y+=u.vy*.5;u.dg=0;amSpark(u.x,u.y,'#fff3c4',4);SFX.tn(0,1500,.05,'triangle',.05)}
+    else{u.t=0;amSpark(u.x,u.y,'#fff3c4',5)}}}
+  if(u.t>0)keep.push(u);else AM.fx.push({k:'tr',p:[...u.tr,[u.x,u.y]],c:u.o===AM.me?'#8fd0ff':'#ffa27a',t:.15,T:.15})}
+ AM.bul=keep}
 function amDash(e,dx,dy){
  if(AM.ph!=='fight'||!e.alive||e.dcd>0||e.dash>0)return;
  const l=Math.hypot(dx,dy);if(l<.15){dx=Math.cos(e.a);dy=Math.sin(e.a)}else{dx/=l;dy/=l}
@@ -4400,9 +4429,11 @@ function amKill(t,by){
  if(mine){amBan('Touché !',fin?'Dernière manche':`${AM.sc[0]} – ${AM.sc[1]}`,'g');SFX.tn(.05,660,.18,'triangle',.18);SFX.tn(.16,880,.22,'triangle',.18)}
  else{amBan('Tu es touché',fin?'Dernière manche':`${AM.sc[0]} – ${AM.sc[1]}`,'l');SFX.lose()}}
 function amPhys(e,mx,my,sp,dt){
+ const ox=e.x,oy=e.y;
  if(e.dash>0){e.dash-=dt;amMove(e,e.dx*AMDSP*dt,e.dy*AMDSP*dt);e.trail.push([e.x,e.y,.22])}
  else if(mx||my)amMove(e,mx*sp*dt,my*sp*dt);
- e.cd-=dt;e.dcd-=dt;for(const p of e.trail)p[2]-=dt;if(e.trail.length&&e.trail[0][2]<=0)e.trail=e.trail.filter(p=>p[2]>0)}
+ e.cd-=dt;e.dcd-=dt;for(const p of e.trail)p[2]-=dt;if(e.trail.length&&e.trail[0][2]<=0)e.trail=e.trail.filter(p=>p[2]>0);
+ if(dt>0){e.vx=(e.x-ox)/dt;e.vy=(e.y-oy)/dt}}
 
 /* ---------- le joueur ---------- */
 function amPlayer(dt){
@@ -4417,7 +4448,7 @@ function amPlayer(dt){
 function amLaser(){const m=AM.me;if(!m)return;m.laser=!m.laser;const b=$('#amLz');b.setAttribute('aria-pressed',m.laser);b.setAttribute('aria-label',m.laser?'Laser allumé':'Laser coupé');SFX.tn(0,m.laser?880:440,.06,'triangle',.1)}
 
 /* ---------- le bot ----------
-   Il voit comme toi (cône + murs), repère ton laser s'il en voit un bout, entend tes pas de près.
+   Il voit comme toi (cône + murs), entend tes tirs et tes pas de près.
    S'il te voit : il vise (avec une erreur selon le niveau), attend son temps de réaction, tire.
    Sinon : il va là où il t'a repéré pour la dernière fois, ou il patrouille. Il esquive parfois ton tir chargé. */
 function amBot(dt){
@@ -4425,17 +4456,15 @@ function amBot(dt){
  if(!b.alive)return[0,0];
  const see=m.alive&&amSees(b,m);
  if(see){B.know={x:m.x,y:m.y,t:T};B.sight+=dt}else B.sight=Math.max(0,B.sight-dt*1.5);
- if(!see&&m.alive&&(m.laser||m.chg>0)){
-  const a=m.chg>0?m.ca:m.a,len=amCast(m.x,m.y,a),c=Math.cos(a),s=Math.sin(a);
-  for(let d=AMR+20;d<len;d+=28)if(amSeesPt(b,m.x+c*d,m.y+s*d,0)){B.know={x:m.x+(Math.random()*2-1)*L.ns,y:m.y+(Math.random()*2-1)*L.ns,t:T};break}}
+ if(B.heard){if(!see&&m.alive)B.know={x:B.heard.x+(Math.random()*2-1)*L.ns,y:B.heard.y+(Math.random()*2-1)*L.ns,t:T};B.heard=null}
  if(!see&&m.alive&&Math.hypot(m.x-b.x,m.y-b.y)<70)B.know={x:m.x,y:m.y,t:T};
- if(m.chg>0&&B.dodged!==m.n){B.dodged=m.n;const h=amHits(m,m.ca,b);
-  if(h){const r=Math.max(AMR+6,h-50),ok=see||amSeesPt(b,m.x+Math.cos(m.ca)*r,m.y+Math.sin(m.ca)*r,0);if(ok&&Math.random()<L.dg)B.dodgeAt=T+L.dr}}
- if(B.dodgeAt&&T>=B.dodgeAt){B.dodgeAt=0;if(b.chg<=0){const a=m.ca,px=-Math.sin(a),py=Math.cos(a),k=amCast(b.x,b.y,Math.atan2(py,px))>=amCast(b.x,b.y,Math.atan2(-py,-px))?1:-1;amDash(b,px*k,py*k)}}
+ for(const u of AM.bul){if(u.o!==m||u.dg)continue;const rx=b.x-u.x,ry=b.y-u.y,al=rx*u.vx+ry*u.vy;if(al<0||al>AMBS*.55||Math.abs(rx*u.vy-ry*u.vx)>AMR+10)continue;
+  u.dg=1;if((see||amSeesPt(b,u.x,u.y,0))&&Math.random()<L.dg){B.dodgeAt=T+L.dr;B.dodgeA=Math.atan2(u.vy,u.vx)}}
+ if(B.dodgeAt&&T>=B.dodgeAt){B.dodgeAt=0;if(b.chg<=0){const a=B.dodgeA||0,px=-Math.sin(a),py=Math.cos(a),k=amCast(b.x,b.y,Math.atan2(py,px))>=amCast(b.x,b.y,Math.atan2(-py,-px))?1:-1;amDash(b,px*k,py*k)}}
  B.errT-=dt;if(B.errT<=0){B.errT=.45+Math.random()*.4;B.err=(Math.random()*2-1)*L.er}
  let want=b.a,mx=0,my=0;
  if(see){
-  want=Math.atan2(m.y-b.y,m.x-b.x)+B.err;
+  {const tt=Math.hypot(m.x-b.x,m.y-b.y)/AMBS*(L.ld||0);want=Math.atan2(m.y+(m.vy||0)*tt-b.y,m.x+(m.vx||0)*tt-b.x)+B.err}
   B.stT-=dt;if(B.stT<=0){B.stT=.5+Math.random()*.9;B.st=Math.random()<.3?0:Math.random()<.5?-1:1}
   const k=L.sf*B.st;mx=-Math.sin(want)*k;my=Math.cos(want)*k;
   if(B.sight>=L.re&&Math.abs(amAD(b.a,want))<.1)amTry(b);
@@ -4460,14 +4489,14 @@ function amRound(){
  AM.round++;const sw=AM.round%2===0,p=AMSP[sw?1:0],q=AMSP[sw?0:1];
  const laser=AM.me?AM.me.laser:true;AM.me=amEnt(p[0],p[1]);AM.me.laser=laser;AM.bot=amEnt(q[0],q[1]);
  AM.B={know:null,sight:0,err:0,errT:0,st:1,stT:0,goal:null,goalT:0,path:[],pathT:0,pgx:-999,pgy:-999,dodged:-1,dodgeAt:0,sw:0};
- AM.fx=[];AM.ph='ready';AM.pt=1.2;AM.rt=AMRT;amBan(`Manche ${AM.round}`,`${AM.sc[0]} – ${AM.sc[1]} · premier à ${AMWIN}`,'')}
+ AM.fx=[];AM.bul=[];AM.bfl=0;AM.ph='ready';AM.pt=1.2;AM.rt=AMRT;amBan(`Manche ${AM.round}`,`${AM.sc[0]} – ${AM.sc[1]} · premier à ${AMWIN}`,'')}
 function amOver(){
  AM.ph='over';const w=AM.sc[0]>=AMWIN;
  $('#amMsg').textContent=w?`Victoire ${AM.sc[0]} – ${AM.sc[1]}`:`Défaite ${AM.sc[0]} – ${AM.sc[1]}`;
  amBan(w?'Victoire':'Défaite',`${AM.sc[0]} – ${AM.sc[1]}`,w?'g':'l');mgEnd(w?'w':'l')}
 function amBan(t,sub,cls){const e=$('#amBan');if(!e)return;e.className='amban'+(cls?' '+cls:'');e.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;e.hidden=false;AM.banT=1.15}
 function amStep(dt){
- AM.time+=dt;const m=AM.me,b=AM.bot;
+ AM.time+=dt;AM.bfl=Math.max(0,AM.bfl-dt);const m=AM.me,b=AM.bot;
  for(const f of AM.fx){f.t-=dt;if(f.k==='sp'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.92;f.vy*=.92}}
  if(AM.fx.length)AM.fx=AM.fx.filter(f=>f.t>0);
  if(AM.banT>0){AM.banT-=dt;if(AM.banT<=0&&AM.ph!=='over')$('#amBan').hidden=true}
@@ -4480,14 +4509,14 @@ function amStep(dt){
   amPhys(b,bmx,bmy,AMSPD*AM.lv.sp*(b.chg>0?.3:1),dt);
   const dx=b.x-m.x,dy=b.y-m.y,d=Math.hypot(dx,dy);
   if(d<2*AMR&&d>.01){const k=(2*AMR-d)/2/d;m.x-=dx*k;m.y-=dy*k;b.x+=dx*k;b.y+=dy*k;amPush(m);amPush(b)}
-  for(const[e,o]of[[m,b],[b,m]])if(e.chg>0){e.chg-=dt;if(e.chg<=0){e.chg=0;amFire(e,o)}}
+  amBullets(dt);
   if(AM.ph==='fight'&&AM.rt<=0){AM.ph='end';AM.pt=1.8;m.chg=b.chg=0;amBan('Temps écoulé','Manche nulle, on la rejoue','')}}
- else if(AM.ph==='end'){AM.pt-=dt;if(AM.pt<=0){if(AM.sc[0]>=AMWIN||AM.sc[1]>=AMWIN)amOver();else amRound()}}
+ else if(AM.ph==='end'){amBullets(dt);AM.pt-=dt;if(AM.pt<=0){if(AM.sc[0]>=AMWIN||AM.sc[1]>=AMWIN)amOver();else amRound()}}
  AM.bv=!!(b&&b.alive&&m.alive&&amSees(m,b))}
 function amHud(){
  const H=AM.hud,m=AM.me;
  const s=`${AM.sc[0]}|${AM.sc[1]}`;if(H.s!==s){H.s=s;$('#amS1').textContent=AM.sc[0];$('#amS2').textContent=AM.sc[1]}
- let t='';if(m&&AM.ph==='ready')t=`Manche ${AM.round}`;else if(m&&AM.ph==='fight')t=`Manche ${AM.round} · ${Math.max(0,Math.ceil(AM.rt))} s${m.laser?'':' · laser coupé'}`;else if(AM.ph==='end')t=H.t;else if(AM.ph==='over'||AM.ph==='idle')t=$('#amMsg').textContent;
+ let t='';if(m&&AM.ph==='ready')t=`Manche ${AM.round}`;else if(m&&AM.ph==='fight')t=`Manche ${AM.round} · ${Math.max(0,Math.ceil(AM.rt))} s`;else if(AM.ph==='end')t=H.t;else if(AM.ph==='over'||AM.ph==='idle')t=$('#amMsg').textContent;
  if(H.t!==t){H.t=t;$('#amMsg').textContent=t}
  const c=m&&m.dcd>0?Math.round(m.dcd/AMDCD*100):0;if(H.c!==c){H.c=c;const e=$('#amDs .amcd');if(e)e.style.height=c+'%'}
  const on=AM.ph==='fight';if(H.on!==on){H.on=on;$('#amMe').classList.toggle('on',on);$('#amBot').classList.toggle('on',on)}}
@@ -4627,6 +4656,24 @@ function amDown(c,e){
  c.fillStyle=k.hair;c.beginPath();c.arc(12,0,5.6,0,Math.PI*2);c.fill();
  c.fillStyle='#0c0e11';c.save();c.translate(-4,18);c.rotate(.8);c.fillRect(-6,-2.2,13,4.4);c.restore();
  c.restore();c.globalAlpha=1}
+function amTrail(c,p,L){if(p.length<2)return;let[x,y]=p[p.length-1],left=L;c.beginPath();c.moveTo(x,y);
+ for(let i=p.length-2;i>=0&&left>0;i--){const[px,py]=p[i],d=Math.hypot(px-x,py-y);if(d>=left){const k=left/d;c.lineTo(x+(px-x)*k,y+(py-y)*k);left=0}else{c.lineTo(px,py);left-=d;x=px;y=py}}c.stroke()}
+function amDrawBul(c){const px=1/AM.s;c.lineCap='round';c.lineJoin='round';
+ for(const u of AM.bul){const p=[...u.tr,[u.x,u.y]],me=u.o===AM.me;
+  c.globalAlpha=.35;c.strokeStyle=me?'#3ba7ff':'#ff7a3d';c.lineWidth=6*px;amTrail(c,p,70);
+  c.globalAlpha=.95;c.strokeStyle=me?'#8fd0ff':'#ffa27a';c.lineWidth=2*px;amTrail(c,p,55);
+  c.globalAlpha=1;c.fillStyle='#ffffff';c.beginPath();c.arc(u.x,u.y,2.6*px+1,0,Math.PI*2);c.fill()}
+ c.globalAlpha=1}
+/* ta ligne de visée : toi seul la vois ; elle s'éclaire quand le bot visible est sur la trajectoire */
+function amAim(c,m,b){
+ const P=amRico(m.x,m.y,m.a),px=1/AM.s,mz=AMR+13,a=m.a,d0=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]);
+ let on=false;
+ if(b&&b.alive&&AM.bv)for(let i=0;i<2&&!on;i++){const[x0,y0]=P[i],[x1,y1]=P[i+1],dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,fx=b.x-x0,fy=b.y-y0,pr=fx*ux+fy*uy;if(pr>0&&pr<l+AMR&&Math.abs(fx*uy-fy*ux)<AMR+AMBR)on=true}
+ const col=on?'#fff3c4':'#8fd0ff',rd=m.cd<=0;
+ c.lineCap='round';c.strokeStyle=col;c.lineWidth=(on?2.2:1.6)*px;c.setLineDash([1.5*px,6*px]);
+ c.globalAlpha=rd?.9:.35;c.beginPath();if(d0>mz)c.moveTo(m.x+Math.cos(a)*mz,m.y+Math.sin(a)*mz);else c.moveTo(P[1][0],P[1][1]);c.lineTo(P[1][0],P[1][1]);c.stroke();
+ c.globalAlpha=rd?.5:.2;c.beginPath();c.moveTo(P[1][0],P[1][1]);c.lineTo(P[2][0],P[2][1]);c.stroke();c.setLineDash([]);
+ c.globalAlpha=rd?.95:.4;c.fillStyle=col;c.beginPath();c.arc(P[1][0],P[1][1],2.6*px,0,Math.PI*2);c.fill();c.globalAlpha=1}
 function amDraw(){
  const c=AM.cx;if(!c)return;const m=AM.me,b=AM.bot;
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(AM.bg,0,0);
@@ -4634,16 +4681,18 @@ function amDraw(){
  amFog();c.drawImage(AM.fog,0,0);c.drawImage(AM.fg,0,0);
  c.setTransform(AM.k,0,0,AM.k,0,0);
  const reveal=AM.ph==='end'||AM.ph==='over';
- if(b.alive)amBeam(c,b,'#ff7a3d','#ffa27a',false);
- if(m.alive)amBeam(c,m,'#3ba7ff','#8fd0ff',true);
+ if(m.alive&&(AM.ph==='fight'||AM.ph==='ready'))amAim(c,m,b);
  for(const f of AM.fx){const k=f.t/f.T;
   if(f.k==='shot'){c.globalAlpha=k;c.lineCap='round';c.strokeStyle=f.c;c.lineWidth=10/AM.s*k;c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.x+Math.cos(f.a)*f.l,f.y+Math.sin(f.a)*f.l);c.stroke();
    c.strokeStyle='#ffffff';c.lineWidth=3/AM.s;c.stroke()}
+  else if(f.k==='fl'){c.globalAlpha=k;const g=c.createRadialGradient(f.x,f.y,0,f.x,f.y,18);g.addColorStop(0,'#ffffff');g.addColorStop(.3,f.c);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(f.x,f.y,18,0,Math.PI*2);c.fill()}
+  else if(f.k==='tr'){c.globalAlpha=k*.7;c.strokeStyle=f.c;c.lineCap='round';c.lineWidth=2/AM.s;amTrail(c,f.p,70)}
   else if(f.k==='ring'){c.globalAlpha=k;c.strokeStyle=f.c;c.lineWidth=3/AM.s;c.beginPath();c.arc(f.x,f.y,AMR+(1-k)*60,0,Math.PI*2);c.stroke()}}
  c.globalAlpha=1;
+ amDrawBul(c);
  if(!m.alive)amDown(c,m);if(!b.alive)amDown(c,b);
  if(m.alive)amBody(c,m,'#3ba7ff','#e3f2ff',1);
- if(b.alive&&(AM.bv||reveal))amBody(c,b,'#ff7a3d','#ffd9c7',AM.bv?1:.55);
+ if(b.alive&&(AM.bv||reveal||AM.bfl>0))amBody(c,b,'#ff7a3d','#ffd9c7',AM.bv?1:reveal?.55:.3+.55*AM.bfl/AMFL);
  for(const f of AM.fx)if(f.k==='sp'){c.globalAlpha=f.t/f.T;c.fillStyle=f.c;c.beginPath();c.arc(f.x,f.y,2.4/AM.s+1,0,Math.PI*2);c.fill()}
  c.globalAlpha=1}
 function amLoop(ts){
@@ -4668,7 +4717,6 @@ function amBind(){
  amStick($('#amStL'),AM.sL);
  amStick($('#amStR'),AM.sR,(m,x,y)=>{const me=AM.me;if(m>=.3&&me&&me.chg<=0&&AM.ph==='fight'){me.a=Math.atan2(y,x);amTry(me)}});
  $('#amCtl').addEventListener('contextmenu',e=>e.preventDefault());
- $('#amLz').onclick=()=>amLaser();
  $('#amDs').onclick=()=>{if(AM.me)amDash(AM.me,AM.sL.x,AM.sL.y)};
  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!AM.cv)return;AM.mouse=true;[AM.mx,AM.my]=amWorld(e)});
  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!AM.cv)return;AM.mouse=true;[AM.mx,AM.my]=amWorld(e);if(AM.me)amTry(AM.me)});
@@ -4676,8 +4724,7 @@ function amBind(){
   if(MG.k!=='am'||!sheet.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=AMKEY[e.code];
   if(k){AM.keys[k]=true;if(AM.ph==='fight')e.preventDefault();return}
   if(!AM.me||AM.ph!=='fight')return;
-  if(e.code==='Space'){e.preventDefault();if(!e.repeat){const K=AM.keys;amDash(AM.me,(K.r?1:0)-(K.l?1:0),(K.d?1:0)-(K.u?1:0))}}
-  else if(e.code==='KeyE'&&!e.repeat)amLaser()});
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat){const K=AM.keys;amDash(AM.me,(K.r?1:0)-(K.l?1:0),(K.d?1:0)-(K.u?1:0))}}});
  addEventListener('keyup',e=>{const k=AMKEY[e.code];if(k)AM.keys[k]=false});
  addEventListener('blur',()=>{AM.keys={}});
  addEventListener('resize',()=>{if(MG.k==='am')amSize()});
@@ -4687,22 +4734,22 @@ function amBind(){
 function amIdle(){
  const el=$('#am');if(!el.dataset.am){el.dataset.am=1;amBind()}
  AM.lv=MGDEF.am.lv[MG.lv.am];$('#amBotN').textContent='Bot '+AM.lv.n.toLowerCase();
- AM.me=AM.bot=null;AM.ph='idle';AM.sc=[0,0];AM.fx=[];AM.hud={};$('#amBan').hidden=true;$('#amStake').textContent='';$('#amMsg').textContent='';
- const lz=$('#amLz');lz.setAttribute('aria-pressed','true');lz.setAttribute('aria-label','Laser allumé');
- requestAnimationFrame(()=>{amSize();amDraw()});if(!AM.raf){AM.last=0;AM.raf=requestAnimationFrame(amLoop)}}
+ AM.me=AM.bot=null;AM.ph='idle';AM.sc=[0,0];AM.fx=[];AM.bul=[];AM.bfl=0;AM.hud={};$('#amBan').hidden=true;$('#amStake').textContent='';$('#amMsg').textContent='';
+  requestAnimationFrame(()=>{amSize();amDraw()});if(!AM.raf){AM.last=0;AM.raf=requestAnimationFrame(amLoop)}}
 function amNew(){
  const lv=AM.lv=MGDEF.am.lv[MG.lv.am];$('#amBotN').textContent='Bot '+lv.n.toLowerCase();
  $('#amStake').innerHTML=`Mise <b>${fmt(MG.bet)}</b> · ${mgX(lv.m)}`;
  AM.sc=[0,0];AM.round=0;AM.time=0;AM.me=null;AM.hud={};amSize();amRound();
  if(!AM.raf){AM.last=0;AM.raf=requestAnimationFrame(amLoop)}}
 function amStop(){cancelAnimationFrame(AM.raf);AM.raf=0;AM.ph='idle';AM.keys={};AM.mouse=false;for(const s of[AM.sL,AM.sR]){s.id=null;s.on=false;s.x=s.y=s.m=0}}
-function amArt(){return`<div class="ga amart"><svg viewBox="0 0 180 120"><rect x="2" y="2" width="176" height="116" rx="6" fill="#10251c" stroke="#d9b45f" stroke-width="2"/><path d="M90 30L120 60L90 90L60 60Z" fill="none" stroke="#d9b45f" stroke-opacity=".18"/><circle cx="90" cy="60" r="26" fill="#5a1420" fill-opacity=".35" stroke="#d9b45f" stroke-opacity=".35"/><path d="M30 96L64 40L178 30V104Z" fill="#3ba7ff" opacity=".1"/><g fill="#3a433d"><rect x="58" y="3" width="6" height="43"/><rect x="58" y="40" width="40" height="6"/><rect x="116" y="84" width="6" height="33"/><rect x="82" y="84" width="40" height="6"/><rect x="84" y="52" width="12" height="12" stroke="#d9b45f" stroke-width="1"/></g><line x1="146" y1="28" x2="6" y2="58" stroke="#ff7a3d" stroke-width="5" opacity=".3"/><line x1="146" y1="28" x2="6" y2="58" stroke="#ffa27a" stroke-width="1.6"/><line x1="34" y1="94" x2="176" y2="56" stroke="#3ba7ff" stroke-width="5" opacity=".35"/><line x1="34" y1="94" x2="176" y2="56" stroke="#8fd0ff" stroke-width="1.6"/><g transform="translate(30 96) rotate(-15) scale(.62)"><circle r="20" fill="#3ba7ff" opacity=".22"/><ellipse cx="-1.5" rx="8" ry="12.5" fill="#3ba7ff" stroke="#05070a" stroke-width="1.4"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#05070a" stroke-width="6" stroke-linecap="round"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#3ba7ff" stroke-width="4.2" stroke-linecap="round"/><rect x="11" y="-2.6" width="14" height="5.2" fill="#0c0e11"/><rect x="23.5" y="-1.9" width="3" height="3.8" fill="#8fd0ff"/><circle cx="13.5" cy="-2.6" r="2.5" fill="#e0b48c"/><circle cx="13.5" cy="2.6" r="2.5" fill="#e0b48c"/><circle cx="1" r="6.2" fill="#e0b48c" stroke="#05070a" stroke-width="1.2"/><path d="M-.6 5.9A6.2 6.2 0 1 1-.6-5.9Q4.5 0-.6 5.9Z" fill="#2a1a10"/></g><g transform="translate(150 27) rotate(168) scale(.62)"><circle r="20" fill="#ff7a3d" opacity=".22"/><ellipse cx="-1.5" rx="8" ry="12.5" fill="#ff7a3d" stroke="#05070a" stroke-width="1.4"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#05070a" stroke-width="6" stroke-linecap="round"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#ff7a3d" stroke-width="4.2" stroke-linecap="round"/><rect x="11" y="-2.6" width="14" height="5.2" fill="#0c0e11"/><rect x="23.5" y="-1.9" width="3" height="3.8" fill="#ffa27a"/><circle cx="13.5" cy="-2.6" r="2.5" fill="#c58d62"/><circle cx="13.5" cy="2.6" r="2.5" fill="#c58d62"/><circle cx="1" r="6.2" fill="#c58d62" stroke="#05070a" stroke-width="1.2"/><path d="M-.6 5.9A6.2 6.2 0 1 1-.6-5.9Q4.5 0-.6 5.9Z" fill="#d8d2c4"/></g></svg></div>`}
+function amArt(){return`<div class="ga amart"><svg viewBox="0 0 180 120"><rect x="2" y="2" width="176" height="116" rx="6" fill="#10251c" stroke="#d9b45f" stroke-width="2"/><path d="M90 30L120 60L90 90L60 60Z" fill="none" stroke="#d9b45f" stroke-opacity=".18"/><circle cx="90" cy="60" r="26" fill="#5a1420" fill-opacity=".35" stroke="#d9b45f" stroke-opacity=".35"/><path d="M30 96L20 4L150 4Z" fill="#3ba7ff" opacity=".08"/><g fill="#3a433d"><rect x="58" y="3" width="6" height="43"/><rect x="58" y="40" width="40" height="6"/><rect x="116" y="84" width="6" height="33"/><rect x="82" y="84" width="40" height="6"/><rect x="84" y="52" width="12" height="12" stroke="#d9b45f" stroke-width="1"/></g><polyline points="42,84 126,4 141,18" fill="none" stroke="#8fd0ff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="126" cy="5" r="2" fill="#fff3c4"/><path d="M131 9L141 18" stroke="#3ba7ff" stroke-width="5" stroke-linecap="round" opacity=".4"/><path d="M133 11L141 18" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(30 96) rotate(-44) scale(.62)"><circle r="20" fill="#3ba7ff" opacity=".22"/><ellipse cx="-1.5" rx="8" ry="12.5" fill="#3ba7ff" stroke="#05070a" stroke-width="1.4"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#05070a" stroke-width="6" stroke-linecap="round"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#3ba7ff" stroke-width="4.2" stroke-linecap="round"/><rect x="11" y="-2.6" width="14" height="5.2" fill="#0c0e11"/><rect x="23.5" y="-1.9" width="3" height="3.8" fill="#8fd0ff"/><circle cx="13.5" cy="-2.6" r="2.5" fill="#e0b48c"/><circle cx="13.5" cy="2.6" r="2.5" fill="#e0b48c"/><circle cx="1" r="6.2" fill="#e0b48c" stroke="#05070a" stroke-width="1.2"/><path d="M-.6 5.9A6.2 6.2 0 1 1-.6-5.9Q4.5 0-.6 5.9Z" fill="#2a1a10"/></g><g transform="translate(150 27) rotate(168) scale(.62)"><circle r="20" fill="#ff7a3d" opacity=".22"/><ellipse cx="-1.5" rx="8" ry="12.5" fill="#ff7a3d" stroke="#05070a" stroke-width="1.4"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#05070a" stroke-width="6" stroke-linecap="round"/><path d="M1-9.5L13-2.6M1 9.5L13 2.6" stroke="#ff7a3d" stroke-width="4.2" stroke-linecap="round"/><rect x="11" y="-2.6" width="14" height="5.2" fill="#0c0e11"/><rect x="23.5" y="-1.9" width="3" height="3.8" fill="#ffa27a"/><circle cx="13.5" cy="-2.6" r="2.5" fill="#c58d62"/><circle cx="13.5" cy="2.6" r="2.5" fill="#c58d62"/><circle cx="1" r="6.2" fill="#c58d62" stroke="#05070a" stroke-width="1.2"/><path d="M-.6 5.9A6.2 6.2 0 1 1-.6-5.9Q4.5 0-.6 5.9Z" fill="#d8d2c4"/></g></svg></div>`}
 const AMRULES=`<p><b>Le jeu</b> : un duel vu de dessus contre un bot, dans l’arrière-salle du casino. Une balle suffit pour gagner la manche. Le premier qui gagne ${AMWIN} manches remporte la partie.</p>
  <p><b>La vue</b> : tu ne vois que dans un cône devant toi, et les murs coupent la vue. Le reste de la salle reste dans le noir : le bot n’apparaît que s’il est dans ton champ de vision.</p>
- <p><b>Le laser</b> : il montre où tu vises, et ton adversaire le voit même quand il ne te voit pas. Touche Laser pour le couper : tu deviens discret, mais tu vises sans repère. Le laser orange du bot le trahit de la même façon.</p>
- <p><b>Tirer</b> : avant de partir, le laser s’épaissit pendant 0,3 s. L’adversaire peut le voir venir et esquiver avec le dash, qui se recharge en 3,5 s. Pendant la charge, tu avances moins vite.</p>
- <p><b>Le décor</b> : murs et piliers bloquent la vue et les tirs. Les tables de jeu bloquent le passage, mais la vue et les tirs passent par-dessus.</p>
- <p><b>Commandes</b> : joystick gauche pour bouger. Joystick droit pour viser : relâche-le pour tirer, ou ramène-le au centre pour annuler. Sur ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic pour tirer, Espace pour le dash, E pour le laser.</p>
+ <p><b>Viser</b> : la ligne en pointillés montre où part ta balle et où elle rebondit. Toi seul la vois. Elle s’éclaire quand le bot est sur la trajectoire.</p>
+ <p><b>Les balles</b> : elles mettent un peu de temps à arriver, vise là où le bot va être. Elles rebondissent une fois sur les murs et les piliers : de quoi toucher un adversaire caché. Esquive avec le dash, qui se recharge en 3,5 s.</p>
+ <p><b>Se faire repérer</b> : chaque tir fait un éclair qui montre le tireur pendant une seconde. Le bot entend tes tirs, et tu vois ses balles arriver même dans le noir.</p>
+ <p><b>Le décor</b> : murs et piliers bloquent la vue, et les balles rebondissent dessus. Les tables de jeu bloquent le passage, mais la vue et les balles passent par-dessus.</p>
+ <p><b>Commandes</b> : joystick gauche pour bouger. Joystick droit pour viser : relâche-le pour tirer, ou ramène-le au centre pour annuler. Sur ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic pour tirer, Espace pour le dash.</p>
  <p><b>Manche nulle</b> : si personne n’est touché en ${AMRT} s, la manche est rejouée.</p>`;
 
 /* ---------------- Dernière Carte ---------------- */
