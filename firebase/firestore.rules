@@ -1,0 +1,20 @@
+rules_version = '2';
+// Règles Firestore de Fortune Foundry : le classement en ligne.
+// Chacun lit le classement ; chacun n'écrit que sa propre ligne, avec des valeurs propres.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /lb/{uid} {
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nm','t','sm','ss','best','n','last','bal','ser','jp','sv'])
+        && request.resource.data.nm is string && request.resource.data.nm.size() <= 16
+        && request.resource.data.bal is int && request.resource.data.bal >= 0 && request.resource.data.bal <= 1000000000000
+        && request.resource.data.ser is int && request.resource.data.ser <= 10000
+        && request.resource.data.t is int;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

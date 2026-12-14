@@ -1,0 +1,7 @@
+{
+  "appId": "com.fortunefoundry.game",
+  "appName": "Fortune Foundry",
+  "webDir": "www",
+  "android": { "backgroundColor": "#050a16" },
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}
