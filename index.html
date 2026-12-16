@@ -38,7 +38,7 @@
 :root{color-scheme:dark;--gold:#b9bfc8;--gold2:#e6e9ee;--cream:#eef0f3;--dim:rgba(232,235,240,.68);--bg:#060607}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(90% 55% at 50% 0,#1c1d21,var(--bg) 75%);color:var(--cream);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;background:radial-gradient(90% 55% at 50% 0,#1c1d21,var(--bg) 75%);color:var(--cream);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none} html,body{overscroll-behavior:none} html{touch-action:manipulation}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
@@ -82,7 +82,7 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .ib:active{background:rgba(226,230,236,.12)}
 </style>
 <header class="top">
-  <button class="ib" id="bMenu" aria-label="Menu principal"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="ib" id="bMenu" aria-label="Retour à l’accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="bank" aria-label="Tes coins"><span id="bankIc"></span><b id="bal">1 000</b></div>
   <nav class="icons">
     <button class="ib" id="bChat" aria-label="Discussion" hidden><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg><i class="cbadge" id="chBadge" hidden></i></button>
@@ -338,7 +338,7 @@ body.trn .bank{border-color:#8fd3ff;color:#bfe6ff;font-size:14px}
 .gt.big .gtx b{font-size:25px}
 .gtx small{display:block;margin-top:3px;font-size:11.5px;color:var(--dim);line-height:1.3}.gtx small .lk{width:12px;height:12px;vertical-align:-2px;margin-right:3px;fill:none;stroke:currentColor;stroke-width:2}
 .gm{position:absolute;left:16px;bottom:14px;z-index:3;display:flex;gap:6px}
-.gm button{height:30px;padding:0 10px;font:inherit;font-size:12px;font-weight:700;color:#d6f0e2;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);cursor:pointer}
+.gm button{height:34px;padding:0 12px;font:inherit;font-size:12px;font-weight:700;color:#d6f0e2;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);cursor:pointer}
 .gm button:active{background:rgba(103,195,154,.25)}
 .ga{position:absolute;pointer-events:none}
 .ga svg{display:block;width:100%;height:100%}
@@ -601,7 +601,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .crautow{display:flex;align-items:center;gap:8px}
 .crautow>span{flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0a8;font-weight:800}
 .crauto{flex:1;display:flex;gap:4px}
-.crauto button{flex:1;height:32px;padding:0;border-radius:16px;border:1px solid rgba(226,230,236,.18);background:rgba(255,255,255,.04);color:#d8dce2;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.crauto button{flex:1;height:36px;padding:0;border-radius:16px;border:1px solid rgba(226,230,236,.18);background:rgba(255,255,255,.04);color:#d8dce2;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
 .crauto button.on{border-color:#d9b45f;background:rgba(217,180,95,.18);color:#f2d68e}
 .crauto button:disabled{opacity:.35}
 .crgo{position:relative;height:62px;width:100%;border:0;border-radius:31px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;color:#1a1306;
@@ -888,7 +888,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .panel{width:min(560px,100%);max-height:86dvh;display:flex;flex-direction:column;background:linear-gradient(#1f2024,#0c0c0e);border:1px solid rgba(226,230,236,.35);border-bottom:0;border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
 .sheet.on .panel{transform:none}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 6px 18px}
-.ph h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:23px;line-height:1.1;color:var(--gold2)}
+.ph h2{flex:1;min-width:0;margin:0;font-family:Cinzel,Georgia,serif;font-size:23px;line-height:1.1;color:var(--gold2)} .ph{touch-action:none} .shbk{flex:none;display:grid;place-items:center;margin-left:-6px;color:var(--gold2)} .shbk[hidden]{display:none} .shbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .x{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.07);font-size:24px;line-height:1}
 .sb{overflow:auto;padding:6px 18px 22px;-webkit-overflow-scrolling:touch}
 .hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
@@ -1383,7 +1383,7 @@ body.tour .bank{border-color:transparent;border-image-source:url("data:image/svg
 </div>
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
-    <div class="ph"><h2 id="shT"></h2><button class="x" id="shX" aria-label="Fermer">×</button></div>
+    <div class="ph"><button class="x shbk" id="shBk" aria-label="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="shT"></h2><button class="x" id="shX" aria-label="Fermer">×</button></div>
     <div class="sb" id="shB"></div>
   </div>
 </div>
@@ -2719,11 +2719,28 @@ function applyTable(){
 
 /* ---------- panneaux ---------- */
 const sheet=$('#sheet');let locked=false,hideT=0;
-function openSheet(title,html,lock){clearTimeout(hideT);$('#shT').textContent=title;$('#shB').innerHTML=html;$('#shB').scrollTop=0;locked=!!lock;$('#shX').hidden=locked;sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('on')))}
-function closeSheet(force){if(locked&&!force)return;locked=false;sheet.classList.remove('on');clearTimeout(hideT);hideT=setTimeout(()=>{if(!sheet.classList.contains('on'))sheet.hidden=true},D(320))}
+/* Pile des fiches : quand une fiche en ouvre une autre (Récompenses › Succès, Options › Règles…),
+   le bouton ‹ et le bouton retour du téléphone reviennent à la fiche d'avant au lieu de tout fermer.
+   SHF liste les fiches qu'on sait rouvrir (rempli plus bas) ; on reconnaît qui ouvre la fiche par la pile d'appels. */
+let SHF=null,SHST=[],SHCUR=null,SHGO=0;
+function shWho(){if(!SHF)return null;const st=(new Error().stack||'').split('\n');for(const l of st){const m=l.match(/at (?:[\w$]+\.)*([\w$]+) [(]/);if(m&&m[1]!=='openSheet'&&SHF[m[1]])return SHF[m[1]]}return null}
+function openSheet(title,html,lock){
+ const who=shWho(),was=!sheet.hidden&&sheet.classList.contains('on');
+ if(!was)SHST=[];else if(who&&!SHGO&&who!==SHCUR){if(SHST[SHST.length-1]===who)SHST.pop();else if(SHCUR)SHST.push(SHCUR)}
+ if(who||!was)SHCUR=who;
+ clearTimeout(hideT);$('#shT').textContent=title;$('#shB').innerHTML=html;$('#shB').scrollTop=0;locked=!!lock;$('#shX').hidden=locked;$('#shBk').hidden=locked||!SHST.length;sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('on')))}
+function closeSheet(force){if(locked&&!force)return;locked=false;SHST=[];SHCUR=null;sheet.classList.remove('on');clearTimeout(hideT);hideT=setTimeout(()=>{if(!sheet.classList.contains('on'))sheet.hidden=true},D(320))}
+function shBack(){if(locked)return;if(!SHST.length){closeSheet();return}const f=SHST.pop();SHGO=1;try{f()}catch(e){closeSheet(true)}SHGO=0;$('#shBk').hidden=locked||!SHST.length}
 $('#shX').onclick=()=>closeSheet();
+$('#shBk').onclick=()=>shBack();
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)shBack()});
+/* glisser l'en-tête de la fiche vers le bas pour la fermer */
+(()=>{const pn=sheet.querySelector('.panel'),ph=sheet.querySelector('.ph');let y0=null,dy=0,pid=null;
+ ph.addEventListener('pointerdown',e=>{if(locked||e.target.closest('button'))return;y0=e.clientY;dy=0;pid=e.pointerId;pn.style.transition='none'});
+ addEventListener('pointermove',e=>{if(y0===null||e.pointerId!==pid)return;dy=Math.max(0,e.clientY-y0);pn.style.transform=dy?`translateY(${dy}px)`:''},{passive:true});
+ const up=()=>{if(y0===null)return;y0=null;pn.style.transition='';pn.style.transform='';if(dy>70)closeSheet()};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up)})();
 const pct=(a,b)=>b?Math.round(a*100/b)+' %':'—';
 function openStats(){
  const P=prof(),s=P.st,tr=P.tr,g=[['Mains jouées',fmt(s.h)],['Victoires',fmt(s.w)],['Défaites',fmt(s.l)],['Égalités',fmt(s.p)],['Blackjacks',fmt(s.bj)],['Série en cours',fmt(s.str)],['Meilleure série',fmt(s.bstr)],['Plus gros gain',fmt(s.big)],['Gain net',(s.net>0?'+':'')+fmt(s.net)],['Total misé',fmt(s.bet)],['Rendement',s.bet?(s.net>0?'+':'')+(s.net/s.bet*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'—'],['Croupier sauté',fmt(s.dbust)],['Doubles gagnés',fmt(s.dblw)],['Tournois finis',fmt((P.tn&&P.tn.n)||0)],['Record de tournoi',P.tn&&P.tn.n?fmt(P.tn.best):'—'],['Défis du jour réussis',fmt(P.dcn||0)],['Paris annexes',s.sb?`${pct(s.sbw,s.sb)} rendus`:'—']];
@@ -5589,18 +5606,39 @@ addEventListener('resize',()=>{if(MG.k==='tk'&&!$('#tkShop').hidden)tkZoom()});
  z.addEventListener('pointermove',e=>{if(TK.drag)tkScratch(e)});
  const up=()=>{if(TK.drag){TK.drag=false;TK.lx=null;if(TK.cx&&!TK.shown)tkCheck()}};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)})();
 
-/* ---------------- Appli Android : bouton retour du téléphone ----------------
-   Ferme d'abord ce qui est ouvert (fiche, jeu, table), puis met l'appli en arrière-plan. */
+/* ---------------- Bouton retour du téléphone (appli Android et version installée depuis le navigateur) ----------------
+   Ferme d'abord ce qui est ouvert : écran de gros gain, tutoriel, fiche (en revenant à la fiche d'avant),
+   discussion, jeu, table. À l'accueil : remonte en haut de la liste, puis « Appuie encore pour quitter ».
+   Seul un 2e appui dans les 3 secondes quitte (l'appli passe en arrière-plan, la partie reste sauvegardée).
+   appBack() renvoie 0 (géré), 1 (avertissement affiché) ou 2 (on peut quitter). */
+SHF={openAch,openAvis,openBJ,openCar,openCav,openChal,openDc,openExport,openHist,openImport,openLegal,openLvl,openMe,openModes,openNews,openOpt,openPay,openPro,openRank,openRew,openRules,openSeason,openShop,openStats,openStrat,openSurv,openTourLobby};
+let backAt=0;
 function appBack(){
- if(!$('#tut').hidden){closeTut();return}
- if(!sheet.hidden&&sheet.classList.contains('on')){closeSheet();return}
- const ch=$('#chat');if(ch&&ch.classList.contains('on')){chClose();return}
- if(MG.k){mgBack(MG.k);return}
- if(SL.on){slClose();return}
- if(RL.on){rlClose();return}
- if(!MENU.classList.contains('on')){$('#bMenu').click();return}
- const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A)A.minimizeApp()}
-try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A)A.addListener('backButton',appBack)}catch(e){}
+ const bw=document.querySelector('.bigwin.on');if(bw){if(bw.onclick)bw.onclick();return 0}
+ if(!$('#age').hidden)return 2;
+ if(!$('#tut').hidden){closeTut();return 0}
+ if(!sheet.hidden&&sheet.classList.contains('on')){shBack();return 0}
+ const ch=$('#chat');if(ch&&ch.classList.contains('on')){chClose();return 0}
+ if(MG.k){mgBack(MG.k);return 0}
+ if(SL.on){slClose();return 0}
+ if(RL.on){rlClose();return 0}
+ if(!MENU.classList.contains('on')){$('#bMenu').click();return 0}
+ const hs=$('#hScroll');if(hs&&hs.scrollTop>150){hs.scrollTo({top:0,behavior:RM?'auto':'smooth'});return 0}
+ const t=Date.now();if(t-backAt<3000){backAt=0;return 2}
+ backAt=t;toast('Appuie encore pour quitter','Ta partie reste sauvegardée','tip');return 1}
+/* un toucher entre deux appuis annule le « appuie encore » */
+addEventListener('pointerup',()=>{backAt=0},true);
+const CAPA=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App||null}catch(e){return null}})();
+if(CAPA){try{CAPA.addListener('backButton',()=>{if(appBack()===2)CAPA.minimizeApp()})}catch(e){}}
+else if(window.history&&history.pushState){
+ /* Version navigateur / installée : sans historique, le bouton retour fermait tout. On garde une étape
+    d'historique « en réserve » que le retour consomme ; on la remet tant que l'appui a servi à quelque chose.
+    Elle n'est posée qu'après un vrai toucher (sinon Chrome l'ignore). */
+ let armed=false;
+ const arm=()=>{if(armed)return;try{history.pushState({ff:1},'');armed=true}catch(e){}};
+ addEventListener('pointerup',arm,true);addEventListener('click',arm,true);addEventListener('keydown',arm,true);
+ addEventListener('popstate',()=>{if(!armed)return;armed=false;if(appBack()===0)arm()});
+}
 
 /* ---------------- Ambiance casino ----------------
    Tout est joué en direct, sans fichier audio : un trio lounge (piano électrique, contrebasse,
