@@ -398,6 +398,7 @@ body.trn .bank{border-color:#8fd3ff;color:#bfe6ff;font-size:14px}
   <div class="wegold mwe" id="mWE" hidden>Week-end doré · récompenses et points ×2</div>
   <button class="hgift" data-m="cof" id="hCof"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="12" width="22" height="15" fill="#d9b45f"/><rect x="3" y="8" width="24" height="5" fill="#f2d68e"/><rect x="13.5" y="8" width="3" height="19" fill="#6b5020"/><path d="M15 8c-3-6-9-4-6 0M15 8c3-6 9-4 6 0" stroke="#f2d68e" stroke-width="2" fill="none"/></svg><span><b>Coffre du jour</b><small id="hCofS"></small></span><i id="hCofB">Ouvrir</i></button>
   <button class="hgift hshop" data-m="shop" id="hShop"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 10h18l-1.6 16H7.6Z" fill="#c9ced6"/><path d="M10.5 12V8.5a4.5 4.5 0 0 1 9 0V12" fill="none" stroke="#f2d68e" stroke-width="2.2" stroke-linecap="round"/><path d="M12 17l3 3 3-3" fill="none" stroke="#2a2d33" stroke-width="1.6"/></svg><span><b>Boutique</b><small>Cadres, fonds d’accueil, avatars et plus</small></span><i>Voir</i></button>
+  <button class="hgift hshop hfr" data-m="fr" id="hFr" hidden><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="10" r="4.4" fill="#c9ced6"/><path d="M3 25c.7-5.3 3.9-8.1 8-8.1s7.3 2.8 8 8.1z" fill="#c9ced6"/><circle cx="21" cy="11.5" r="3.7" fill="#f2d68e"/><path d="M17.4 17.6a7.4 7.4 0 0 1 3.6-.9c3.4 0 6 2.4 6.6 6.8h-7.4" fill="#f2d68e"/></svg><span><b>Amis</b><small id="hFrS">Ajoute tes potes avec ton code ami</small></span><i id="hFrB">Voir</i></button>
   <h2 class="hsec">Les jeux</h2>
   <div class="hgames" id="hGames"></div>
   <p class="msave" id="mSave"></p>
@@ -1015,7 +1016,7 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 .mhelp{display:block;margin:2px auto 0;min-height:44px;padding:0 12px;background:none;border:0;color:#c9ced6;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .vphelp{display:block;margin:0 auto 10px;padding:6px 10px;background:none;border:1px solid rgba(226,230,236,.25);color:#e6e9ee;font:inherit;font-size:13px;cursor:pointer}
 /* ---------- défi, poker 5 cartes, confort, saison ---------- */
-.chc{margin:8px 0 12px;padding:14px;text-align:center;font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#f0d98a;border:1px dashed rgba(233,207,122,.6);background:rgba(233,207,122,.06);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.chc{margin:8px 0 12px;padding:14px;text-align:center;font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#f0d98a;border:1px dashed rgba(233,207,122,.6);background:rgba(233,207,122,.06);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere} /* amis */ .frcode{margin:6px 0 10px;padding:14px;text-align:center;font:700 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#f0d98a;border:1px dashed rgba(233,207,122,.6);background:rgba(233,207,122,.06);user-select:all;-webkit-user-select:all} .frduo{display:flex;gap:8px;align-items:center}.frduo .btn{flex:1;margin:0;min-height:46px}.frduo .pin{flex:1.6;margin:0;text-transform:uppercase;letter-spacing:.08em}.frduo .pin+.btn{flex:1} #frPv{margin-top:8px}#frPv:empty{display:none} .pav.frav{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(255,255,255,.06)}.pav.frav>svg:not(.pfr){display:block;width:100%;height:100%;border-radius:50%} .pav.frav.big{width:76px;height:76px}.pav.frav.sm{width:28px;height:28px} .pav.frav.live::after{content:"";position:absolute;right:-1px;bottom:-1px;z-index:2;width:12px;height:12px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 2px #15161a}.pav.frav.big.live::after{width:16px;height:16px;right:2px;bottom:2px} .frli{cursor:default}button.frli{cursor:pointer}.frli>span:not(.pav):not(.frbt):not(.frlv){flex:1;min-width:0}.frli b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .frbt{display:flex;gap:6px;flex:none}.frbt .btn{width:auto;min-width:0;flex:none;min-height:38px;margin:0;padding:0 11px;font-size:13.5px}.frbt .btn[aria-label]{width:38px;padding:0;font-size:18px} .frlv{font-size:12px;font-weight:700;color:var(--dim)}.hli>.frbt,.hli>.frlv,.hli>.pav{flex:none} .fron{color:#7fd8a0!important} .frpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.frpick .btn{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 12px 0 8px}.frpick .btn.done{opacity:.55}
 .vpbal{text-align:center;font-weight:800;font-size:18px;color:#f0d98a;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .vpt{display:grid;grid-template-columns:1fr;gap:1px;margin-bottom:12px;border:1px solid rgba(226,230,236,.14)}
 .vpt div{display:flex;justify-content:space-between;padding:5px 10px;font-size:13px;background:rgba(255,255,255,.03)}
@@ -2730,6 +2731,7 @@ function openSheet(title,html,lock){
  if(who||!was)SHCUR=who;
  clearTimeout(hideT);$('#shT').textContent=title;$('#shB').innerHTML=html;$('#shB').scrollTop=0;locked=!!lock;$('#shX').hidden=locked;$('#shBk').hidden=locked||!SHST.length;sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('on')))}
 function closeSheet(force){if(locked&&!force)return;locked=false;SHST=[];SHCUR=null;sheet.classList.remove('on');clearTimeout(hideT);hideT=setTimeout(()=>{if(!sheet.classList.contains('on'))sheet.hidden=true},D(320))}
+function shSub(){if(!sheet.hidden&&sheet.classList.contains('on')&&SHCUR){SHST.push(SHCUR);SHCUR=null}}
 function shBack(){if(locked)return;if(!SHST.length){closeSheet();return}const f=SHST.pop();SHGO=1;try{f()}catch(e){closeSheet(true)}SHGO=0;$('#shBk').hidden=locked||!SHST.length}
 $('#shX').onclick=()=>closeSheet();
 $('#shBk').onclick=()=>shBack();
@@ -2970,7 +2972,7 @@ function gameOver(){
  const c=$('#goCof');if(c)c.onclick=()=>{cofTake();moneyRefresh()};
  const a=$('#goAide');if(a)a.onclick=()=>{if(P.opt.aide===today())return;P.opt.aide=today();S.bal+=AIDE;moneyRefresh();SFX.coins(2);toast('Aide de la banque',`+${fmt(AIDE)} coins · bonne chance`,'ok')};
 }
-async function wipeAll(){try{if(FBON&&DB&&UID)await tmo(DB.doc('lb/'+UID).delete(),5000)}catch(e){}try{localStorage.removeItem(KEY);localStorage.removeItem(CHR_KEY);localStorage.removeItem('royal21-age')}catch(e){}try{const h=window.claude&&window.claude.hot;if(h)h.data=null}catch(e){}location.reload()}
+async function wipeAll(){try{await tmo(frWipe(),8000)}catch(e){}try{if(FBON&&DB&&UID)await tmo(DB.doc('lb/'+UID).delete(),5000)}catch(e){}try{localStorage.removeItem(KEY);localStorage.removeItem(CHR_KEY);localStorage.removeItem('royal21-age')}catch(e){}try{const h=window.claude&&window.claude.hot;if(h)h.data=null}catch(e){}location.reload()}
 function reset(){
  SES=null;
  if(TOUR){S=REAL;REAL=null;TOUR=false;document.body.classList.remove('tour')}
@@ -3107,6 +3109,7 @@ function chEnd(done){
  $('#chCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Code copié','Envoie-le à ton ami','ok')}catch(e){toast('Copie impossible','Appuie longuement sur le code pour le copier','tip')}};
  $('#chShare').onclick=()=>shareCard('Défi entre amis',fmt(score)+' coins',ref?(score>ref.score?'Victoire contre '+nm:score===ref.score?'Égalité avec '+nm:'Défi perdu contre '+nm):'Code : '+code);
  $('#chMenu').onclick=()=>{closeSheet(true);showMenu()};
+ frChalEnd(ch,score);
 }
 function openChal(){
  const cs=prof().chl||{n:0,w:0};
@@ -3291,21 +3294,25 @@ function svEnd(done){
 
 /* ---------- classement entre amis (tournoi) ---------- */
 let DB=null,USER=null,UID=null,lbMine=null,lbErr='',lbQ=Promise.resolve(),lbReady=false;
-/* Classement en ligne hors de Claude : un projet Firebase (connexion anonyme + Firestore).
-   Tant que FB_CONF est vide, rien n'est envoyé nulle part. */
+/* En ligne hors de Claude (appli et navigateur) : un projet Firebase (connexion anonyme + Firestore)
+   pour le classement en ligne et les amis. Tant que FB_CONF est vide, rien n'est envoyé nulle part
+   et la ligne Amis reste cachée. Pour l'activer : firebase/ACTIVER.md */
 const FB_CONF=null;
 let FBON=false;
-async function fbInit(){
- if(!FB_CONF||DB)return;
+/* une seule connexion à la fois ; on peut la relancer après un échec (hors ligne au lancement) */
+let FBP=null;
+function fbInit(){if(!FB_CONF||DB)return Promise.resolve();return FBP||(FBP=fbInit0().finally(()=>{FBP=null}))}
+async function fbInit0(){
  try{
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   const[A,U,F]=await tmo(Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]),15000);
-  const app=A.initializeApp(FB_CONF),cr=await tmo(U.signInAnonymously(U.getAuth(app)),15000),db=F.getFirestore(app);
+  const app=A.getApps().length?A.getApp():A.initializeApp(FB_CONF),auth=U.getAuth(app),db=F.getFirestore(app);
+  const cr=await tmo(U.signInAnonymously(auth),15000);
   const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
   DB={doc:p=>{const r=F.doc(db,p);return{get:async()=>wrap(await F.getDoc(r)),set:d=>F.setDoc(r,d),delete:()=>F.deleteDoc(r)}},
    collection:c=>({orderBy:(k,dir)=>({limit:n=>({get:async()=>{const qs=await F.getDocs(F.query(F.collection(db,c),F.orderBy(k,dir),F.limit(n)));return{docs:qs.docs.map(wrap)}}})})})};
-  UID=cr.user.uid;FBON=true;await lbSync();updMenu()
- }catch(e){DB=null;UID=null}
+  UID=cr.user.uid;FBON=true;FBX={F,db};await lbSync();updMenu();frInit()
+ }catch(e){DB=null;UID=null;FBX=null}
 }
 const tmo=(p,ms=10000)=>{let t;return Promise.race([p,new Promise((_,j)=>{t=setTimeout(()=>j(Object.assign(new Error('délai'),{code:'timeout'})),ms)})]).finally(()=>clearTimeout(t))};
 const lbNum=v=>Math.min(1e12,Math.max(0,Math.floor(+v||0)));
@@ -3335,7 +3342,7 @@ const lbPush=score=>lbWrite(m=>({best:Math.max(m.best,score),n:m.n+1,last:score}
 /* records personnels : envoyés seulement s'ils battent ce qui est déjà au classement */
 function lbTouch(){if(!DB||!lbReady)return;const s=lbStats(),m=lbMine||lbClean({});if(s.bal>m.bal||s.ser>m.ser||s.jp>m.jp)lbWrite(m=>({bal:Math.max(m.bal,s.bal),ser:Math.max(m.ser,s.ser),jp:Math.max(m.jp,s.jp)}))}
 function openBoard(f='bal'){
- openSheet('Classement entre amis',`<div class="seg lbseg" id="lbSeg">${LBC.map(c=>`<button data-f="${c.f}" class="${c.f===f?'on':''}">${c.t}</button>`).join('')}</div>
+ openSheet(FBX?'Classement en ligne':'Classement entre amis',`<div class="seg lbseg" id="lbSeg">${LBC.map(c=>`<button data-f="${c.f}" class="${c.f===f?'on':''}">${c.t}</button>`).join('')}</div>
  <div class="lbl" id="lbList"><p class="osub">Chargement du classement…</p></div>`);
  $('#lbSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#lbSeg').children].forEach(x=>x.classList.toggle('on',x===b));lbRender(b.dataset.f)};
  lbTouch();lbRender(f);
@@ -3461,7 +3468,7 @@ $('#mCr').textContent=fmt(crGet());$('#mDot').hidden=!cofReady();
  $('#mWE').hidden=!isWE();
  if(DB&&lbReady)lbTouch();
  $('#mSave').textContent=cloud?'Partie sauvegardée sur ton compte Claude':'Partie sauvegardée sur cet appareil';
- hubUpd();
+ hubUpd();frTouch();
 }
 function showMenu(){updMenu();MENU.classList.add('on');MENU.removeAttribute('aria-hidden')}
 function hideMenu(){MENU.classList.remove('on');MENU.setAttribute('aria-hidden','true')}
@@ -3485,6 +3492,7 @@ function menuAct(m){
  else if(m==='modes')openModes();
  else if(m==='ssn')openSeason();
  else if(m==='tour')openTourLobby()
+ else if(m==='fr')openFriends()
  else if(m==='dc')openDc();else if(m==='board')openBoard();else if(m==='chal')openChal();
  else if(m==='ach')openAch();else if(m==='stats')openStats();else if(m==='hist')openHist();else if(m==='strat')openStrat();else if(m==='rules')openRules();else if(m==='opt')openOpt();
  else if(m==='cof')cofTake();else if(m==='cofR'){cofTake();openRew()}else if(m==='bj')openBJ();
@@ -3624,7 +3632,7 @@ function hubGames(){
 function gameGo(id){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.soon){toast(g.n.replace('<br>',' ')+' arrive bientôt','Ce jeu sera ajouté dans une prochaine mise à jour','tip');return}g.go()}
 const hli=(x,t,sub,cls='')=>`<button class="hli${cls?' '+cls:''}" data-x="${x}"><span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`;
 function hliBind(keep=[]){$('#shB').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const m=b.dataset.x;if(!keep.includes(m))closeSheet(true);menuAct(m)})}
-const SHEETS=['avis','sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','ach','stats','hist','opt','board','rules','cofR','bj'];
+const SHEETS=['fr','avis','sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','ach','stats','hist','opt','board','rules','cofR','bj'];
 function openBJ(){
  const P=prof(),t=P.tr,sv=P.sv;
  openSheet('Blackjack',`<p class="osub" style="margin-top:0">Approche 21 sans dépasser et bats le croupier.</p><div class="hl">
@@ -3667,6 +3675,7 @@ function openRew(){
 }
 function openMe(){
  openSheet('Profil',`<div class="hl">
+ ${FRCAN?hli('fr','Mes amis',AMI.fr.size?`${AMI.fr.size} ami${AMI.fr.size>1?'s':''}${AMI.req.size?` · ${AMI.req.size} demande${AMI.req.size>1?'s':''}`:''}`:'Ton code ami, tes potes, cadeaux et défis'):''}
  ${hli('pro','Mon profil','Pseudo, avatar et titre')}
  ${hli('shop','Boutique','Cadres, fonds, avatars, tapis et titres')}
  ${hli('stats','Statistiques','Tes chiffres de jeu')}
@@ -5606,12 +5615,268 @@ addEventListener('resize',()=>{if(MG.k==='tk'&&!$('#tkShop').hidden)tkZoom()});
  z.addEventListener('pointermove',e=>{if(TK.drag)tkScratch(e)});
  const up=()=>{if(TK.drag){TK.drag=false;TK.lx=null;if(TK.cx&&!TK.shown)tkCheck()}};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)})();
 
+/* =====================================================================
+   AMIS : code ami, demandes, liste, présence, classement, cadeaux et défis.
+   Version appli et navigateur, avec le serveur Firebase (FB_CONF) ; caché sinon.
+   Ce que voient tes amis : pseudo, avatar, cadre, titre, niveau, fortune, record, succès,
+   XP de saison, dernière connexion et le jeu en cours. Les règles de sécurité
+   (firebase/firestore.rules) empêchent tout le reste.
+   ===================================================================== */
+const FRMAX=50,FRSMAX=20,FRGIFT=20,FRGDAY=5,FRONL=5*60e3,FRAB='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const FRURL='https://gergaudkevin4-cloud.github.io/Blackjack-/';
+const FRCAN=!!FB_CONF&&!(window.claude&&typeof window.claude.use==='function');
+const AMI={on:false,code:'',csig:'',sig:'',seenAt:0,pubAt:0,sentAt:0,err:'',coding:0,pubW:0,sumT:0,sumDone:false,inv:'',
+ fr:new Map(),req:new Map(),sent:new Map(),gift:new Map(),defi:new Map(),first:{}};
+let FBX=null,frAN=0;
+const FRG={bj:'Blackjack',am:'Mise à Mort',sl:'Machines à sous',rl:'Roulette',cr:'Envol',lc:'Dernière Carte',q4:'Quatre en ligne',hr:'Courses',cz:'Cascade',gw:'Grande Roue',tk:'Tickets à gratter'};
+try{const q=new URLSearchParams(location.search).get('ami');if(q){AMI.inv=String(q).toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);history.replaceState(history.state,'',location.pathname)}}catch(e){}
+const frOK=()=>!!(FBX&&UID&&AMI.on);
+const frCodeF=c=>c?c.slice(0,4)+'-'+c.slice(4):'';
+const frNorm=t=>String(t||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+const frD=p=>FBX.F.doc(FBX.db,p);
+const frGet=p=>tmo(FBX.F.getDoc(frD(p)));
+const frSet=(p,d)=>tmo(FBX.F.setDoc(frD(p),d));
+const frDel=p=>tmo(FBX.F.deleteDoc(frD(p)));
+async function frBatch(ops){for(let i=0;i<ops.length;i+=400){const b=FBX.F.writeBatch(FBX.db);ops.slice(i,i+400).forEach(([k,p,d])=>k==='set'?b.set(frD(p),d):b.delete(frD(p)));await tmo(b.commit())}}
+/* ma carte : ce qu'on montre dans une demande d'ami */
+function frMe(){const O=prof().opt,av=avaOk(O.ava|0)?O.ava|0:0,c={nm:lbNm(nickOf()),av,t:Date.now()};if(av===-1&&O.cav)c.cv=cavFix(O.cav);const f=frOn();if(f)c.fr=f;return c}
+const frCsig=()=>{const c=frMe();delete c.t;return JSON.stringify(c)};
+const frCard=d=>{const c={nm:lbNm(d&&d.nm)||'Joueur',av:Number.isInteger(d&&d.av)?d.av:0,t:Date.now()};if(d&&d.cv&&typeof d.cv==='object')c.cv=cavFix(d.cv);if(d&&typeof d.fr==='string'&&d.fr)c.fr=d.fr.slice(0,8);return c};
+function frAva(c,cls=''){
+ const av=c&&Number.isInteger(c.av)?c.av:0,inner=av===-1&&c.cv?cavSVG(cavFix(c.cv),'fa'+(++frAN)):(AVAS[av]||AVAS[0])[1];
+ const f=c&&typeof c.fr==='string'&&FRAMES.some(x=>x.id===c.fr)?c.fr:'';
+ return`<span class="pav frav${cls?' '+cls:''}${f?' hasfr':''}"><svg viewBox="8 6 186 186" aria-hidden="true">${inner}</svg>${frSVG(f)}</span>`}
+const frLive=p=>!!(p&&p.on!==false&&Date.now()-(+p.seen||0)<FRONL);
+function frAgo(t){const m=Math.max(0,Math.round((Date.now()-(+t||0))/60e3));if(!t)return'pas encore connecté';if(m<1)return'à l’instant';if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`il y a ${h} h`;const j=Math.round(h/24);if(j<8)return`il y a ${j} j`;const d=new Date(+t);return'le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+const frSeen=p=>!p?'':frLive(p)?'En ligne'+(p.g&&FRG[p.g]?' · '+FRG[p.g]:''):'Vu '+frAgo(p.seen);
+const frName=id=>{const f=AMI.fr.get(id),p=f&&f.p;return(p&&p.nm)||(AMI.sent.get(id)||AMI.req.get(id)||{}).nm||'Ton ami'};
+function frGame(){if(MG.k)return MG.k;if(SL.on)return'sl';if(RL.on)return'rl';if(!MENU.classList.contains('on'))return'bj';return''}
+
+/* ---------- connexion, code ami, fiche publique ---------- */
+async function frInit(){
+ if(!FBX||!UID||AMI.on)return;AMI.on=true;
+ const w=(n,m,f)=>frWatch(n,m,f);
+ w('req',AMI.req,x=>{if(AMI.fr.has(x.id)){frDel(`users/${UID}/req/${x.id}`).catch(()=>{});return}toast('Demande d’ami',`${x.nm} veut devenir ton ami`,'tip')});
+ w('friends',AMI.fr,x=>{frLoad(x.id).then(frChanged);const s=AMI.sent.get(x.id);if(s){toast('Nouvel ami',`${s.nm} a accepté ta demande`,'ok');frDel(`users/${UID}/sent/${x.id}`).catch(()=>{})}
+  if(AMI.req.has(x.id))frDel(`users/${UID}/req/${x.id}`).catch(()=>{})});
+ w('sent',AMI.sent);
+ w('gift',AMI.gift,x=>toast('Cadeau reçu',`${x.nm} t’envoie ${fmt(x.a)} coins · à récupérer dans Amis`,'ach'));
+ w('defi',AMI.defi,x=>toast(x.k==='n'?'Nouveau défi':'Défi relevé',x.k==='n'?`${x.nm} te défie : ${fmt(x.sc)} coins à battre`:`${x.nm} a fait ${fmt(x.sc)} sur ton défi`,'tip'));
+ await frCode();
+ setInterval(()=>{if(document.visibilityState==='visible'){frPub(true);frPubs(false)}},3*60e3);
+ document.addEventListener('visibilitychange',()=>{frPub(true);if(document.visibilityState==='visible')frPubs(false)});
+ if(AMI.inv)setTimeout(()=>{if(AMI.inv&&MENU.classList.contains('on')&&sheet.hidden&&$('#tut').hidden&&$('#age').hidden){const c=AMI.inv;AMI.inv='';openFriends(c)}},900);
+ frChanged();
+}
+function frWatch(name,map,onNew){
+ try{FBX.F.onSnapshot(FBX.F.collection(FBX.db,`users/${UID}/${name}`),qs=>{
+  const first=!AMI.first[name];AMI.first[name]=1;const news=[];
+  qs.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed')map.delete(id);else{const old=map.get(id);map.set(id,{...(old||{}),...ch.doc.data(),id});if(!old&&!first&&!ch.doc.metadata.hasPendingWrites)news.push(map.get(id))}});
+  if(first&&name==='friends'){frPubs(true);AMI.req.forEach((_,id)=>{if(map.has(id))frDel(`users/${UID}/req/${id}`).catch(()=>{})})}
+  news.forEach(x=>{try{onNew&&onNew(x)}catch(e){}});AMI.err='';frChanged();if(first)frSum();
+ },e=>{AMI.err=e&&e.code==='permission-denied'?'perm':'net';frChanged()})}catch(e){AMI.err='net'}
+}
+/* au lancement : un seul message pour ce qui t'attend */
+function frSum(){clearTimeout(AMI.sumT);AMI.sumT=setTimeout(()=>{if(AMI.sumDone)return;if(!['req','gift','defi'].every(k=>AMI.first[k]))return;AMI.sumDone=true;
+ const a=[];if(AMI.req.size)a.push(`${AMI.req.size} demande${AMI.req.size>1?'s':''}`);if(AMI.gift.size)a.push(`${AMI.gift.size} cadeau${AMI.gift.size>1?'x':''}`);if(AMI.defi.size)a.push(`${AMI.defi.size} défi${AMI.defi.size>1?'s':''}`);
+ if(a.length)toast('Tes amis t’attendent',a.join(' · '),'tip')},1500)}
+async function frCode(){
+ if(!frOK()||AMI.coding||AMI.code||!nickOf())return;AMI.coding=1;
+ try{const O=prof().opt;let c=O.frc;
+  if(c){const s=await frGet('codes/'+c);if(s.exists()&&s.data().u===UID)AMI.code=c;else if(!s.exists()){await frSet('codes/'+c,{u:UID,...frMe()});AMI.code=c}}
+  for(let i=0;i<6&&!AMI.code;i++){c=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>FRAB[b%FRAB.length]).join('');const s=await frGet('codes/'+c);if(s.exists())continue;await frSet('codes/'+c,{u:UID,...frMe()});AMI.code=c;O.frc=c;save()}
+  if(AMI.code){AMI.csig=frCsig();await frPub(true)}
+ }catch(e){}finally{AMI.coding=0}
+ frChanged();const my=$('#frMy');if(my){my.textContent=frCodeF(AMI.code)||'Création…';$('#frCopy').disabled=$('#frShare').disabled=!AMI.code}else if($('#frTop'))frTop();
+}
+async function frPub(force){
+ if(!frOK()||!AMI.code||!nickOf()||AMI.pubW)return;
+ const P=prof(),s=ssGet(),now=Date.now(),vis=document.visibilityState!=='hidden';
+ const d={...frMe(),lv:lvOf(P.xp).L,bal:lbNum(P.bal+(TRN||TOUR?0:R.bet)),best:lbNum(P.best),ach:achPts().n,ss:lbNum(s.xp),g:vis?frGame():'',on:vis,code:AMI.code,seen:now};
+ if(P.opt.tt)d.tt=String(P.opt.tt).slice(0,30);
+ const sig=JSON.stringify({...d,t:0,seen:0});if(!force&&sig===AMI.sig&&now-AMI.seenAt<3*60e3)return;
+ AMI.pubW=1;
+ try{await frSet('pub/'+UID,d);AMI.sig=sig;AMI.seenAt=now;const cs=frCsig();if(cs!==AMI.csig){await frSet('codes/'+AMI.code,{u:UID,...frMe()});AMI.csig=cs}}catch(e){}finally{AMI.pubW=0}
+}
+/* appelé à chaque retour au menu : code à créer, fiche à jour, accueil */
+function frTouch(){if(!FRCAN)return;frHub();if(!frOK())return;if(!AMI.code)frCode();else frPub(false)}
+async function frLoad(id){
+ try{const s=await frGet('pub/'+id),f=AMI.fr.get(id);if(f){f.p=s.exists()?s.data():(f.p||null);f.gone=false}}
+ catch(e){
+  /* refusé : l'ami a peut-être rompu. On vérifie que sa ligne a bien disparu avant d'effacer la nôtre
+     (juste après une acceptation, le serveur peut ne pas encore avoir tout enregistré) */
+  const f=AMI.fr.get(id);if(!f||!e||e.code!=='permission-denied')return;
+  try{const r=await frGet(`users/${id}/friends/${UID}`);if(!r.exists()){f.gone=true;frDel(`users/${UID}/friends/${id}`).catch(()=>{})}}catch(_){}
+ }
+}
+async function frPubs(force){if(!frOK())return;const now=Date.now();if(!force&&now-AMI.pubAt<60e3)return;AMI.pubAt=now;await Promise.all([...AMI.fr.keys()].map(frLoad));frChanged()}
+/* demandes envoyées refusées ou annulées : on les retire */
+async function frSentCheck(){if(!frOK()||Date.now()-AMI.sentAt<60e3)return;AMI.sentAt=Date.now();
+ for(const id of [...AMI.sent.keys()]){if(AMI.fr.has(id)){frDel(`users/${UID}/sent/${id}`).catch(()=>{});continue}try{const s=await frGet(`users/${id}/req/${UID}`);if(!s.exists())await frDel(`users/${UID}/sent/${id}`)}catch(e){}}}
+function frChanged(){frHub();const b=$('#frDyn');if(b)frDyn()}
+
+/* ---------- accueil : la ligne Amis ---------- */
+function frHub(){
+ const b=$('#hFr');if(!b)return;b.hidden=!FRCAN;if(!FRCAN)return;
+ const n=AMI.req.size+AMI.gift.size+AMI.defi.size,live=[...AMI.fr.values()].filter(f=>frLive(f.p)).length;
+ b.classList.toggle('hshop',!n);
+ $('#hFrB').textContent=n?String(n):'Voir';
+ const a=[];if(AMI.req.size)a.push(`${AMI.req.size} demande${AMI.req.size>1?'s':''}`);if(AMI.gift.size)a.push(`${AMI.gift.size} cadeau${AMI.gift.size>1?'x':''}`);if(AMI.defi.size)a.push(`${AMI.defi.size} défi${AMI.defi.size>1?'s':''}`);
+ $('#hFrS').textContent=!frOK()?'Ajoute tes potes avec ton code ami':!nickOf()?'Choisis un pseudo pour ajouter tes potes':a.length?a.join(' · '):AMI.fr.size?`${AMI.fr.size} ami${AMI.fr.size>1?'s':''}${live?` · ${live} en ligne`:''}`:'Ajoute tes potes avec ton code ami';
+}
+
+/* ---------- la fiche Amis ---------- */
+function openFriends(code){
+ openSheet('Amis','<div id="frTop"></div><div id="frDyn"></div>');
+ frTop(code);frDyn();
+ if(!frOK()){fbInit();return}
+ frCode();frPubs(false);frSentCheck();
+}
+function frTop(code){
+ const box=$('#frTop');if(!box)return;
+ if(!frOK()){box.innerHTML=`<p class="q">${DB&&!FBX?'Les amis ne marchent pas dans cette version du jeu.':'Connexion au serveur… Si ça dure, vérifie ta connexion Internet.'}</p><div class="stack-btns"><button class="btn" id="frRetry">Réessayer</button></div>`;
+  $('#frRetry').onclick=()=>{fbInit().then(()=>{if($('#frTop'))openFriends(code)})};return}
+ if(!nickOf()){box.innerHTML=`<p class="q">Choisis d’abord ton pseudo : c’est le nom que verront tes amis.</p><div class="stack-btns"><button class="btn pri" id="frNick">Choisir mon pseudo</button></div>`;$('#frNick').onclick=()=>openPro();return}
+ box.innerHTML=`<h3 class="osec" style="margin-top:0">Ton code ami</h3><div class="frcode" id="frMy">${AMI.code?esc(frCodeF(AMI.code)):'Création…'}</div>
+ <div class="frduo"><button class="btn" id="frCopy"${AMI.code?'':' disabled'}>Copier</button><button class="btn" id="frShare"${AMI.code?'':' disabled'}>Inviter un pote</button></div>
+ <h3 class="osec">Ajouter un ami</h3><p class="osub">Entre le code ami de ton pote.</p>
+ <div class="frduo"><input id="frIn" class="pin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH" aria-label="Code ami de ton pote"><button class="btn pri" id="frAdd">Ajouter</button></div><div id="frPv"></div>`;
+ const txt=()=>`Ajoute-moi sur Fortune Foundry ! Mon code ami : ${frCodeF(AMI.code)}\n${FRURL}?ami=${AMI.code}`;
+ const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok,'Colle-le dans un message à ton pote','ok')}catch(e){toast('Copie impossible','Appuie longuement sur le code pour le copier','tip')}};
+ $('#frCopy').onclick=()=>copy(frCodeF(AMI.code),'Code copié');
+ $('#frShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Fortune Foundry',text:txt()});return}}catch(e){if(e&&e.name==='AbortError')return}copy(txt(),'Invitation copiée')};
+ const inp=$('#frIn');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();frFind()}};$('#frAdd').onclick=()=>frFind();
+ if(code){inp.value=frCodeF(code);frFind()}
+}
+function frPvMsg(t){const pv=$('#frPv');if(!pv)return;pv.innerHTML='';const p=document.createElement('p');p.className='osub';p.textContent=t;pv.appendChild(p)}
+async function frFind(){
+ const c=frNorm($('#frIn')&&$('#frIn').value);
+ if(/^(FF|R21)/.test(c)&&c.length>8){frPvMsg('Ça, c’est un code de défi : colle-le dans Défi entre amis.');return}
+ if(c.length!==8){frPvMsg('Un code ami a 8 caractères, comme ABCD-EFGH.');return}
+ if(c===AMI.code){frPvMsg('C’est ton propre code : envoie-le à tes potes pour qu’ils t’ajoutent.');return}
+ frPvMsg('Recherche…');let s;
+ try{s=await frGet('codes/'+c)}catch(e){frPvMsg('Le serveur ne répond pas. Vérifie ta connexion et réessaie.');return}
+ if(!s.exists()){frPvMsg('Aucun joueur avec ce code. Vérifie les lettres et les chiffres.');return}
+ const d=s.data(),u=d.u,card=frCard(d),pv=$('#frPv');if(!pv)return;
+ if(u===UID){frPvMsg('C’est ton propre code.');return}
+ /* demande envoyée mais refusée ou effacée entre-temps : on peut redemander */
+ if(AMI.sent.has(u)&&!AMI.fr.has(u)){try{const r=await frGet(`users/${u}/req/${UID}`);if(!r.exists()){await frDel(`users/${UID}/sent/${u}`);AMI.sent.delete(u)}}catch(e){}}
+ const st=AMI.fr.has(u)?'Déjà dans tes amis':AMI.sent.has(u)?'Demande envoyée, en attente':AMI.req.has(u)?'Te demande déjà en ami':'';
+ pv.innerHTML=`<div class="hli frli">${frAva(card)}<span><b>${esc(card.nm)}</b><small>${esc(st||'Code '+frCodeF(c))}</small></span>${AMI.fr.has(u)||AMI.sent.has(u)?'':`<span class="frbt"><button class="btn pri" id="frSend">${AMI.req.has(u)?'Accepter':'Ajouter'}</button></span>`}</div>`;
+ const b=$('#frSend');if(b)b.onclick=async()=>{b.disabled=true;await frAsk(u,card);if($('#frIn'))$('#frIn').value='';const p=$('#frPv');if(p)p.innerHTML=''};
+}
+async function frAsk(u,card){
+ if(AMI.req.has(u))return frAccept(u);
+ if(AMI.fr.size>=FRMAX){toast('Liste d’amis pleine',`${FRMAX} amis au maximum`,'no');return}
+ if(AMI.sent.size>=FRSMAX){toast('Trop de demandes en attente','Annule-en une ou attends qu’on te réponde','no');return}
+ try{await frSet(`users/${u}/req/${UID}`,frMe());await frSet(`users/${UID}/sent/${u}`,frCard(card));SFX.chip();toast('Demande envoyée',`${card.nm} doit l’accepter`,'ok')}
+ catch(e){toast('Demande impossible',e&&e.code==='permission-denied'?'Vous êtes peut-être déjà amis':'Vérifie ta connexion et réessaie','no')}
+}
+async function frAccept(u){
+ if(AMI.fr.size>=FRMAX){toast('Liste d’amis pleine',`${FRMAX} amis au maximum`,'no');return}
+ const r=AMI.req.get(u),t=Date.now();
+ try{await frBatch([['set',`users/${UID}/friends/${u}`,{t}],['set',`users/${u}/friends/${UID}`,{t}],['del',`users/${UID}/req/${u}`]]);
+  if(AMI.sent.has(u))frDel(`users/${UID}/sent/${u}`).catch(()=>{});
+  SFX.coins&&SFX.coins(1);toast('Nouvel ami',`${r?r.nm:'Ton pote'} est dans ta liste`,'ok');frLoad(u).then(frChanged)}
+ catch(e){toast('Impossible d’accepter','Vérifie ta connexion et réessaie','no')}
+}
+async function frRefuse(u){try{await frDel(`users/${UID}/req/${u}`)}catch(e){toast('Impossible pour l’instant','Vérifie ta connexion','no')}}
+async function frCancel(u){try{await frDel(`users/${u}/req/${UID}`);await frDel(`users/${UID}/sent/${u}`)}catch(e){toast('Impossible pour l’instant','Vérifie ta connexion','no')}}
+async function frRemove(u){try{await frBatch([['del',`users/${UID}/friends/${u}`],['del',`users/${u}/friends/${UID}`]]);return true}catch(e){toast('Impossible pour l’instant','Vérifie ta connexion','no');return false}}
+/* la partie qui bouge (demandes, amis, cadeaux, défis) : redessinée à chaque changement */
+function frDyn(){
+ const box=$('#frDyn');if(!box)return;
+ if(!frOK()||!nickOf()){box.innerHTML='';return}
+ const sec=(t,html)=>`<h3 class="osec">${t}</h3>${html}`,me=prof();let h='';
+ if(AMI.err==='perm')h+=`<p class="osub">Le serveur refuse l’accès aux amis : les règles Firestore ne sont pas à jour.</p>`;
+ const df=[...AMI.defi.values()].sort((a,b)=>b.t-a.t);
+ if(df.length)h+=sec('Défis',`<div class="hl">${df.map(x=>x.k==='n'?`<div class="hli au frli"><span><b>${esc(x.nm)} te défie</b><small>${fmt(x.sc)} coins à battre · ${CHN} mains de blackjack</small></span><span class="frbt"><button class="btn pri" data-a="dplay" data-id="${esc(x.id)}">Relever</button><button class="btn" data-a="ddel" data-id="${esc(x.id)}" aria-label="Ignorer">×</button></span></div>`
+  :`<div class="hli frli"><span><b>${esc(x.nm)} a relevé ton défi</b><small>${fmt(x.sc)} contre tes ${fmt(x.mine)} · ${x.sc>x.mine?esc(x.nm)+' gagne':x.sc<x.mine?'tu gagnes':'égalité'}</small></span><span class="frbt"><button class="btn" data-a="ddel" data-id="${esc(x.id)}">OK</button></span></div>`).join('')}</div>`);
+ if(AMI.gift.size){const gs=[...AMI.gift.values()],k=me.opt.frgt&&me.opt.frgt.d===today()?me.opt.frgt.n:0,left=Math.max(0,FRGDAY-k),nms=[...new Set(gs.map(g=>g.nm))].slice(0,3).join(', ');
+  h+=sec('Cadeaux',`<div class="hli au frli"><span><b>${gs.length} cadeau${gs.length>1?'x':''} de ${esc(nms)}</b><small>${left?`${FRGIFT} coins chacun · encore ${left} à récupérer aujourd’hui`:`Limite de ${FRGDAY} par jour atteinte · reviens demain`}</small></span><span class="frbt"><button class="btn pri" data-a="gtake"${left?'':' disabled'}>Récupérer</button></span></div>`)}
+ const rq=[...AMI.req.values()].filter(x=>!AMI.fr.has(x.id)).sort((a,b)=>b.t-a.t);
+ if(rq.length)h+=sec(`Demandes reçues · ${rq.length}`,`<div class="hl">${rq.map(x=>`<div class="hli frli">${frAva(x)}<span><b>${esc(x.nm)}</b><small>veut devenir ton ami</small></span><span class="frbt"><button class="btn pri" data-a="acc" data-id="${esc(x.id)}">Accepter</button><button class="btn" data-a="ref" data-id="${esc(x.id)}" aria-label="Refuser">×</button></span></div>`).join('')}</div>`);
+ const fs=[...AMI.fr.values()].filter(f=>!f.gone).sort((a,b)=>(frLive(b.p)-frLive(a.p))||((+(b.p&&b.p.seen)||0)-(+(a.p&&a.p.seen)||0)));
+ h+=sec(`Mes amis · ${fs.length}`,fs.length?`<div class="hl">${fs.map(f=>{const p=f.p||{};return`<button class="hli frli" data-a="see" data-id="${esc(f.id)}">${frAva(p,frLive(f.p)?'live':'')}<span><b>${esc(p.nm||'Chargement…')}</b><small class="${frLive(f.p)?'fron':''}">${esc(frSeen(f.p)||'…')}</small></span><span class="frlv">Niv. ${fmt(p.lv||1)}</span><i>›</i></button>`}).join('')}</div>`
+  :`<p class="osub">Pas encore d’amis. Envoie ton code à tes potes, ou entre le leur juste au-dessus.</p>`);
+ if(fs.length){const rows=[{id:UID,nm:nickOf(),bal:me.bal+(TRN||TOUR?0:R.bet)},...fs.filter(f=>f.p).map(f=>({id:f.id,nm:f.p.nm,bal:+f.p.bal||0}))].sort((a,b)=>b.bal-a.bal);
+  h+=sec('Classement entre amis',`<div class="lbl">${rows.map((r,k)=>`<div class="lbr${r.id===UID?' me':''}${k<3?' top':''}"><span class="lbn">${k+1}</span><span class="lbname">${esc(r.nm)}${r.id===UID?' (toi)':''}<small>fortune</small></span><b>${fmt(r.bal)}</b></div>`).join('')}</div>`)}
+ const sn=[...AMI.sent.values()].filter(x=>!AMI.fr.has(x.id));
+ if(sn.length)h+=sec(`En attente · ${sn.length}`,`<div class="hl">${sn.map(x=>`<div class="hli frli">${frAva(x)}<span><b>${esc(x.nm)}</b><small>demande envoyée</small></span><span class="frbt"><button class="btn" data-a="cancel" data-id="${esc(x.id)}">Annuler</button></span></div>`).join('')}</div>`);
+ h+=`<p class="save">Tes amis voient ton pseudo, ton avatar, ton niveau, ta fortune et quand tu joues. Un cadeau par ami et par jour.</p>`;
+ box.innerHTML=h;
+ box.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='see'){openFriend(id);return}
+  if(a==='dplay'){const x=AMI.defi.get(id);if(x)frDefiPlay(x);return}
+  b.disabled=true;
+  if(a==='acc')await frAccept(id);else if(a==='ref')await frRefuse(id);else if(a==='cancel')await frCancel(id);
+  else if(a==='ddel'){try{await frDel(`users/${UID}/defi/${id}`)}catch(e){}}else if(a==='gtake')await frGiftTake();
+  if(b.isConnected)b.disabled=false};
+}
+
+/* ---------- fiche d'un ami ---------- */
+function openFriend(u){
+ const f=AMI.fr.get(u);if(!f){openFriends();return}
+ const p=f.p||{},nm=p.nm||'Ton ami',g=prof().opt.frgs,sent=!!(g&&g.d===today()&&g.to.includes(u));
+ shSub();
+ openSheet(nm,`<div class="prohd">${frAva(p,'big'+(frLive(p)?' live':''))}<div><b>${esc(nm)}</b>${p.tt?`<small>${esc(p.tt)}</small>`:''}<small class="${frLive(p)?'fron':''}">${esc(frSeen(p))}</small></div></div>
+ <div class="hero"><div><b>${fmt(p.lv||1)}</b><small>Niveau</small></div><div><b>${fmt(p.bal||0)}</b><small>Fortune</small></div><div><b>${fmt(p.ach||0)}</b><small>Succès</small></div></div>
+ <div class="grid"><div><span>Record</span><b>${fmt(p.best||0)}</b></div><div><span>XP saison</span><b>${fmt(p.ss||0)}</b></div><div><span>Amis depuis</span><b>${f.t?new Date(f.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'—'}</b></div><div><span>Code</span><b>${esc(frCodeF(p.code||''))}</b></div></div>
+ <div class="stack-btns"><button class="btn pri" id="frGift"${sent?' disabled':''}>${sent?'Cadeau envoyé · reviens demain':`Envoyer un cadeau · ${FRGIFT} coins`}</button><button class="btn" id="frDef">Défier au blackjack</button><button class="btn danger" id="frRm">Retirer de mes amis</button></div>`);
+ $('#frGift').onclick=async()=>{const b=$('#frGift');b.disabled=true;const ok=await frGiftSend(u);if(b.isConnected){b.disabled=ok;if(ok)b.textContent='Cadeau envoyé · reviens demain'}};
+ $('#frDef').onclick=()=>frDefi(u);
+ $('#frRm').onclick=()=>{openSheet('Retirer cet ami ?',`<p class="q" style="margin-bottom:14px">${esc(nm)} ne sera plus dans ta liste, et toi plus dans la sienne. Vous pourrez vous rajouter avec vos codes.</p><div class="stack-btns"><button class="btn" id="frKeep">Garder</button><button class="btn danger" id="frGo">Retirer</button></div>`);
+  $('#frKeep').onclick=()=>openFriend(u);$('#frGo').onclick=async()=>{const b=$('#frGo');b.disabled=true;if(await frRemove(u)){toast('Ami retiré',nm,'tip');openFriends()}else if(b.isConnected)b.disabled=false}};
+}
+async function frGiftSend(u){
+ const d=today(),O=prof().opt,g=O.frgs&&O.frgs.d===d?O.frgs:(O.frgs={d,to:[]}),nm=frName(u);
+ if(g.to.includes(u)){toast('Déjà envoyé','Un cadeau par ami et par jour','tip');return true}
+ try{await frSet(`users/${u}/gift/${UID}_${d}`,{f:UID,d,a:FRGIFT,nm:frMe().nm,t:Date.now()});g.to.push(u);save();SFX.chip();toast('Cadeau envoyé',`${nm} reçoit ${FRGIFT} coins`,'ok');return true}
+ catch(e){if(e&&e.code==='permission-denied'){g.to.push(u);save();toast('Déjà envoyé','Un cadeau par ami et par jour','tip');return true}toast('Envoi impossible','Vérifie ta connexion et réessaie','no');return false}
+}
+async function frGiftTake(){
+ const d=today(),O=prof().opt,k=O.frgt&&O.frgt.d===d?O.frgt:(O.frgt={d,n:0});let got=0,n=0;
+ for(const g of [...AMI.gift.values()].sort((a,b)=>a.t-b.t)){if(k.n>=FRGDAY)break;try{await frDel(`users/${UID}/gift/${g.id}`)}catch(e){continue}k.n++;n++;const P=prof(),c=bk(Math.min(100,Math.max(1,g.a|0)));P.bal+=c;P.best=Math.max(P.best,P.bal);got+=c}
+ if(!n){toast('Rien à récupérer','Vérifie ta connexion et réessaie','tip');return}
+ if(!TRN&&!TOUR){showBal();progress()}save();updMenu();SFX.coins&&SFX.coins(2);toast('Cadeaux récupérés',`+${fmt(got)} coins`,'ach');
+}
+/* ---------- défis de blackjack entre amis (mêmes cartes, voir Défi entre amis) ---------- */
+function frDefi(u){
+ if(busy||R.phase!=='bet'){toast('Termine la main en cours','','tip');return}
+ const nm=frName(u);closeSheet(true);enterChal(rnd(2147483646)+1,null);if(!TOUR||!R.tn||!R.tn.ch)return;R.tn.ch.to=u;
+ hideMenu();setTimeout(()=>banner(`Défi pour ${nm} · ${CHN} mains`,1700),D(350))}
+function frDefiPlay(x){
+ if(busy||R.phase!=='bet'){toast('Termine la main en cours','','tip');return}
+ frDel(`users/${UID}/defi/${x.id}`).catch(()=>{});closeSheet(true);
+ enterChal(x.seed|0,{score:x.sc|0,nk:x.nm,fu:x.f});if(!TOUR)return;hideMenu();setTimeout(()=>banner(`Défi de ${x.nm} · ${fmt(x.sc)} à battre`,1700),D(350))}
+async function frDefiSend(u,seed,sc,k,mine){try{await frSet(`users/${u}/defi/${UID}_${seed}_${k}`,{f:UID,nm:frMe().nm,k,seed,sc:lbNum(sc),mine:lbNum(mine),t:Date.now()});return true}catch(e){return false}}
+/* fin d'un défi : envoi automatique à l'ami concerné, sinon on propose d'envoyer à un ami */
+async function frChalEnd(ch,score){
+ if(!frOK()||!nickOf()||!ch)return;const box=$('#shB');
+ const note=t=>{const at=box&&box.querySelector('.chc');if(!at)return;const p=document.createElement('p');p.className='osub fron';p.style.textAlign='center';p.textContent=t;at.after(p)};
+ if(ch.ref&&ch.ref.fu&&AMI.fr.has(ch.ref.fu)){if(await frDefiSend(ch.ref.fu,ch.seed,score,'r',ch.ref.score)){toast('Score envoyé',`${frName(ch.ref.fu)} verra ton résultat`,'ok');note(`Ton score est parti chez ${frName(ch.ref.fu)}.`)}return}
+ if(ch.to&&AMI.fr.has(ch.to)){if(await frDefiSend(ch.to,ch.seed,score,'n',0)){toast('Défi envoyé',`${frName(ch.to)} doit battre ${fmt(score)} coins`,'ok');note(`Défi envoyé à ${frName(ch.to)}. Il apparaît dans ses Amis.`)}return}
+ if(ch.ref||!box)return;
+ const fs=[...AMI.fr.values()].filter(f=>f.p&&!f.gone);if(!fs.length)return;
+ const w=document.createElement('div');w.innerHTML=`<h3 class="osec">Envoyer à un ami</h3><p class="osub">Le défi arrivera dans ses Amis, avec ton score à battre.</p><div class="frpick">${fs.map(f=>`<button class="btn" data-id="${esc(f.id)}">${frAva(f.p,'sm')}<span>${esc(f.p.nm)}</span></button>`).join('')}</div>`;
+ const at=box.querySelector('.chc');if(at)at.after(w);else box.appendChild(w);
+ w.onclick=async e=>{const b=e.target.closest('[data-id]');if(!b||b.disabled)return;b.disabled=true;const ok=await frDefiSend(b.dataset.id,ch.seed,score,'n',0);
+  if(ok){b.classList.add('done');b.querySelector('span').textContent='Envoyé';toast('Défi envoyé',`${frName(b.dataset.id)} doit battre ${fmt(score)} coins`,'ok')}else{b.disabled=false;toast('Envoi impossible','Déjà envoyé, ou pas de connexion','no')}};
+}
+/* tout effacer (Options › Effacer ma partie) : on retire aussi ses traces chez les autres */
+async function frWipe(){if(!frOK())return;const o=[];
+ AMI.fr.forEach((_,id)=>o.push(['del',`users/${UID}/friends/${id}`],['del',`users/${id}/friends/${UID}`]));
+ AMI.sent.forEach((_,id)=>o.push(['del',`users/${id}/req/${UID}`],['del',`users/${UID}/sent/${id}`]));
+ AMI.req.forEach((_,id)=>o.push(['del',`users/${UID}/req/${id}`]));AMI.gift.forEach((_,id)=>o.push(['del',`users/${UID}/gift/${id}`]));AMI.defi.forEach((_,id)=>o.push(['del',`users/${UID}/defi/${id}`]));
+ o.push(['del','pub/'+UID]);if(AMI.code)o.push(['del','codes/'+AMI.code]);await frBatch(o)}
+addEventListener('online',()=>{if(FRCAN&&!FBX)fbInit()});
+
 /* ---------------- Bouton retour du téléphone (appli Android et version installée depuis le navigateur) ----------------
    Ferme d'abord ce qui est ouvert : écran de gros gain, tutoriel, fiche (en revenant à la fiche d'avant),
    discussion, jeu, table. À l'accueil : remonte en haut de la liste, puis « Appuie encore pour quitter ».
    Seul un 2e appui dans les 3 secondes quitte (l'appli passe en arrière-plan, la partie reste sauvegardée).
    appBack() renvoie 0 (géré), 1 (avertissement affiché) ou 2 (on peut quitter). */
-SHF={openAch,openAvis,openBJ,openCar,openCav,openChal,openDc,openExport,openHist,openImport,openLegal,openLvl,openMe,openModes,openNews,openOpt,openPay,openPro,openRank,openRew,openRules,openSeason,openShop,openStats,openStrat,openSurv,openTourLobby};
+SHF={openFriends,openAch,openAvis,openBJ,openCar,openCav,openChal,openDc,openExport,openHist,openImport,openLegal,openLvl,openMe,openModes,openNews,openOpt,openPay,openPro,openRank,openRew,openRules,openSeason,openShop,openStats,openStrat,openSurv,openTourLobby};
 let backAt=0;
 function appBack(){
  const bw=document.querySelector('.bigwin.on');if(bw){if(bw.onclick)bw.onclick();return 0}

@@ -1,8 +1,21 @@
 rules_version = '2';
-// Règles Firestore de Fortune Foundry : le classement en ligne.
-// Chacun lit le classement ; chacun n'écrit que sa propre ligne, avec des valeurs propres.
+// Règles Firestore de Fortune Foundry : classement en ligne et amis.
+// Chacun n'écrit que ce qui le concerne, avec des valeurs propres ; tout le reste est fermé.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    // u a ajouté le joueur connecté dans sa liste d'amis
+    function friendOf(u) { return exists(/databases/$(database)/documents/users/$(u)/friends/$(request.auth.uid)); }
+    function str(v, n) { return v is string && v.size() <= n; }
+    function optStr(d, k, n) { return !(k in d) || str(d[k], n); }
+    function optMap(d, k) { return !(k in d) || (d[k] is map && d[k].size() <= 16); }
+    // carte d'un joueur : pseudo, avatar (et avatar perso), cadre
+    function card(d) {
+      return str(d.nm, 16) && d.nm.size() > 0 && d.av is int && d.t is int
+        && optMap(d, 'cv') && optStr(d, 'fr', 8);
+    }
+
     match /lb/{uid} {
       allow read: if true;
       allow delete: if request.auth != null && request.auth.uid == uid;
@@ -13,6 +26,78 @@ service cloud.firestore {
         && request.resource.data.ser is int && request.resource.data.ser <= 10000
         && request.resource.data.t is int;
     }
+
+    // ---------- amis ----------
+    // Fiche publique d'un joueur : visible par lui-même et par ses amis seulement.
+    match /pub/{uid} {
+      allow read: if signed() && (me() == uid || friendOf(uid));
+      allow delete: if signed() && me() == uid;
+      allow create, update: if signed() && me() == uid
+        && request.resource.data.keys().hasOnly(['nm','av','cv','fr','tt','lv','bal','best','ach','ss','seen','on','g','code','t'])
+        && card(request.resource.data) && optStr(request.resource.data, 'tt', 30) && optStr(request.resource.data, 'g', 8)
+        && str(request.resource.data.code, 8)
+        && request.resource.data.lv is int && request.resource.data.bal is int && request.resource.data.best is int
+        && request.resource.data.ach is int && request.resource.data.ss is int && request.resource.data.seen is int
+        && (!('on' in request.resource.data) || request.resource.data.on is bool);
+    }
+    // Code ami -> joueur. On lit un code qu'on connaît, on ne peut pas lister les codes.
+    match /codes/{code} {
+      allow get: if signed();
+      allow list: if false;
+      allow create: if signed() && code.matches('[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}')
+        && request.resource.data.keys().hasOnly(['u','nm','av','cv','fr','t'])
+        && request.resource.data.u == me() && card(request.resource.data);
+      allow update: if signed() && resource.data.u == me()
+        && request.resource.data.keys().hasOnly(['u','nm','av','cv','fr','t'])
+        && request.resource.data.u == me() && card(request.resource.data);
+      allow delete: if signed() && resource.data.u == me();
+    }
+    match /users/{uid} {
+      // demande d'ami reçue par uid, envoyée par from
+      match /req/{from} {
+        allow read, delete: if signed() && (me() == uid || me() == from);
+        allow create, update: if signed() && me() == from && from != uid
+          && !exists(/databases/$(database)/documents/users/$(uid)/friends/$(from))
+          && request.resource.data.keys().hasOnly(['nm','av','cv','fr','t']) && card(request.resource.data);
+      }
+      // demandes envoyées (pour les suivre et les annuler)
+      match /sent/{to} {
+        allow read, delete: if signed() && me() == uid;
+        allow create, update: if signed() && me() == uid
+          && request.resource.data.keys().hasOnly(['nm','av','cv','fr','t']) && card(request.resource.data);
+      }
+      // amitié : chacun a sa ligne chez l'autre. Une ligne ne se crée que si l'un des deux a fait une demande
+      // à l'autre (celui qui accepte écrit les deux lignes d'un coup). Chacun des deux peut rompre.
+      match /friends/{fid} {
+        allow read: if signed() && (me() == uid || me() == fid);
+        allow create: if signed() && uid != fid
+          && ((me() == uid && exists(/databases/$(database)/documents/users/$(uid)/req/$(fid)))
+            || (me() == fid && exists(/databases/$(database)/documents/users/$(fid)/req/$(uid))))
+          && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t is int;
+        allow delete: if signed() && (me() == uid || me() == fid);
+      }
+      // cadeau d'un ami : un par ami et par jour (l'identifiant contient l'expéditeur et la date)
+      match /gift/{gid} {
+        allow read, delete: if signed() && me() == uid;
+        allow create: if signed() && me() != uid && friendOf(uid)
+          && request.resource.data.keys().hasOnly(['f','d','a','nm','t'])
+          && request.resource.data.f == me() && str(request.resource.data.d, 10)
+          && gid == me() + '_' + request.resource.data.d
+          && request.resource.data.a is int && request.resource.data.a >= 1 && request.resource.data.a <= 100
+          && str(request.resource.data.nm, 16) && request.resource.data.t is int;
+      }
+      // défi de blackjack envoyé par un ami (k = 'n' nouveau défi, 'r' score renvoyé)
+      match /defi/{did} {
+        allow read, delete: if signed() && me() == uid;
+        allow create: if signed() && me() != uid && friendOf(uid)
+          && request.resource.data.keys().hasOnly(['f','nm','k','seed','sc','mine','t'])
+          && request.resource.data.f == me() && did.matches(me() + '_[0-9]+_[nr]')
+          && request.resource.data.k in ['n', 'r'] && request.resource.data.seed is int
+          && request.resource.data.sc is int && request.resource.data.mine is int
+          && str(request.resource.data.nm, 16) && request.resource.data.t is int;
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
