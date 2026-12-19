@@ -1456,7 +1456,7 @@ const NET={ok:false,live:false,id:null,R:null,peers:[],fns:new Set(),
    Tant qu'un écran multijoueur est ouvert, chacun écrit sa fiche net/{uid} = {nm, t, s} (s : ses états en JSON),
    au moins toutes les 15 s, et écoute les fiches de ses amis (les règles Firestore ne laissent lire que celles-là).
    Une fiche qui n'a pas bougé depuis 45 s est celle d'un joueur parti. En quittant ces écrans, on vide sa fiche. */
-NET.fb={on:false,my:{},L:new Map(),P:new Map(),want:false,lastW:0,wT:0,sent:'',busy:0,again:0};
+NET.fb={on:false,my:{},L:new Map(),P:new Map(),got:new Set(),want:false,lastW:0,wT:0,sent:'',busy:0,again:0};
 NET.wanted=()=>!!(MT.on||MT.jn||(MT.lob&&document.getElementById('mtLob'))||(typeof MG!=='undefined'&&MG.k==='q4'&&Q4M.mode==='pote'));
 NET.fbStart=()=>{if(NET.R||NET.fb.on||!FBX||!UID)return;NET.fb.on=true;NET.ok=true;NET.id=UID;NET.live=true;setInterval(NET.fbTick,2000);NET.fbTick();NET.fire()};
 NET.fbSet=(k,v)=>{const m=NET.fb.my;if(v==null)delete m[k];else m[k]=v;NET.fbWrite()};
@@ -1475,13 +1475,14 @@ NET.fbListen=()=>{
  F.L.forEach((u,id)=>{if(!ids.has(id)){if(typeof u==='function')try{u()}catch(e){}F.L.delete(id);F.P.delete(id)}});
  ids.forEach(id=>{const u=F.L.get(id);if(typeof u==='function'||(u&&now-u.err<60000))return;
   try{F.L.set(id,FBX.F.onSnapshot(FBX.F.doc(FBX.db,'net/'+id),sn=>{
-   const d=sn.exists()?sn.data():null,old=F.P.get(id),t=d?+d.t||0:0,n=Date.now();
+   const d=sn.exists()?sn.data():null,old=F.P.get(id),t=d?+d.t||0:0,n=Date.now();F.got.add(id);
    if(!d){if(old){F.P.delete(id);NET.fire()}return}
    let st={};try{st=JSON.parse(d.s||'{}')||{}}catch(e){}
    F.P.set(id,{id,nm:d.nm,t,st,recv:old?n:Math.min(n,t)});NET.fire();
   },()=>{F.P.delete(id);F.L.set(id,{err:Date.now()});NET.fire()}))}catch(e){F.L.set(id,{err:now})}});
 };
-NET.fbUnlisten=()=>{const F=NET.fb;F.L.forEach(u=>{if(typeof u==='function')try{u()}catch(e){}});F.L.clear();if(F.P.size){F.P.clear();NET.fire()}};
+NET.fbReady=()=>{const F=NET.fb;for(const[id,u]of F.L)if(typeof u==='function'&&!F.got.has(id))return false;return true};
+NET.fbUnlisten=()=>{const F=NET.fb;F.got.clear();F.L.forEach(u=>{if(typeof u==='function')try{u()}catch(e){}});F.L.clear();if(F.P.size){F.P.clear();NET.fire()}};
 NET.fbTick=()=>{
  const F=NET.fb;if(!F.on)return;const w=NET.wanted();
  if(w!==F.want){F.want=w;if(w){NET.fbListen();NET.fbFlush()}else{clearTimeout(F.wT);NET.fbUnlisten();if(F.sent&&F.sent!=='{}')NET.fbFlush()}NET.fire();return}
@@ -1504,7 +1505,7 @@ NET.fbTick=()=>{
    pas d'assurance ni de paris annexes. 30 s pour jouer, sinon tu restes. */
 const MTV=1,MTN=4,MTTURN=30000,MTWAIT=20000,MTSEATS=[1,2,0,3];
 const MT={on:false,host:false,hid:null,ps:[],rd:0,pl:false,sd:0,bt:{},aa:{},sk:{},a:[],ok:false,b:0,okAt:0,deck:null,ci:0,cons:{},
- turnAt:0,tmr:0,tick:0,lob:false,jn:null,jnAt:0,hostSeen:0,closing:'',last:0,nLoc:0,lsig:'',hn:''};
+ turnAt:0,tmr:0,tick:0,lob:false,qk:false,t0:0,jn:null,jnAt:0,hostSeen:0,closing:'',last:0,nLoc:0,lsig:'',hn:''};
 const mtNm=st=>String(st&&st.n||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g,'').replace(/\s+/g,' ').trim().slice(0,16)||'Joueur';
 const mtA=a=>a==='H'||a==='S'||a==='D'||a==='P'?a:'S';
 const mtMe=()=>{let c={nm:'Joueur',av:0};try{c=frMe()}catch(e){}delete c.t;return c};
@@ -1519,36 +1520,59 @@ function mtDeck(sd){const r=mb32(sd),d=[];for(let k=0;k<6;k++)for(let s=0;s<4;s+
 function mtPub(){
  if(!NET.ok)return;if(!MT.on&&!MT.jn){NET.set('bj',null);return}
  const o={v:MTV,n:lbNm(nickOf())||'Joueur',c:mtMe(),rd:MT.rd,ok:MT.ok,b:MT.b,a:MT.a.slice(0,30)};
- NET.set('bj',MT.host?{...o,r:'h',ps:MT.ps,pl:MT.pl?1:0,sd:MT.sd,bt:MT.bt,aa:MT.aa,sk:MT.sk,rdy:MT.rdy||[],w:MT.okAt?MT.okAt+MTWAIT:0}:{...o,r:'g',h:MT.hid||MT.jn});
+ NET.set('bj',MT.host?{...o,r:'h',ps:MT.ps,pl:MT.pl?1:0,sd:MT.sd,bt:MT.bt,aa:MT.aa,sk:MT.sk,rdy:MT.rdy||[],t0:MT.t0||0,w:MT.okAt?MT.okAt+MTWAIT:0}:{...o,r:'g',h:MT.hid||MT.jn});
 }
 /* ---------- écran d'accueil de la table ---------- */
-function openMT(){MT.lob=true;if(NET.fb.on)NET.fbTick();openSheet('Blackjack entre amis','<div id="mtLob"></div>');mtLob()}
+function openMT(){MT.lob=true;if(NET.fb.on)NET.fbTick();openSheet('Blackjack','<div id="mtLob"></div>');mtLob()}
 function mtLob(){
  const box=$('#mtLob');if(!box){MT.lob=false;return}
- const intro=`<p class="osub" style="margin-top:0">Jusqu’à 4 à la même table. Chacun joue sa main contre le croupier, avec ses coins à lui, et voit les cartes des autres.</p>`;
- if(MT.on){box.innerHTML=intro+`<p class="q">Tu es déjà assis à une table.</p><div class="stack-btns"><button class="btn pri" id="mtBack">Retourner à la table</button></div>`;$('#mtBack').onclick=()=>{closeSheet(true);MT.lob=false;hideMenu()};return}
- if(!NET.ok){const fbv=typeof FRCAN!=='undefined'&&FRCAN;
-  box.innerHTML=intro+(fbv?`<p class="q">Connexion au serveur… Si ça dure, vérifie ta connexion Internet.</p><div class="stack-btns"><button class="btn" id="mtRetry">Réessayer</button></div>`:`<p class="q">Le jeu à plusieurs ne marche pas dans cette version du jeu.</p>`);
-  const r=$('#mtRetry');if(r)r.onclick=()=>{fbInit().then(()=>{if($('#mtLob'))mtLob()})};return}
- if(!nickOf()){box.innerHTML=intro+`<p class="q">Choisis d’abord ton pseudo : c’est le nom que verront les autres à la table.</p><div class="stack-btns"><button class="btn pri" id="mtNick">Choisir mon pseudo</button></div>`;$('#mtNick').onclick=()=>{MT.lob=false;openPro()};return}
- const fb=!NET.R,nf=fb?[...AMI.fr.values()].filter(f=>!f.gone).length:1;
- const tabs=mtAll().filter(x=>x.st.r==='h'&&Array.isArray(x.st.ps)).sort((a,b)=>mtNm(a.st).localeCompare(mtNm(b.st)));
- const row=x=>{const st=x.st,n=st.ps.length,full=n>=MTN,me=MT.jn===x.id;
-  return`<div class="hli frli">${frAva(mtCard(st.c))}<span><b>Table de ${esc(mtNm(st))}</b><small>${n} joueur${n>1?'s':''} sur ${MTN}${st.pl?' · manche en cours':''}</small></span><span class="frbt">${me?`<button class="btn" data-mt="cancel">Annuler</button>`:`<button class="btn pri" data-mt="join" data-id="${esc(x.id)}"${full||MT.jn?' disabled':''}>${full?'Complète':'Rejoindre'}</button>`}</span></div>`};
- const wait=MT.jn?`<p class="osub">Demande envoyée, la table de ${esc(MT.hn)} va t’asseoir…</p>`:'';
- box.innerHTML=intro+`<div class="stack-btns"><button class="btn pri" id="mtOpen"${MT.jn?' disabled':''}>Ouvrir ma table</button></div>
- <h3 class="osec">Tables ouvertes${fb?' par tes amis':''}</h3>${wait}
- ${tabs.length?`<div class="hl">${tabs.map(row).join('')}</div>`:`<p class="osub">${fb&&!nf?'Ajoute d’abord tes potes dans Amis : seuls tes amis voient ta table.':`Aucune table pour l’instant. Ouvre la tienne : ${fb?'tes amis la verront ici':'les autres la verront ici'}.`}</p>`}
- ${fb&&!nf?'<div class="stack-btns"><button class="btn" id="mtFr">Ajouter des amis</button></div>':''}
- <p class="save">Sabot de 6 jeux, le croupier tire sur 17 souple, le blackjack paie 6 contre 5. Tu as 30 secondes pour jouer, sinon tu restes. Si tu quittes en pleine manche, ta mise est perdue.</p>`;
- $('#mtOpen').onclick=mtOpen;const f=$('#mtFr');if(f)f.onclick=()=>{MT.lob=false;openFriends()};
- box.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{if(b.dataset.mt==='join')mtJoin(b.dataset.id);else{MT.jn=null;mtPub();mtLob()}});
+ const fb=!NET.R,nf=fb?[...AMI.fr.values()].filter(f=>!f.gone).length:1,tabs=mtTabs();
+ const best=tabs.filter(x=>x.st.ps.length<MTN)[0];
+ const L=(k,t,sub,cls='',dis)=>`<button class="hli${cls?' '+cls:''}" data-mt="${k}"${dis?' disabled':''}><span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`;
+ const sub=MT.on?'Tu es déjà assis à une table · touche pour y retourner'
+  :MT.jn?`On t’assoit à la table de ${esc(MT.hn)}…`
+  :MT.qk?'Recherche des tables de tes amis…'
+  :!NET.ok?(typeof FRCAN!=='undefined'&&FRCAN?'Connexion au serveur…':'Pas disponible dans cette version du jeu')
+  :fb&&!nf?'Ajoute d’abord tes potes dans Amis'
+  :best?`${esc(mtNm(best.st))} a une table ouverte · touche pour t’asseoir`
+  :'Ouvre ta table, tes amis te rejoignent quand ils veulent';
+ const row=x=>{const st=x.st,n=st.ps.length,full=n>=MTN;
+  return`<div class="hli frli">${frAva(mtCard(st.c))}<span><b>Table de ${esc(mtNm(st))}</b><small>${n} joueur${n>1?'s':''} sur ${MTN}${st.pl?' · manche en cours':''}</small></span><span class="frbt"><button class="btn pri" data-mt="join" data-id="${esc(x.id)}"${full||MT.jn||MT.on?' disabled':''}>${full?'Complète':'Rejoindre'}</button></span></div>`};
+ box.innerHTML=`<p class="osub" style="margin-top:0">Approche 21 sans dépasser et bats le croupier.</p><div class="hl">
+ ${L('solo','Jouer seul','Tes vrais coins · le blackjack paie 6 contre 5','',MT.on)}
+ ${L('quick','Jouer avec mes amis',sub,'au',!!(MT.jn||MT.qk))}</div>
+ ${tabs.length>1||(tabs.length&&!best)?`<h3 class="osec">Tables de tes amis</h3><div class="hl">${tabs.map(row).join('')}</div>`:''}
+ ${fb&&!nf&&NET.ok?'<div class="stack-btns"><button class="btn" data-mt="fr">Ajouter des amis</button></div>':''}
+ <div class="stack-btns" style="margin-top:12px"><button class="btn" data-mt="modes">Autres modes : survie, tournoi, défi, entraînement</button></div>
+ <p class="save">Avec tes amis : jusqu’à 4 à la même table, chacun contre le croupier avec ses coins à lui. ${fb?'Seuls tes amis voient ta table. ':''}Sabot de 6 jeux, le croupier tire sur 17 souple. Tu as 30 secondes par coup, sinon tu restes. Si tu quittes en pleine manche, ta mise est perdue.</p>`;
+ box.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{const k=b.dataset.mt;
+  if(k==='solo'){closeSheet(true);MT.lob=false;menuAct('play')}
+  else if(k==='quick')mtQuick();
+  else if(k==='join')mtJoin(b.dataset.id);
+  else if(k==='fr'){MT.lob=false;openFriends()}
+  else if(k==='modes'){MT.lob=false;openBJ()}});
  MT.lsig=mtLsig();
 }
-const mtLsig=()=>JSON.stringify([MT.jn,NET.ok,mtAll().filter(x=>x.st.r==='h').map(x=>[x.id,mtNm(x.st),(x.st.ps||[]).length,x.st.pl])]);
+/* tables ouvertes par les autres, les plus remplies d'abord */
+const mtTabs=()=>mtAll().filter(x=>x.st.r==='h'&&Array.isArray(x.st.ps)&&!x.st.ps.some(p=>p.id===NET.id)).sort((a,b)=>(b.st.ps.length-a.st.ps.length)||((a.st.t0||0)-(b.st.t0||0)));
+/* « Jouer avec mes amis » : rejoint la table d'un ami s'il y en a une, sinon ouvre la tienne */
+async function mtQuick(){
+ if(MT.on){closeSheet(true);MT.lob=false;hideMenu();return}
+ if(MT.jn||MT.qk)return;
+ if(!NET.ok){if(typeof FRCAN!=='undefined'&&FRCAN&&!FBX)fbInit().then(()=>{if($('#mtLob'))mtLob()});toast('Connexion au serveur…','Réessaie dans un instant','tip');return}
+ if(!nickOf()){toast('Choisis d’abord ton pseudo','C’est le nom que verront tes amis','tip');MT.lob=false;openPro();return}
+ if(!NET.R&&![...AMI.fr.values()].some(f=>!f.gone)){toast('Ajoute d’abord tes potes','Seuls tes amis peuvent s’asseoir à ta table','tip');MT.lob=false;openFriends();return}
+ if(!mtOk())return;
+ MT.qk=true;mtLob();if(NET.fb.on)NET.fbTick();await wait(350);
+ for(const t0=Date.now();Date.now()-t0<3000;){if(NET.R||(NET.fb.on&&NET.fbReady()))break;await wait(200)}
+ MT.qk=false;
+ const t=mtTabs().filter(x=>x.st.ps.length<MTN)[0];
+ if(t)mtJoin(t.id);else mtOpen();
+}
+const mtLsig=()=>JSON.stringify([MT.jn,MT.qk,MT.on,NET.ok,mtTabs().map(x=>[x.id,mtNm(x.st),(x.st.ps||[]).length,x.st.pl])]);
 function mtOk(){if(busy||R.phase!=='bet'){toast('Termine la main en cours','Tu pourras t’asseoir juste après','tip');return false}if(!nickOf()){toast('Choisis un pseudo','C’est le nom que verront les autres','tip');return false}return true}
 function mtOpen(){if(MT.on||!mtOk())return;
- MT.host=true;MT.hid=NET.id;MT.ps=[{id:NET.id,n:lbNm(nickOf())||'Joueur',c:mtMe(),s:MTSEATS[0]}];MT.rd=0;MT.pl=false;MT.sd=0;MT.bt={};MT.aa={};MT.sk={};mtEnter()}
+ MT.host=true;MT.hid=NET.id;MT.t0=Date.now();MT.ps=[{id:NET.id,n:lbNm(nickOf())||'Joueur',c:mtMe(),s:MTSEATS[0]}];MT.rd=0;MT.pl=false;MT.sd=0;MT.bt={};MT.aa={};MT.sk={};mtEnter()}
 function mtJoin(id){if(MT.on||MT.jn||!mtOk())return;const st=mtSt(id);if(!st||st.r!=='h')return;
  if((st.ps||[]).length>=MTN){toast('Table complète',`${MTN} joueurs au plus`,'tip');return}
  /* en pleine manche, on la regarde depuis le début (les coups sont relayés par l'hôte) */
@@ -1649,6 +1673,8 @@ function mtHostTick(){
    if((MT.aa[id]||[]).length>L.length)L=MT.aa[id];if(MT.sk[id]!=null)L=L.slice(0,MT.sk[id]);aa[id]=L}
   if(JSON.stringify(aa)!==JSON.stringify(MT.aa)){MT.aa=aa;ch=true}}
  if(!MT.pl&&R.phase==='bet'&&!busy){
+  if(MT.ps.length===1&&!MT.ok&&!R.bet){const o=mtTabs().find(x=>x.st.ps.length<MTN&&((+x.st.t0||0)<MT.t0||((+x.st.t0||0)===MT.t0&&x.id<me)));
+   if(o){const nm=mtNm(o.st);mtLeave();toast(`${nm} a aussi ouvert une table`,'On t’assoit à la sienne','tip');mtJoin(o.id);return}}
   const rdy=MT.ps.filter(p=>{if(p.id===me)return MT.ok&&mtBetOk(MT.b);const st=mtSt(p.id);return!!st&&st.ok&&st.rd===MT.rd&&mtBetOk(st.b)});
   const ids=rdy.map(p=>p.id);if(JSON.stringify(ids)!==JSON.stringify(MT.rdy||[])){MT.rdy=ids;ch=true;plateUpd()}
   if(rdy.length){if(!MT.okAt){MT.okAt=Date.now();ch=true}
@@ -3779,6 +3805,7 @@ function menuAct(m){
  else if(m==='tour')openTourLobby()
  else if(m==='fr')openFriends()
  else if(m==='mt')openMT()
+ else if(m==='mtgo'){openMT();mtQuick()}
  else if(m==='dc')openDc();else if(m==='board')openBoard();else if(m==='chal')openChal();
  else if(m==='ach')openAch();else if(m==='stats')openStats();else if(m==='hist')openHist();else if(m==='strat')openStrat();else if(m==='rules')openRules();else if(m==='opt')openOpt();
  else if(m==='cof')cofTake();else if(m==='cofR'){cofTake();openRew()}else if(m==='bj')openBJ();
@@ -3895,10 +3922,12 @@ ${hgCoin('hr',6,94,4.4,-18)}${hgCoin('hr',-4,82,3.4,20)}
 ${hgSpark(22,28,2.4)}${hgSpark(97,62,1.8,.9)}${hgSpark(70,8,1.5,.8)}
 </svg></div>`}
 function lcArt(){return`<div class="ga lcart"><div class="a0">${lcCard({c:0,v:'7'})}</div><div class="a1">${lcCard({c:4,v:'+4'})}</div><div class="a2">${lcCard({c:1,v:'+2'})}</div></div>`}
+/* un ami en ligne assis à une table de blackjack (d'après sa fiche publique) */
+function mtFrAt(){try{for(const f of AMI.fr.values()){const p=f.p;if(p&&!f.gone&&p.g==='bjt'&&frLive(p))return p.nm||'Un ami'}}catch(e){}return''}
 const GAMES=[
- {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''}`:'Bats le croupier'},
+ {id:'bj',n:'Blackjack',k:'bj',big:1,sub:()=>{const f=mtFrAt();if(f)return`${esc(f)} joue avec ses amis`;const h=prof().st.h;return h?`${fmt(h)} main${h>1?'s':''} jouée${h>1?'s':''}`:'Bats le croupier'},
   art:()=>`<div class="ga bjart"><div class="c c1">${face({r:'A',s:0})}</div><div class="c c2">${face({r:'K',s:1})}</div><div class="ch h1">${chipSVG(500)}</div><div class="ch h2">${chipSVG(1000)}</div></div>`,
-  modes:[['play','Jouer'],['tour','Tournoi'],['chal','Défi ami']],go:()=>menuAct('play')},
+  modes:[['play','Seul'],['mtgo','Avec mes amis'],['bj','Modes']],go:()=>openMT()},
  {id:'am',n:'Mise à Mort',k:'am',big:1,isNew:1,sub:()=>'Duel au pistolet contre un bot<br>Jusqu’à ×2,8',art:()=>amArt(),go:()=>mgOpen('am')},
  {id:'slots',n:'Machines<br>à sous',k:'sl',lock:()=>!slotsOK(),sub:()=>slotsOK()?'2 machines · 90 %':`${LOCK}Niveau ${SLLV} requis`,
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
@@ -3918,7 +3947,7 @@ function hubGames(){
 function gameGo(id){const g=GAMES.find(x=>x.id===id);if(!g)return;if(g.soon){toast(g.n.replace('<br>',' ')+' arrive bientôt','Ce jeu sera ajouté dans une prochaine mise à jour','tip');return}g.go()}
 const hli=(x,t,sub,cls='')=>`<button class="hli${cls?' '+cls:''}" data-x="${x}"><span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`;
 function hliBind(keep=[]){$('#shB').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const m=b.dataset.x;if(!keep.includes(m))closeSheet(true);menuAct(m)})}
-const SHEETS=['mt','fr','avis','sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','ach','stats','hist','opt','board','rules','cofR','bj'];
+const SHEETS=['mt','mtgo','fr','avis','sv','tour','chal','strat','modes','pro','shop','lvl','ssn','dc','ach','stats','hist','opt','board','rules','cofR','bj'];
 function openBJ(){
  const P=prof(),t=P.tr,sv=P.sv;
  openSheet('Blackjack',`<p class="osub" style="margin-top:0">Approche 21 sans dépasser et bats le croupier.</p><div class="hl">
