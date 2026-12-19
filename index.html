@@ -3131,7 +3131,7 @@ async function openExport(){
 }
 /* codes secrets : le jeu ne contient que leur empreinte (SHA-256), jamais le code lui-même ; chacun sert une fois par partie.
    Pour en ajouter un : empreinte de 'ff-secret:' + le code en majuscules sans espaces ni tirets. */
-const SECRETS={'9fc870d750a159c3a1afe68983b52b8ffbcd3561ba0084d75214f652bfe1a6ce':20000};
+const SECRETS={'9fc870d750a159c3a1afe68983b52b8ffbcd3561ba0084d75214f652bfe1a6ce':20000,'4255e650c2d065f81b1674584ced4987b1f4936cb47ff79ae92c435763f9c276':20000};
 async function secHash(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ff-secret:'+t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function openSecret(){
  openSheet('Code secret',`<p class="osub" style="margin-top:0">Tu as un code secret ? Entre-le ici.</p><input id="sTxt" class="pin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Code secret" aria-label="Code secret"><div class="stack-btns"><button class="btn pri" id="sGo">Valider</button><button class="btn" id="sBack">Retour aux options</button></div>`);
