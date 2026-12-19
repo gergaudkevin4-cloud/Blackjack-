@@ -3300,7 +3300,7 @@ let DB=null,USER=null,UID=null,lbMine=null,lbErr='',lbQ=Promise.resolve(),lbRead
 /* En ligne hors de Claude (appli et navigateur) : un projet Firebase (connexion anonyme + Firestore)
    pour le classement en ligne et les amis. Tant que FB_CONF est vide, rien n'est envoyé nulle part
    et la ligne Amis reste cachée. Pour l'activer : firebase/ACTIVER.md */
-const FB_CONF=null;
+const FB_CONF={apiKey:'AIzaSyAHsV9lX1tqAr3JrtUenBDUZ_CQrgV4Q3Q',authDomain:'fortune-foundry-e995a.firebaseapp.com',projectId:'fortune-foundry-e995a',appId:'1:66153203931:web:a5cb99eae98893266664fe'};
 let FBON=false;
 /* une seule connexion à la fois ; on peut la relancer après un échec (hors ligne au lancement) */
 let FBP=null;
