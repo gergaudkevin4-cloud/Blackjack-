@@ -83,7 +83,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['f','d','a','nm','t'])
           && request.resource.data.f == me() && str(request.resource.data.d, 10)
           && gid == me() + '_' + request.resource.data.d
-          && request.resource.data.a is int && request.resource.data.a >= 1 && request.resource.data.a <= 100
+          && request.resource.data.a is int && request.resource.data.a >= 1 && request.resource.data.a <= 20
           && str(request.resource.data.nm, 16) && request.resource.data.t is int;
       }
       // défi de blackjack envoyé par un ami (k = 'n' nouveau défi, 'r' score renvoyé)
