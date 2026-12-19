@@ -4,6 +4,7 @@
 connexion anonyme active (nettoyage automatique désactivé), règles publiées. Il reste seulement à refaire l'étape 4
 quand `firestore.rules` change. Pour gérer la base ou les règles, il faut le rôle **Propriétaire** du projet
 (Éditeur ne suffit pas pour Firestore).
+Règles republiées le 19 déc. 2026 avec la fiche `net/{uid}` (jeu à plusieurs en direct : Blackjack entre amis, Quatre en ligne).
 
 Gratuit (offre Spark de Firebase). Environ 10 minutes.
 

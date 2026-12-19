@@ -98,6 +98,18 @@ service cloud.firestore {
       }
     }
 
+    // ---------- jeu à plusieurs en direct (blackjack entre amis, Quatre en ligne) ----------
+    // Chaque joueur a une seule fiche : son pseudo, l'heure (battement toutes les 15 s) et ses états de jeu en JSON.
+    // Seuls ses amis peuvent la lire, et lui seul peut l'écrire.
+    match /net/{uid} {
+      allow read: if signed() && (me() == uid || friendOf(uid));
+      allow delete: if signed() && me() == uid;
+      allow create, update: if signed() && me() == uid
+        && request.resource.data.keys().hasOnly(['nm','t','s'])
+        && str(request.resource.data.nm, 16) && request.resource.data.t is int
+        && str(request.resource.data.s, 12000);
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
