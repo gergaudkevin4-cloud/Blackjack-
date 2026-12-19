@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortune Foundry</title>
-<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, Dernière Carte, Quatre en ligne, Mise à Mort, courses de chevaux et tickets à gratter. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
+<meta name="claude:search" content="Fortune Foundry est un plateau de mini-jeux de casino gratuits, sans argent réel : blackjack, machines à sous, roulette, Envol, One, Quatre en ligne, Mise à Mort, courses de chevaux et tickets à gratter. On mise des coins fictifs, on relève des défis du jour et on vise le haut du classement.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -692,6 +692,8 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
 @keyframes q4w{50%{transform:scale(1.12);filter:drop-shadow(0 0 10px #ffe7a0)}}
 /* ---------- Dernière Carte ---------- */
 .lcs{--mgt:rgba(14,74,80,.4)}
+.lcop.out{opacity:.4}
+.lcop .pav.frav{width:34px;height:34px}
 .lcops{display:flex;gap:6px;justify-content:center;min-height:62px}
 .lcop{position:relative;flex:1;max-width:150px;display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid rgba(226,230,236,.14);background:rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s;min-width:0}
 .lcop.on{border-color:#d9b45f;box-shadow:inset 0 0 14px rgba(217,180,95,.25)}
@@ -847,13 +849,13 @@ body.tour .bank::before{content:"Tournoi";font-size:10px;font-weight:800;letter-
  <div class="gwctl"><div class="gwboard" id="gwBoard" aria-label="Tes mises"></div><div class="crchips" id="gwBets" aria-label="Valeur du jeton"></div>
  <div class="gwact"><button class="btn" id="gwClr">Effacer</button><button class="crgo" id="gwGo"><b>Lancer la roue</b><small></small></button></div></div>
 </section>
-<section class="mgs lcs" id="lc" aria-label="Dernière Carte" aria-hidden="true">
- <header class="shd"><button class="ib mgback" data-mg="lc" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="lc" aria-label="Règles de Dernière Carte"></button></header>
+<section class="mgs lcs" id="lc" aria-label="One" aria-hidden="true">
+ <header class="shd"><button class="ib mgback" data-mg="lc" aria-label="Retour au menu"></button><div class="bank" aria-label="Tes coins"><span class="mgbi"></span><b class="mgbal">0</b></div><button class="ib mginfo" data-mg="lc" aria-label="Règles de One"></button></header>
  <div class="lcops" id="lcOps"></div>
  <div class="lcmid"><button class="lcpile" id="lcDraw" aria-label="Piocher"></button><div class="lcdisc" id="lcDisc"></div><div class="lcinfo"><i class="lccol" id="lcCol"></i><span id="lcDir"></span><small id="lcStake"></small></div></div>
  <p class="mgmsg" id="lcMsg"></p>
  <div class="lchand" id="lcHand" aria-label="Tes cartes"></div>
- <div class="lcctl"><button class="btn" id="lcPick"><b>Piocher</b></button><button class="btn" id="lcKeep" hidden><b>Garder</b></button><button class="btn lclast" id="lcLast"><b>Dernière carte !</b></button></div>
+ <div class="lcctl"><button class="btn" id="lcPick"><b>Piocher</b></button><button class="btn" id="lcKeep" hidden><b>Garder</b></button><button class="btn lclast" id="lcLast"><b>One !</b></button></div>
  <div class="mglob" id="lcLob"></div>
 </section>
 <section class="slots" id="slots" aria-label="Machines à sous" aria-hidden="true">
@@ -1457,7 +1459,7 @@ const NET={ok:false,live:false,id:null,R:null,peers:[],fns:new Set(),
    au moins toutes les 15 s, et écoute les fiches de ses amis (les règles Firestore ne laissent lire que celles-là).
    Une fiche qui n'a pas bougé depuis 45 s est celle d'un joueur parti. En quittant ces écrans, on vide sa fiche. */
 NET.fb={on:false,my:{},L:new Map(),P:new Map(),got:new Set(),want:false,lastW:0,wT:0,sent:'',busy:0,again:0};
-NET.wanted=()=>!!(MT.on||MT.jn||(MT.lob&&document.getElementById('mtLob'))||(typeof MG!=='undefined'&&MG.k==='q4'&&Q4M.mode==='pote'));
+NET.wanted=()=>!!(MT.on||MT.jn||OC.on||OC.jn||(typeof MG!=='undefined'&&MG.k==='lc'&&LCM.mode==='amis')||(MT.lob&&document.getElementById('mtLob'))||(typeof MG!=='undefined'&&MG.k==='q4'&&Q4M.mode==='pote'));
 NET.fbStart=()=>{if(NET.R||NET.fb.on||!FBX||!UID)return;NET.fb.on=true;NET.ok=true;NET.id=UID;NET.live=true;setInterval(NET.fbTick,2000);NET.fbTick();NET.fire()};
 NET.fbSet=(k,v)=>{const m=NET.fb.my;if(v==null)delete m[k];else m[k]=v;NET.fbWrite()};
 NET.fbWrite=()=>{const F=NET.fb;if(!F.on||!F.want)return;clearTimeout(F.wT);const dt=Date.now()-F.lastW;F.wT=setTimeout(NET.fbFlush,dt>350?0:350-dt)};
@@ -1837,7 +1839,7 @@ const ACH=[
  {id:'rlb',c:10,v:s=>(s.rl&&s.rl.best)||0,s:[['Coup de chance','Gagner 1 000 coins en un tour de roulette',1000,1],['Jackpot de la roue','Gagner 10 000 coins en un tour de roulette',1e4,2]]},
  {id:'cof',c:7,v:s=>(s.opt&&s.opt.cof&&s.opt.cof.st)||0,s:[['Fidèle au poste','Ouvrir le coffre 7 jours d’affilée',7,1],['Pilier du salon','Ouvrir le coffre 30 jours d’affilée',30,2]]}
 ,
-{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0)+((s.mg.am&&s.mg.am.w)||0):0,s:[['Premier pari','Gagner une partie de Dernière Carte, Quatre en ligne ou Mise à Mort',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
+{id:'mgw',c:9,v:s=>s.mg?((s.mg.q4&&s.mg.q4.w)||0)+((s.mg.lc&&s.mg.lc.w)||0)+((s.mg.am&&s.mg.am.w)||0):0,s:[['Premier pari','Gagner une partie de One, Quatre en ligne ou Mise à Mort',1,0],['Stratège','Gagner 25 parties de mini-jeux',25,1],['Maître du jeu','Gagner 100 parties de mini-jeux',100,2]]},
 {id:'crx',c:9,v:s=>(s.cr&&s.cr.bx)||0,s:[['Décollage','Encaisser à ×5 ou plus à Envol',5,0],['Haute altitude','Encaisser à ×20 ou plus à Envol',20,1],['Dans les étoiles','Encaisser à ×100 ou plus à Envol',100,3]]},
 {id:'hrn',c:11,v:s=>(s.hr&&s.hr.n)||0,s:[['Au départ','Parier sur une course',1,0],['Turfiste','Parier sur 50 courses',50,1],['Pilier de l’hippodrome','Parier sur 250 courses',250,2]]},
 {id:'hrw',c:11,v:s=>(s.hr&&s.hr.w)||0,s:[['Bon pronostic','Gagner un pari aux courses',1,0],['Fin connaisseur','Gagner 25 paris aux courses',25,1],['Roi du turf','Gagner 100 paris aux courses',100,2]]},
@@ -1883,7 +1885,7 @@ function openLvl(){
  const P=prof(),v=lvOf(P.xp),ok=v.L>=SLLV;
  const row=(t,x)=>`<div class="xpr"><span>${t}</span><b>+${fmt(x)} XP</b></div>`;
  openSheet('Niveau',`<div class="rank"><span class="lvb big">${v.L}</span><div><b>Niveau ${v.L}</b><small>${v.need?`${fmt(v.x)} / ${fmt(v.need)} XP · encore ${fmt(v.need-v.x)} XP pour le niveau ${v.L+1}`:'Niveau maximum atteint'}</small>${v.need?`<div class="bar"><i style="width:${(v.x/v.need*100).toFixed(1)}%"></i></div>`:''}<small>XP total : ${fmt(Math.floor(+P.xp||0))}</small></div></div>
- <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de Dernière Carte, Quatre en ligne ou Mise à Mort',5)}${row('Partie gagnée, en plus',10)}${row('Course de chevaux',4)}${row('Ticket à gratter',3)}
+ <h3 class="osec">Gagner de l’XP</h3>${row('Chaque main jouée',XPH.hand)}${row('Main gagnée, en plus',XPH.win)}${row('Blackjack, en plus',XPH.bj)}${row('Défi du jour réussi',XPH.dc)}${row('Mission de la semaine réussie',XPH.wk)}${row('Tour de machine à sous',XPH.spin)}${row('Tour de roulette',XPH.rl)}${row('Vol à Envol',3)}${row('Partie de One, Quatre en ligne ou Mise à Mort',5)}${row('Partie gagnée, en plus',10)}${row('Course de chevaux',4)}${row('Ticket à gratter',3)}
  <p class="osub">Dans tous les jeux et en tournoi. La taille de ta mise ne change rien.</p>
  <h3 class="osec">À débloquer</h3>
  ${lvUnl().map(u=>{const o=v.L>=u.lv;return`<div class="dcl${o?' ok':''}"><span class="ck">${o?'✓':LOCK}</span><div class="dtx"><b>${u.k} · ${u.n}</b><small>${o?'Débloqué':`Niveau ${u.lv} · encore ${fmt(xpTo(u.lv))} XP`}</small></div></div>`}).join('')}
@@ -1926,8 +1928,8 @@ function pzShow(){const m=Math.round(PZ.ms/60000),d=m<60?m+' minutes':Math.floor
  <p class="save">Tu peux changer ou couper ce rappel dans Options.</p>`);
  $('#pzGo').onclick=()=>closeSheet();$('#pzStop').onclick=()=>{closeSheet(true);if(SL.on)slClose();if(RL.on)rlClose();showMenu()}}
 /* ---------- quoi de neuf ---------- */
-const APPV='2026-12-19a';
-const WHATSNEW=[['Vibrations','Le téléphone vibre quand tu gagnes, quand la Grande Roue tourne et quand la bille tombe. Ça se coupe dans Options.'],['Succès de la boutique','7 nouveaux succès : Collectionneur, Décorateur, Client VIP…'],['Plus fluide','Le jeu travaille moins en arrière-plan : il démarre plus vite et use moins la batterie.'],['Donner mon avis','Une idée, un bug ? Dans Profil › Donner mon avis, ton message part par mail en deux touches.'],['Rappels','Dans l’appli, le téléphone te prévient quand ton coffre du jour est prêt. Ça se règle dans Options.'],['Nouveau tutoriel','Il présente tous les jeux, le coffre, les récompenses et la boutique. À revoir dans Options.'],['Boutique','Nouveaux cadres pour ta photo de profil et fonds pour l’accueil, à acheter avec tes coins. La boutique est sur l’accueil, sous le coffre.'],['Cascade','Nouveau jeu : lâche des billes dorées entre 12 rangées de picots. Trois niveaux de risque, jusqu’à ×170.'],['Grande Roue','Nouveau jeu : mise sur une ou plusieurs valeurs et lance la grande roue. La Couronne paie ×40.'],['Tickets à part','Les tickets à gratter ont leur propre onglet dans la barre du bas. Mise à Mort : un vrai bouton Tirer, le joystick droit sert à viser.'],['Économie revue','Tickets à partir de 100 coins, récompenses (coffre, défis, missions, succès, niveaux) plus petites, aide de la banque à 200 coins. Envol monte plus vite.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée. Une seule carte par tour, et des bots plus posés.'],['Mise à Mort','Nouveau jeu de duel vu de dessus : de vrais personnages armés dans une salle de casino. Les balles sont à anticiper et rebondissent une fois sur les murs.'],['Tickets à gratter','10 vrais tickets à gratter au doigt, chacun avec son style, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Course filmée de nuit, avec stalles de départ et photo-finish.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
+const APPV='2026-12-19b';
+const WHATSNEW=[['One','Dernière Carte s’appelle maintenant One, et se joue aussi avec tes amis : de 2 à 4, le premier qui n’a plus de cartes rafle toutes les mises.'],['Blackjack entre amis','Touche Blackjack › Jouer avec mes amis : jusqu’à 4 à la même table, chacun contre le croupier.'],['Vibrations','Le téléphone vibre quand tu gagnes, quand la Grande Roue tourne et quand la bille tombe. Ça se coupe dans Options.'],['Succès de la boutique','7 nouveaux succès : Collectionneur, Décorateur, Client VIP…'],['Plus fluide','Le jeu travaille moins en arrière-plan : il démarre plus vite et use moins la batterie.'],['Donner mon avis','Une idée, un bug ? Dans Profil › Donner mon avis, ton message part par mail en deux touches.'],['Rappels','Dans l’appli, le téléphone te prévient quand ton coffre du jour est prêt. Ça se règle dans Options.'],['Nouveau tutoriel','Il présente tous les jeux, le coffre, les récompenses et la boutique. À revoir dans Options.'],['Boutique','Nouveaux cadres pour ta photo de profil et fonds pour l’accueil, à acheter avec tes coins. La boutique est sur l’accueil, sous le coffre.'],['Cascade','Nouveau jeu : lâche des billes dorées entre 12 rangées de picots. Trois niveaux de risque, jusqu’à ×170.'],['Grande Roue','Nouveau jeu : mise sur une ou plusieurs valeurs et lance la grande roue. La Couronne paie ×40.'],['Tickets à part','Les tickets à gratter ont leur propre onglet dans la barre du bas. Mise à Mort : un vrai bouton Tirer, le joystick droit sert à viser.'],['Économie revue','Tickets à partir de 100 coins, récompenses (coffre, défis, missions, succès, niveaux) plus petites, aide de la banque à 200 coins. Envol monte plus vite.'],['Dernière Carte','Les vraies règles : +2 seulement sur sa couleur ou un autre +2, Joker +4 seulement sans la couleur demandée. Une seule carte par tour, et des bots plus posés.'],['Mise à Mort','Nouveau jeu de duel vu de dessus : de vrais personnages armés dans une salle de casino. Les balles sont à anticiper et rebondissent une fois sur les murs.'],['Tickets à gratter','10 vrais tickets à gratter au doigt, chacun avec son style, débloqués avec ton niveau. Gros lot jusqu’à 1 250 000 coins.'],['Courses de chevaux','6 chevaux, des cotes calculées sur leurs vraies chances. Course filmée de nuit, avec stalles de départ et photo-finish.'],['Difficulté revue','Quatre en ligne : pile ou face pour commencer, bot moyen plus fort. Gains ajustés.'],['Plus jamais bloqué','Sans coins, ouvre le coffre du jour ou demande l’aide de la banque, sans rien perdre.'],['Gains plus clairs','Envol, Dernière Carte et Quatre en ligne affichent ce que tu gagnes vraiment. Jetons de casino partout.'],['Classement','Tes records par jeu, en attendant le classement en ligne.'],['Roulette','La roue et la bille tournent vraiment pendant le tirage.'],['Fortune Foundry','L’appli change de nom et devient Fortune Foundry, avec une nouvelle icône. Tes coins, ton niveau et tes succès sont conservés.'],['Envol redessiné','Ciel étoilé, traînée d’étincelles, jetons de mise, gerbe dorée quand tu encaisses et vraie chute quand ça casse.'],['Table à 4 places','Le blackjack a maintenant 4 places, prêtes pour le multijoueur. Touche une place puis mise : jusqu’à 3 places pour toi.'],['Machines de casino','Fronton lumineux avec ampoules, jackpot affiché, écran à LED, boutons lumineux et bac à pièces.'],['Envol','Nouveau jeu : le multiplicateur monte, encaisse avant la chute.'],['Une seule monnaie','Les billets sont devenus des coins. La boutique se paie maintenant en coins.'],['Plus de difficulté','Blackjack payé 6 contre 5, roulette sans la partage, machines à 90 %, bots plus forts : gagner se mérite.'],['Menus allégés','Le blackjack s’ouvre directement sur la table. Le poker, le mode survie et l’entraînement ont été retirés.'],['Deux nouveaux jeux','Dernière Carte (le jeu des 4 couleurs, contre 1 à 3 bots) et Quatre en ligne (aligne 4 pions contre un bot). Tu mises avant la partie : si tu gagnes, ta mise est multipliée.'],['Nouvel accueil','Tous les jeux réunis sur un plateau, chacun avec sa couleur. En bas, 4 onglets : Jeux, Classement, Récompenses et Profil. Les modes du blackjack sont dans sa case.'],['Des coins','Les jetons s’appellent maintenant des coins : ce sont les mêmes, ton solde ne change pas.'],['Salons VIP','Plus ton solde monte, plus la mise minimum du blackjack monte : Argent, Or, Platine, puis Royal, chacun avec sa propre table. Les récompenses en coins baissent aussi quand tu es déjà riche.'],['Roulette','Un nouveau jeu dans le menu : roue animée, tapis complet, et la règle « la partage » plus généreuse sur le zéro.'],['Créateur d’avatar','Dans ton profil, touche + et compose ton portrait : visage, coiffure, tenue, lunettes, chapeau, bijoux, fond.'],
  ['Machines à sous complètes','Console intégrée, levier sur le côté et gros bouton SPIN. Nouveaux symboles et joyaux sertis d’or.'],
  ['Poker 5 cartes','Bouton Conseil, cartes gagnantes mises en valeur, XP, succès et missions.'],
  ['Nouveau décor','Menu et haut de table en style Art déco, avatars cadrés plus large.'],
@@ -3354,7 +3356,7 @@ const DCP=[
  {id:'gd25',k:'good',g:25,r:10,t:'Suivre le meilleur coup 25 fois'},{id:'db3',k:'dbust',g:3,r:8,t:'Voir le croupier sauter 3 fois'},
  {id:'sl25',k:'spin',g:25,r:5,t:'Jouer 25 tours de machines à sous'},
  {id:'tn1',k:'tour',g:1,r:12,t:'Finir un tournoi'},
- {id:'rl15',k:'rl',g:15,r:5,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:10,t:'Gagner 2 parties de Dernière Carte, Quatre en ligne ou Mise à Mort'},{id:'cr10',k:'crash',g:10,r:5,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:10,t:'Encaisser 3 fois à ×2 ou plus à Envol'},
+ {id:'rl15',k:'rl',g:15,r:5,t:'Faire 15 tours de roulette'},{id:'mg2',k:'mgw',g:2,r:10,t:'Gagner 2 parties de One, Quatre en ligne ou Mise à Mort'},{id:'cr10',k:'crash',g:10,r:5,t:'Faire 10 vols à Envol'},{id:'cx3',k:'crx',g:3,r:10,t:'Encaisser 3 fois à ×2 ou plus à Envol'},
  {id:'hr3',k:'hr',g:3,r:8,t:'Parier sur 3 courses'},{id:'hrw1',k:'hrw',g:1,r:12,t:'Gagner un pari aux courses'},{id:'tk3',k:'tk',g:3,r:8,t:'Gratter 3 tickets'},{id:'tkw1',k:'tkw',g:1,r:10,t:'Gagner sur un ticket à gratter'},{id:'amk3',k:'amk',g:3,r:10,t:'Toucher 3 fois le bot à Mise à Mort'},{id:'amr1',k:'amr',g:1,r:15,t:'Toucher le bot sur un ricochet'},
  {id:'cz20',k:'cz',g:20,r:8,t:'Lâcher 20 billes à Cascade'},{id:'czx1',k:'czx',g:1,r:12,t:'Faire ×5 ou plus à Cascade'},{id:'gw5',k:'gw',g:5,r:8,t:'Lancer 5 fois la Grande Roue'},{id:'gww2',k:'gww',g:2,r:12,t:'Gagner 2 tours à la Grande Roue'}];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -3582,7 +3584,7 @@ const MODES=[
  ['Machines à sous','Règle ta mise avec − et +, puis touche SPIN ou tire le levier. Classique 777 a 3 rouleaux et 5 lignes ; Joyaux royaux a 5 rouleaux, 10 lignes, un joker et des tours gratuits avec les diamants. Touche ⓘ pour voir tous les gains.'],
  ['Roulette','Roulette européenne : 37 numéros, de 0 à 36. Touche un jeton puis les cases du tapis : un numéro (payé 35 contre 1), une douzaine ou une colonne (2 contre 1), rouge, noir, pair, impair, 1-18 ou 19-36 (1 contre 1). Puis SPIN.'],
  ['Envol','Mise, puis regarde le multiplicateur monter. Encaisse avant la chute : ta mise est multipliée. Si ça chute avant, tu perds ta mise.'],
- ['Dernière Carte','Le jeu des 4 couleurs contre 1 à 3 bots. Mise avant la partie : si tu poses ta dernière carte en premier, ta mise est multipliée.'],
+ ['One','Le jeu des 4 couleurs, contre 1 à 3 bots ou avec tes amis. Contre les bots, ta mise est multipliée si tu poses ta dernière carte en premier. Avec tes amis, chacun mise la même somme et le gagnant rafle tout.'],
  ['Quatre en ligne','Aligne 4 pions avant le bot. Plus le bot est fort, plus ta mise est multipliée.'],
  ['Défis et missions','3 défis par jour et 3 missions par semaine, récompensés en coins et en XP.'],
  ['Saison','Chaque mois, ton XP fait avancer la saison : des coins à chaque palier, et un titre unique au dernier.'],
@@ -3949,7 +3951,7 @@ const GAMES=[
   art:()=>{slotDefs();return`<div class="ga slart">${['C','S','B'].map((k,i)=>`<svg class="s${i}" viewBox="0 0 100 100"><use href="#sy-${k}"/></svg>`).join('')}</div>`},go:()=>slOpen()},
  {id:'rl',n:'Roulette',k:'rl',sub:()=>'Européenne · un zéro',art:()=>`<div class="ga rlart">${rlWheelSVG().replace(/id="rl/g,'id="hrl').replace(/url\(#rl/g,'url(#hrl')}</div>`,go:()=>rlOpen()},
    {id:'cr',n:'Envol',k:'cr',sub:()=>'Encaisse avant la chute',art:()=>crArt(),go:()=>mgOpen('cr')},
- {id:'lc',n:'Dernière<br>Carte',k:'lc',sub:()=>'1 à 3 bots · jusqu’à ×3,3',art:()=>lcArt(),go:()=>mgOpen('lc')},
+ {id:'lc',n:'One',k:'lc',sub:()=>NET.ok?'Contre des bots ou tes amis':'1 à 3 bots · jusqu’à ×3,3',art:()=>lcArt(),go:()=>mgOpen('lc')},
  {id:'q4',n:'Quatre<br>en ligne',k:'q4',sub:()=>NET.ok?'Contre un bot ou un pote':'Contre un bot · jusqu’à ×2,2',art:()=>q4Art(),go:()=>mgOpen('q4')},
  {id:'horse',n:'Courses',k:'hr',sub:()=>'6 chevaux · jusqu’à ×60',art:()=>hrArt(),go:()=>mgOpen('hr')},
  {id:'cz',n:'Cascade',k:'cz',isNew:1,sub:()=>'La bille tombe · jusqu’à ×170',art:()=>czArt(),go:()=>mgOpen('cz')},
@@ -3990,7 +3992,7 @@ function openRank(){
  const r=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
  openSheet('Classement',`<div class="hrkb"><small>Ta fortune</small><b>${fmt(P.bal)}</b><span>Ton record : ${fmt(P.best)} coins</span></div>
  <p class="osub" style="text-align:center">Le but : devenir le plus riche. Le classement en ligne arrive bientôt. En attendant, bats tes propres records.</p>
- <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Courses · plus gros gain',fmt((P.hr&&P.hr.best)||0))}${r('Tickets · plus gros gain',fmt((P.tk&&P.tk.best)||0))}${r('Cascade · plus gros gain',fmt((P.cz&&P.cz.best)||0))}${r('Cascade · meilleur multiplicateur',(P.cz&&P.cz.bx)?czX(P.cz.bx):'—')}${r('Grande Roue · plus gros gain',fmt((P.gw&&P.gw.best)||0))}${r('Grande Roue · Couronnes',fmt((P.gw&&P.gw.jp)||0))}${r('Dernière Carte · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Mise à Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
+ <h3 class="osec">Tes records</h3><div class="grid">${r('Blackjack · plus gros gain',fmt(st.big||0))}${r('Blackjack · meilleure série',fmt(st.bstr||0))}${r('Roulette · plus gros gain',fmt(rl.best||0))}${r('Envol · plus haut encaissé',cr.bx?crF(cr.bx):'—')}${r('Envol · plus gros gain',fmt(cr.best||0))}${r('Courses · plus gros gain',fmt((P.hr&&P.hr.best)||0))}${r('Tickets · plus gros gain',fmt((P.tk&&P.tk.best)||0))}${r('Cascade · plus gros gain',fmt((P.cz&&P.cz.best)||0))}${r('Cascade · meilleur multiplicateur',(P.cz&&P.cz.bx)?czX(P.cz.bx):'—')}${r('Grande Roue · plus gros gain',fmt((P.gw&&P.gw.best)||0))}${r('Grande Roue · Couronnes',fmt((P.gw&&P.gw.jp)||0))}${r('One · victoires',fmt(lc.w||0))}${r('Quatre en ligne · victoires',fmt(q4.w||0))}${r('Mise à Mort · victoires',fmt(am.w||0))}${r('Tournoi · record',P.tn&&P.tn.n?fmt(P.tn.best):'—')}</div>
  <div class="hl">${hli('chal','Défier un ami','Les mêmes cartes, comparez vos scores')}</div>`);
  hliBind(SHEETS);
 }
@@ -4597,7 +4599,7 @@ const TUT=[
  {c:'Bienvenue',t:'Bienvenue au casino',p:'Ici, tout se joue avec les coins du jeu : ils n’ont aucune valeur réelle. Ton but : devenir le plus riche.',
   pic:()=>`<div class="tcoin">${coinSVG()}<b>${fmt(prof().bal)}</b><small>coins pour commencer</small></div>`},
  {c:'Les jeux',t:'Choisis ton jeu',p:'Touche un jeu sur l’accueil pour jouer. Les règles sont expliquées dans chaque jeu. Les tickets à gratter ont leur onglet en bas.',
-  pic:()=>`<div class="tgms">${['Blackjack','Mise à Mort','Machines à sous','Roulette','Envol','Dernière Carte','Quatre en ligne','Courses','Cascade','Grande Roue'].map(n=>`<span>${n}</span>`).join('')}</div>`},
+  pic:()=>`<div class="tgms">${['Blackjack','Mise à Mort','Machines à sous','Roulette','Envol','One','Quatre en ligne','Courses','Cascade','Grande Roue'].map(n=>`<span>${n}</span>`).join('')}</div>`},
  {c:'Les jeux',t:'Mise et gagne',p:'Choisis ta mise avec les jetons avant de jouer. Si tu gagnes, ta mise est multipliée et s’ajoute à ton solde.',
   pic:()=>`<div class="tchips"><div>${[10,50,100,500,1000].map(v=>`<span>${chipSVG(v)}</span>`).join('')}</div><p>100 misés à ×3 = 300 gagnés</p></div>`},
  {c:'Chaque jour',t:'Le coffre du jour',p:'Ouvre-le chaque jour pour des coins gratuits. Reviens plusieurs jours de suite : ta série fait grossir le coffre.',
@@ -4642,8 +4644,8 @@ const MGDEF={
   desc:'Aligne 4 pions avant le bot : en ligne, en colonne ou en diagonale. Égalité : ta mise t’est rendue.'},
  am:{n:'Mise à Mort',lv:[{n:'Facile',m:1.2,re:.8,er:.16,tu:3.2,dg:.15,dr:.16,ns:70,sp:.85,sf:.25,ld:.15},{n:'Moyen',m:1.9,re:.6,er:.1,tu:4.5,dg:.3,dr:.14,ns:50,sp:1,sf:.45,ld:.45},{n:'Expert',m:2.8,re:.4,er:.06,tu:6,dg:.55,dr:.1,ns:25,sp:1.03,sf:.55,sk:1,ld:.8}],lvT:'Niveau du bot',
   desc:'Duel au pistolet dans l’arrière-salle du casino. Tes balles ricochent une fois sur les murs : joue les angles. Premier à 5 manches.'},
- lc:{n:'Dernière Carte',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3.3,o:3}],lvT:'Adversaires',
-  desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne.'}
+ lc:{n:'One',lv:[{n:'1 bot',m:1.7,o:1},{n:'2 bots',m:2.4,o:2},{n:'3 bots',m:3.3,o:3}],lvT:'Adversaires',
+  desc:'Pose une carte de la même couleur ou du même symbole. Le premier qui n’a plus de cartes gagne. Contre des bots, ou avec tes amis.'}
 };
 const MG={k:null,bet:10,lv:{q4:1,lc:0,am:1},play:false};
 function mgP(k){const P=S;if(!P.mg)P.mg={};if(!P.mg[k])P.mg[k]={n:0,w:0,d:0,bet:0,won:0,best:0};return P.mg[k]}
@@ -4659,7 +4661,7 @@ function mgOpen(k){
  MG.k=k;MG.play=false;el.classList.add('on');el.removeAttribute('aria-hidden');document.body.classList.add('slon');hideMenu();
  if(k==='q4')q4Idle();else if(k==='lc')lcIdle();else if(k==='am')amIdle();
  mgBal();if(k==='cr')crIdle();else if(k==='hr')hrIdle();else if(k==='tk')tkIdle();else if(k==='cz')czIdle();else if(k==='gw')gwIdle();else mgLobby(k)}
-function mgClose(k){if(k==='q4')q4Leave();if(k==='hr')hrStop();if(k==='tk')tkLeave();if(k==='cz')czLeave();if(k==='gw')gwLeave();MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
+function mgClose(k){if(k==='q4')q4Leave();if(k==='lc'){ocLeave();LC.mp=false}if(k==='hr')hrStop();if(k==='tk')tkLeave();if(k==='cz')czLeave();if(k==='gw')gwLeave();MG.play=false;MG.k=null;amStop();clearTimeout(LC.t);cancelAnimationFrame(CR.raf);CR.fly=false;CR.cool=false;const el=mgEl(k);el.classList.remove('on');el.setAttribute('aria-hidden','true');document.body.classList.remove('slon');showBal();setCtl();showMenu()}
 function mgBack(k){
  if(k==='hr'&&HR.run){toast('Course en cours','Attends l’arrivée des chevaux','tip');return}
  if(k==='gw'&&GW.spin){toast('La roue tourne','Attends qu’elle s’arrête','tip');return}
@@ -4671,16 +4673,17 @@ function mgBack(k){
  $('#mgStay').onclick=()=>closeSheet();$('#mgQuit').onclick=()=>{closeSheet(true);if(k==='cr'){cancelAnimationFrame(CR.raf);CR.fly=false;MG.play=false;const P=crP();P.h.push(CR.crash);if(P.h.length>14)P.h=P.h.slice(-14);save()}else{if(k==='q4')q4Fin('l');mgEnd('l',true)}mgClose(k)}}
 function mgLobby(k,res){
  if(k==='q4'){MG.lres=res||'';if(NET.ok&&Q4M.mode==='pote')return q4Lob(res)}
+ if(k==='lc'){MG.lres=res||'';if(NET.ok&&LCM.mode==='amis')return ocLob(res)}
  const D0=MGDEF[k],lv=D0.lv[MG.lv[k]],box=$('#'+k+'Lob');
  const ok=MGB.filter(v=>v<=S.bal);if(MG.bet>S.bal||!MGB.includes(MG.bet))MG.bet=ok.pop()||MGB[0];
  const P=mgP(k);
- box.innerHTML=`<div class="mgcard"><div class="mghero gt-${k}" aria-hidden="true">${k==='am'?amArt():k==='q4'?q4Art():lcArt()}</div>${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}${k==='q4'&&NET.ok?q4Modes():''}
+ box.innerHTML=`<div class="mgcard"><div class="mghero gt-${k}" aria-hidden="true">${k==='am'?amArt():k==='q4'?q4Art():lcArt()}</div>${res||`<h2>${D0.n}</h2><p class="mgdesc">${D0.desc}</p>`}${k==='q4'&&NET.ok?q4Modes():''}${k==='lc'?lcModes():''}
  <h3>${D0.lvT}</h3><div class="seg mgseg">${D0.lv.map((x,i)=>`<button data-lv="${i}" class="${i===MG.lv[k]?'on':''}"><b>${x.n}</b><small>${mgX(x.m)}</small></button>`).join('')}</div>
  <h3>Ta mise</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===MG.bet?'on':''}" ${v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('')}</div>
  <p class="mggain">Si tu gagnes : <b>+${fmt(Math.floor(MG.bet*lv.m)-MG.bet)}</b> coins</p>
  ${S.bal<MGB[0]?'<button class="btn mggo poor"><b>Plus assez de coins</b><small>Touche pour en récupérer</small></button>':`<button class="btn pri mggo"><b>${res?'Rejouer':'Jouer'}</b><small>Mise ${fmt(MG.bet)} coins</small></button>`}
  ${P.n?`<p class="mgrec">${fmt(P.n)} partie${P.n>1?'s':''} · ${fmt(P.w)} gagnée${P.w>1?'s':''}</p>`:''}</div>`;
- box.hidden=false;if(k==='q4')q4ModeBind(box);
+ box.hidden=false;if(k==='q4')q4ModeBind(box);if(k==='lc')lcModeBind(box);
  box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{MG.lv[k]=+b.dataset.lv;mgLobby(k,res)});
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{MG.bet=+b.dataset.b;SFX.chip();mgLobby(k,res)});
  box.querySelector('.mggo').onclick=()=>S.bal<MGB[0]?gameOver():mgStart(k)}
@@ -4712,8 +4715,9 @@ function mgRules(k){
  <p><b>Ce qui se pose</b> : une carte de la même couleur, ou du même chiffre, ou du même symbole. Un <b>+2</b> se pose sur sa couleur ou sur un autre +2, jamais sur un simple 2 d’une autre couleur. Même chose pour Passe et Sens.</p>
  <p><b>Cartes spéciales</b> : <b>+2</b> le suivant pioche 2 cartes et passe son tour (on ne cumule pas) · <b>Passe</b> le suivant passe son tour · <b>Sens</b> le sens du jeu s’inverse · <b>Joker</b> se pose sur tout, tu choisis la couleur · <b>Joker +4</b> tu choisis la couleur, le suivant pioche 4 cartes et passe son tour. Il se pose <b>seulement si tu n’as aucune carte de la couleur demandée</b>.</p>
  <p><b>À deux</b> : personne ne rejoue deux fois de suite. Passe et Sens comptent comme une carte normale, et après un +2 ou un +4 l’adversaire pioche puis joue.</p>
- <p><b>Carte de départ</b> : si c’est une carte spéciale, elle compte pour toi (Passe, +2, Sens). Un Joker : tu choisis la couleur. Un Joker +4 retourne dans le paquet.</p>
- <p><b>Dernière carte</b> : quand il te reste 2 cartes, touche « Dernière carte ! » avant de poser l’avant-dernière. Si tu oublies, tu pioches 2 cartes de pénalité.</p>
+ <p><b>Carte de départ</b> : si c’est une carte spéciale, elle compte pour celui qui commence (Passe, +2, Sens). Un Joker : il choisit la couleur. Un Joker +4 retourne dans le paquet.</p>
+ <p><b>One !</b> : quand il te reste 2 cartes, touche « One ! » avant de poser l’avant-dernière. Si tu oublies, tu pioches 2 cartes de pénalité.</p>
+ <p><b>Avec tes amis</b> : de 2 à 4 joueurs. Chacun mise la même somme et le premier qui pose sa dernière carte rafle toutes les mises. Tu as 30 secondes par tour, sinon tu pioches une carte. Si tu quittes en pleine partie, ta mise est perdue et tes cartes sortent du jeu.</p>
  <p><b>Victoire</b> : le premier qui pose sa dernière carte gagne la partie.</p>`;
  openSheet(MGDEF[k].n,`<div class="rules">${body}<p><b>Gains</b> : tu mises avant la partie. Si tu gagnes, tu touches :</p><table class="ptab">${tb}</table><p>Si tu quittes une partie en cours, ta mise est perdue.</p></div><div class="stack-btns"><button class="btn" id="mgBk">Retour au jeu</button></div>`);$('#mgBk').onclick=()=>closeSheet()}
 
@@ -5408,7 +5412,7 @@ const LCI={
  rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg>'};
 function lcDeck(){const d=[];for(let c=0;c<4;c++){d.push({c,v:'0'});for(let k=0;k<2;k++){for(let n=1;n<=9;n++)d.push({c,v:String(n)});d.push({c,v:'+2'},{c,v:'skip'},{c,v:'rev'})}}
  for(let k=0;k<4;k++)d.push({c:4,v:'wild'},{c:4,v:'+4'});
- for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+ for(let i=d.length-1;i>0;i--){const j=lcR(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
 function lcLab(cd){return cd.v==='skip'?LCI.skip:cd.v==='rev'?LCI.rev:cd.v==='wild'?'':cd.v}
 function lcCard(cd,cls=''){
  if(!cd)return'';
@@ -5422,10 +5426,11 @@ function lcMatch(cd){const top=LC.disc[LC.disc.length-1];return cd.c===4||cd.c==
    le Joker +4 se pose seulement si on n'a aucune carte de la couleur demandée */
 function lcOk(cd,H){return lcMatch(cd)&&(cd.v!=='+4'||!(H||[]).some(x=>x!==cd&&x.c===LC.col))}
 function lcWhy(cd){const n=LCC[LC.col]?LCC[LC.col].n.toLowerCase():'';if(cd.v==='+4'&&lcMatch(cd))return['Le Joker +4 est bloqué',`Il se pose seulement si tu n’as aucune carte ${n}`];return['Cette carte ne se pose pas',`Il faut la couleur ${n}, le même chiffre ou le même symbole`]}
-function lcPick(i){if(!LC.deck.length){const top=LC.disc.pop();LC.deck=LC.disc.map(x=>x.c===4?{c:4,v:x.v}:x);for(let k=LC.deck.length-1;k>0;k--){const j=rnd(k+1);[LC.deck[k],LC.deck[j]]=[LC.deck[j],LC.deck[k]]}LC.disc=[top];if(!LC.deck.length)return null}
+function lcPick(i){if(!LC.deck.length){const top=LC.disc.pop();LC.deck=LC.disc.map(x=>x.c===4?{c:4,v:x.v}:x);for(let k=LC.deck.length-1;k>0;k--){const j=lcR(k+1);[LC.deck[k],LC.deck[j]]=[LC.deck[j],LC.deck[k]]}LC.disc=[top];if(!LC.deck.length)return null}
  const cd=LC.deck.pop();LC.hands[i].push(cd);return cd}
-function lcIdle(){LC.over=true;clearTimeout(LC.t);LC.hands=[[]];LC.n=2;LC.ops=[];LC.disc=[];$('#lcOps').innerHTML='';$('#lcHand').innerHTML='';$('#lcDisc').innerHTML='';$('#lcDraw').innerHTML=lcBack();$('#lcMsg').textContent='';$('#lcStake').textContent='';$('#lcCol').style.background='transparent';$('#lcDir').textContent='';lcCtl()}
+function lcIdle(){LC.mp=false;LC.rng=null;LC.over=true;clearTimeout(LC.t);LC.hands=[[]];LC.n=2;LC.ops=[];LC.disc=[];$('#lcOps').innerHTML='';$('#lcHand').innerHTML='';$('#lcDisc').innerHTML='';$('#lcDraw').innerHTML=lcBack();$('#lcMsg').textContent='';$('#lcStake').textContent='';$('#lcCol').style.background='transparent';$('#lcDir').textContent='';lcCtl()}
 function lcNew(){
+ LC.mp=false;LC.rng=null;LC.out=null;LC.sa=null;LC.pend=null;
  const lv=MGDEF.lc.lv[MG.lv.lc];LC.n=lv.o+1;LC.deck=lcDeck();LC.disc=[];LC.hands=Array.from({length:LC.n},()=>[]);LC.dir=1;LC.turn=0;LC.over=false;LC.drawn=null;LC.said=false;LC.busy=false;
  const nm=[...LCBOT].sort(()=>Math.random()-.5),av=[...Array(AVAS.length).keys()].filter(i=>i!==(prof().opt.ava|0)).sort(()=>Math.random()-.5);
  LC.ops=Array.from({length:lv.o},(_,i)=>({n:nm[i],a:av[i]}));
@@ -5446,7 +5451,7 @@ function lcMsg(t){$('#lcMsg').textContent=t}
 function lcDraw(){
  const top=LC.disc[LC.disc.length-1];$('#lcDisc').innerHTML=lcCard(top);$('#lcCol').style.background=LCC[LC.col]?LCC[LC.col].h:'transparent';$('#lcCol').title=LCC[LC.col]?LCC[LC.col].n:'';
  $('#lcDir').innerHTML=LC.n>2?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:scaleX(${LC.dir})"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>`:'';
- $('#lcOps').innerHTML=LC.ops.map((o,i)=>{const h=LC.hands[i+1].length;return`<div class="lcop${LC.turn===i+1&&!LC.over?' on':''}${h===1?' last':''}" data-i="${i+1}"><span class="pav">${avaSVG(o.a)}</span><div><b>${esc(o.n)}</b><small>${h} carte${h>1?'s':''}</small></div><div class="lcfan">${Array.from({length:Math.min(h,8)},()=>'<i></i>').join('')}</div>${h===1?'<em>Dernière !</em>':''}</div>`}).join('');
+ $('#lcOps').innerHTML=LC.ops.map((o,i)=>{const h=LC.hands[i+1].length;return`<div class="lcop${LC.turn===i+1&&!LC.over?' on':''}${h===1?' last':''}${LC.mp&&LC.out&&LC.out[i+1]?' out':''}" data-i="${i+1}">${o.c?frAva(mtCard(o.c)):`<span class="pav">${avaSVG(o.a)}</span>`}<div><b>${esc(o.n)}</b><small>${LC.mp&&LC.out&&LC.out[i+1]?'Parti':`${h} carte${h>1?'s':''}`}</small></div><div class="lcfan">${Array.from({length:Math.min(h,8)},()=>'<i></i>').join('')}</div>${h===1?'<em>One !</em>':''}</div>`}).join('');
  const H=LC.hands[0];H.sort((a,b)=>a.c-b.c||String(a.v).localeCompare(String(b.v),'fr',{numeric:true}));
  const my=LC.turn===0&&!LC.over&&!LC.busy;
  const box=$('#lcHand'),W=box.clientWidth||340,cw=Math.min(70,W/4.6),n=H.length,step=n>1?Math.min(cw*.82,(W-cw-8)/(n-1)):0,x0=(W-(cw+step*(n-1)))/2;
@@ -5455,9 +5460,9 @@ function lcDraw(){
  lcCtl()}
 function lcCtl(){const my=LC.turn===0&&!LC.over&&!LC.busy&&MG.play;
  $('#lcPick').hidden=!!LC.drawn;$('#lcPick').disabled=!my;$('#lcKeep').hidden=!LC.drawn||!my;
- const last=$('#lcLast');last.disabled=!my||LC.hands[0].length!==2||LC.said;last.classList.toggle('said',LC.said);last.querySelector('b').textContent=LC.said?'Annoncé !':'Dernière carte !';
+ const last=$('#lcLast');last.disabled=!my||LC.hands[0].length!==2||LC.said;last.classList.toggle('said',LC.said);last.querySelector('b').textContent=LC.said?'Annoncé !':'One !';
  $('#lcDraw').classList.toggle('can',my&&!LC.drawn)}
-const lcNext=(i,k=1)=>((i+LC.dir*k)%LC.n+LC.n)%LC.n;
+const lcNext=(i,k=1)=>{if(!LC.mp||!LC.out)return((i+LC.dir*k)%LC.n+LC.n)%LC.n;let j=i;for(let s=0;s<LC.n*4&&k>0;s++){j=((j+LC.dir)%LC.n+LC.n)%LC.n;if(!LC.out[j])k--}return j};
 async function lcFly(fromEl,toEl,html,dur=320){
  if(RM||!fromEl||!toEl)return;
  const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect(),d=$('#lcDisc').getBoundingClientRect(),w=d.width||70,h=d.height||100;
@@ -5471,22 +5476,23 @@ async function lcPlay(i,idx,chosen){
  H.splice(idx,1);LC.drawn=null;
  await lcFly(from,$('#lcDisc'),lcCard(cd),i===0?320:460);SFX.card&&SFX.card();
  LC.disc.push(cd);LC.col=cd.c===4?chosen:cd.c;
- if(i===0&&H.length===1&&!LC.said){lcDraw();toast('Tu as oublié de dire « Dernière carte ! »','+2 cartes de pénalité','tip');lcPick(0);lcPick(0)}
- LC.said=false;
+ if(LC.mp?(H.length===1&&!LC.sa[i]):(i===0&&H.length===1&&!LC.said)){lcDraw();toast(i===0?'Tu as oublié de dire « One ! »':`${LC.ops[i-1].n} a oublié de dire « One ! »`,'+2 cartes de pénalité','tip');lcPick(i);lcPick(i)}
+ LC.said=false;if(LC.sa)LC.sa[i]=false;
  const nm=k=>k===0?'Tu':LC.ops[k-1].n;
- if(!H.length){LC.over=true;lcDraw();lcMsg(i===0?'Plus de cartes : tu gagnes !':`${nm(i)} n’a plus de cartes`);mgEnd(i===0?'w':'l');return}
+ if(!H.length){LC.over=true;lcDraw();lcMsg(i===0?'Plus de cartes : tu gagnes !':`${nm(i)} n’a plus de cartes`);mgEnd(i===0?'w':'l');if(LC.mp)ocEnd();return}
  let nx=lcNext(i),msg='';
- const duo=LC.n===2;
+ const duo=(LC.mp&&LC.out?LC.out.filter(x=>!x).length:LC.n)===2;
  if(cd.v==='rev'){LC.dir*=-1;nx=lcNext(i);msg=duo?'':'Le sens du jeu change'}
  else if(cd.v==='skip'){if(!duo){const v=lcNext(i);nx=lcNext(i,2);msg=v===0?'Tu passes ton tour':`${nm(v)} passe son tour`}}
  else if(cd.v==='+2'||cd.v==='+4'){const v=lcNext(i),k=cd.v==='+2'?2:4;for(let j=0;j<k;j++)lcPick(v);nx=duo?v:lcNext(i,2);msg=v===0?(duo?`Tu pioches ${k} cartes`:`Tu pioches ${k} cartes et tu passes ton tour`):`${nm(v)} pioche ${k} cartes`}
  if(cd.c===4)msg=(msg?msg+' · ':'')+'couleur : '+LCC[LC.col].n;
- if(i>0&&H.length===1)msg=`${nm(i)} : « Dernière carte ! »`+(msg?' · '+msg:'');
+ if(i>0&&H.length===1)msg=`${nm(i)} : « One ! »`+(msg?' · '+msg:'');
  lcGo(nx,msg)}
 function lcGo(nx,msg=''){LC.turn=nx;LC.drawn=null;lcDraw();
  if(LC.over||!MG.play)return;
- if(nx===0){LC.busy=false;lcDraw();lcMsg(msg?msg+' · à toi':'À toi de jouer');return}
+ if(nx===0){LC.busy=false;lcDraw();lcMsg(msg?msg+' · à toi':'À toi de jouer');if(LC.mp)ocMyTurn();return}
  lcMsg(msg||`Au tour de ${LC.ops[nx-1].n}`);
+ if(LC.mp){LC.busy=false;lcCtl();OC.turnAt=Date.now();ocCd();setTimeout(ocPull,0);return}
  LC.busy=true;lcCtl();LC.t=setTimeout(()=>lcBot(nx),D(1350))}
 function lcBest(i){
  const H=LC.hands[i],ok=H.map((c,k)=>[c,k]).filter(([c])=>lcOk(c,H));if(!ok.length)return null;
@@ -5508,17 +5514,227 @@ async function lcTap(idx){
  if(LC.drawn&&cd!==LC.drawn){toast('Pose la carte piochée','ou touche Garder pour passer ton tour','tip');return}
  if(!lcOk(cd,LC.hands[0])){const w=lcWhy(cd);toast(w[0],w[1],'tip');return}
  LC.busy=true;lcCtl();let col;if(cd.c===4){col=await lcColor();if(LC.over||LC.turn!==0){LC.busy=false;return}}
- await lcPlay(0,idx,col)}
+ if(LC.mp)ocMine('P'+cd.c+cd.v+','+(col==null?'':col));
+ await lcPlay(0,LC.hands[0].indexOf(cd),col)}
 async function lcPickMe(){
  if(LC.turn!==0||LC.over||LC.busy||LC.drawn||!MG.play)return;
+ if(LC.mp)ocMine('D');
  const cd=lcPick(0);if(!cd)return;LC.busy=true;await lcFly($('#lcDraw'),$('#lcHand'),lcCard(cd),280);LC.busy=false;
  if(lcOk(cd,LC.hands[0])){LC.drawn=cd;lcDraw();lcMsg('Tu peux poser la carte piochée, ou la garder')}
  else{lcDraw();lcMsg('Elle ne se pose pas : tu la gardes');LC.busy=true;lcCtl();setTimeout(()=>{lcGo(lcNext(0))},D(950))}}
 $('#lcHand').addEventListener('click',e=>{const b=e.target.closest('.lchc');if(b)lcTap(+b.dataset.i)});
 $('#lcDraw').onclick=lcPickMe;$('#lcPick').onclick=lcPickMe;
-$('#lcKeep').onclick=()=>{if(!LC.drawn||LC.turn!==0||LC.busy)return;LC.drawn=null;lcGo(lcNext(0))};
-$('#lcLast').onclick=()=>{if(LC.turn!==0||LC.hands[0].length!==2)return;LC.said=true;toast('Dernière carte !','Tu peux poser ton avant-dernière carte','ok');lcCtl()};
+$('#lcKeep').onclick=lcKeepMe;
+$('#lcLast').onclick=()=>{if(LC.turn!==0||LC.hands[0].length!==2||LC.said)return;LC.said=true;if(LC.mp){LC.sa[0]=true;ocMine('U')}toast('One !','Tu peux poser ton avant-dernière carte','ok');lcCtl()};
 addEventListener('resize',()=>{if(MG.k==='lc'&&!LC.over)lcDraw()});
+
+/* ---------- One entre amis (le jeu des 4 couleurs, en direct, 2 à 4 joueurs) ----------
+   Même principe que la table de blackjack : chacun publie son état « oc » par NET, et l'hôte relaie tout.
+   Hôte  : {v,r:'h',n,c,ps:[{id,n,c}],b,pl,gid,sd,aa:{id:[coups]},sk:{id:nb},t0}
+   Invité: {v,r:'g',n,c,h,gid,a,ok}   (ok : il a assez de coins pour la mise)
+   ps : joueurs dans l'ordre du jeu, l'hôte en premier ; b : mise de chacun, le gagnant rafle toutes les mises ;
+   gid : numéro de la partie ; sd : graine du paquet ; a : mes coups de la partie gid, dans l'ordre :
+   'U' One !, 'D' piocher, 'K' garder la carte piochée, 'C<couleur>' couleur du Joker de départ,
+   'P<couleur><valeur>,<couleur choisie>' poser une carte.
+   Les cartes viennent de la graine et chacun rejoue les coups dans l'ordre : tous les téléphones ont la même partie,
+   chacun ne voit que ses cartes. Un joueur parti est retiré à son tour (décision de l'hôte : sk). Le dernier en jeu gagne. */
+const OCV=1,OCN=4,OCTURN=30000;
+const LCM={mode:'bot'};
+const OC={on:false,host:false,hid:null,ps:[],b:10,pl:false,gid:0,sd:0,aa:{},sk:{},a:[],cons:{},jn:null,jnAt:0,hostSeen:0,qk:false,t0:0,turnAt:0,tmr:0,tick:0,lsig:'',hn:'',apl:false};
+const ocAll=()=>NET.others('oc').filter(x=>x.st.v===OCV);
+const ocSt=id=>{const x=ocAll().find(y=>y.id===id);return x?x.st:null};
+const ocTabs=()=>ocAll().filter(x=>x.st.r==='h'&&Array.isArray(x.st.ps)&&!x.st.ps.some(p=>p.id===NET.id)).sort((a,b)=>(b.st.ps.length-a.st.ps.length)||((+a.st.t0||0)-(+b.st.t0||0)));
+const ocMyAv=()=>$('#mPav')?$('#mPav').innerHTML.replace(/<svg class="pfr[\s\S]*?<\/svg>/,''):'';
+function ocPub(){
+ if(!NET.ok)return;if(!OC.on&&!OC.jn){NET.set('oc',null);return}
+ const o={v:OCV,n:lbNm(nickOf())||'Joueur',c:mtMe(),gid:OC.gid,a:OC.a.slice(0,300),ok:S.bal>=OC.b};
+ NET.set('oc',OC.host?{...o,r:'h',ps:OC.ps,b:OC.b,pl:OC.pl?1:0,sd:OC.sd,aa:OC.aa,sk:OC.sk,t0:OC.t0}:{...o,r:'g',h:OC.hid||OC.jn});
+}
+function lcModes(){return NET.ok?`<div class="seg q4mode">${[['bot','Contre des bots'],['amis','Avec mes amis']].map(([m,t])=>`<button data-md="${m}" class="${LCM.mode===m?'on':''}">${t}</button>`).join('')}</div>`:''}
+function lcModeBind(box){box.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(LCM.mode===b.dataset.md)return;LCM.mode=b.dataset.md;if(LCM.mode==='bot'&&(OC.on||OC.jn))ocLeave();SFX.chip();if(NET.fb.on)NET.fbTick();mgLobby('lc',MG.lres)})}
+const ocLsig=()=>JSON.stringify([OC.on,OC.jn,OC.qk,OC.b,OC.pl,S.bal>=OC.b,OC.ps.map(p=>[p.id,p.n,OC.host&&p.id!==NET.id?(ocSt(p.id)||{}).ok:0]),ocTabs().map(x=>[x.id,mtNm(x.st),x.st.ps.length,x.st.pl,x.st.b])]);
+function ocLob(res){
+ const box=$('#lcLob');if(!box)return;box.hidden=false;
+ const head=`<div class="mgcard"><div class="mghero gt-lc" aria-hidden="true">${lcArt()}</div>${res||`<h2>One</h2><p class="mgdesc">Avec tes amis, de 2 à 4. Chacun mise la même somme : le premier qui pose sa dernière carte rafle toutes les mises.</p>`}${lcModes()}`;
+ let body='';
+ if(!OC.on){
+  const fb=!NET.R,nf=fb?[...AMI.fr.values()].filter(f=>!f.gone).length:1,tabs=ocTabs(),best=tabs.filter(x=>x.st.ps.length<OCN&&!x.st.pl)[0];
+  const sub=OC.jn?`On t’assoit à la table de ${esc(OC.hn)}…`:OC.qk?'Recherche des tables de tes amis…':fb&&!nf?'Ajoute d’abord tes potes dans Amis':best?`${esc(mtNm(best.st))} a une table ouverte · touche pour t’asseoir`:'Ouvre ta table, tes amis te rejoignent';
+  body=`<button class="btn pri mggo" data-oc="quick"${OC.jn||OC.qk?' disabled':''}><b>Jouer avec mes amis</b><small>${sub}</small></button>
+  ${tabs.length>1?`<h3>Tables de tes amis</h3><div class="q4list">${tabs.map(x=>{const n=x.st.ps.length;return`<div class="q4p"><span><b>Table de ${esc(mtNm(x.st))}</b><small>${n} joueur${n>1?'s':''} sur ${OCN}${x.st.pl?' · partie en cours':''} · mise ${fmt(+x.st.b||0)}</small></span><button class="btn pri" data-oc="join" data-id="${esc(x.id)}"${n>=OCN||x.st.pl||OC.jn?' disabled':''}>Rejoindre</button></div>`}).join('')}</div>`:''}
+  ${fb&&!nf?'<button class="btn" data-oc="fr" style="width:100%;margin-top:8px">Ajouter des amis</button>':''}`;
+ }else{
+  const n=OC.ps.length,me=NET.id;
+  const rows=OC.ps.map(p=>{const st=OC.host&&p.id!==me?ocSt(p.id):null,poor=!!st&&st.ok===false;
+   return`<div class="q4p">${frAva(p.id===me?mtMe():mtCard(p.c))}<span><b>${esc(p.n)}${p.id===OC.hid?' · hôte':''}</b><small>${p.id===me?'Toi':poor?'Pas assez de coins':'À table'}</small></span></div>`}).join('');
+  const bets=OC.host?`<h3>Mise de chacun</h3><div class="mgbets">${MGB.map(v=>`<button data-b="${v}" class="${v===OC.b?'on':''}" ${v>S.bal?'disabled':''} aria-label="Miser ${fmt(v)}">${chipSVG(v)}</button>`).join('')}</div>`:`<h3>Mise de chacun : ${fmt(OC.b)} coins</h3>`;
+  const canGo=OC.host&&n>=2&&S.bal>=OC.b&&OC.ps.every(p=>p.id===me||(ocSt(p.id)||{}).ok!==false);
+  body=`<h3>Table de ${esc(OC.host?(lbNm(nickOf())||'toi'):OC.hn)} · ${n} joueur${n>1?'s':''} sur ${OCN}</h3><div class="q4list">${rows}</div>${bets}
+  <p class="mggain">Si tu gagnes : <b>+${fmt(OC.b*Math.max(1,n-1))}</b> coins${n<2?' (dès 2 joueurs)':''}</p>
+  ${OC.host?`<button class="btn pri mggo" data-oc="go"${canGo?'':' disabled'}><b>Lancer la partie</b><small>${n<2?'Attends au moins un ami':S.bal<OC.b?'Pas assez de coins':'Mise '+fmt(OC.b)+' coins'}</small></button>`:`<p class="mgrec">En attente du lancement par ${esc(OC.hn)}…${S.bal<OC.b?' Il te faut '+fmt(OC.b)+' coins.':''}</p>`}
+  <button class="btn" data-oc="leave" style="width:100%;margin-top:8px">Quitter la table</button>`;
+ }
+ box.innerHTML=head+body+'</div>';
+ lcModeBind(box);
+ box.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>{const k=b.dataset.oc;
+  if(k==='quick')ocQuick();else if(k==='join')ocJoin(b.dataset.id);else if(k==='fr')openFriends();else if(k==='go')ocGo();else if(k==='leave'){ocLeave();ocLob(MG.lres)}});
+ box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{OC.b=+b.dataset.b;MG.bet=OC.b;SFX.chip();ocPub();ocLob(res)});
+ OC.lsig=ocLsig();
+}
+async function ocQuick(){
+ if(OC.on||OC.jn||OC.qk)return;
+ if(!nickOf()){toast('Choisis d’abord ton pseudo','C’est le nom que verront tes amis','tip');openPro();return}
+ if(!NET.R&&![...AMI.fr.values()].some(f=>!f.gone)){toast('Ajoute d’abord tes potes','Seuls tes amis peuvent s’asseoir à ta table','tip');openFriends();return}
+ OC.qk=true;ocLob(MG.lres);if(NET.fb.on)NET.fbTick();await wait(350);
+ for(const t0=Date.now();Date.now()-t0<3000;){if(NET.R||(NET.fb.on&&NET.fbReady()))break;await wait(200)}
+ OC.qk=false;const t=ocTabs().find(x=>x.st.ps.length<OCN&&!x.st.pl);if(t)ocJoin(t.id);else ocOpen();
+}
+function ocOpen(){OC.host=true;OC.hid=NET.id;OC.t0=Date.now();OC.ps=[{id:NET.id,n:lbNm(nickOf())||'Joueur',c:mtMe()}];
+ OC.b=MGB.includes(MG.bet)&&MG.bet<=S.bal?MG.bet:(MGB.filter(v=>v<=S.bal).pop()||MGB[0]);OC.gid=0;OC.pl=false;OC.aa={};OC.sk={};ocEnter()}
+function ocJoin(id){const st=ocSt(id);if(!st||st.r!=='h'||OC.on||OC.jn)return;
+ if(st.ps.length>=OCN){toast('Table complète',`${OCN} joueurs au plus`,'tip');return}if(st.pl){toast('Partie en cours','Réessaie à la fin de la partie','tip');return}
+ OC.jn=id;OC.hn=mtNm(st);OC.jnAt=Date.now();OC.host=false;OC.hid=null;OC.gid=st.gid|0;OC.b=+st.b||OC.b;OC.a=[];ocPub();ocLob(MG.lres)}
+function ocEnter(){if(!OC.host){OC.hid=OC.jn;OC.jn=null}OC.on=true;OC.a=[];OC.hostSeen=Date.now();clearInterval(OC.tick);OC.tick=setInterval(ocTick,500);ocPub();try{frPub(true)}catch(e){}SFX.chip();if(MG.k==='lc'&&!MG.play)ocLob(MG.lres)}
+function ocLeave(why){
+ clearInterval(OC.tick);clearTimeout(OC.tmr);
+ Object.assign(OC,{on:false,host:false,hid:null,jn:null,ps:[],pl:false,a:[],aa:{},sk:{},cons:{},qk:false});
+ NET.set('oc',null);try{frPub(true)}catch(e){}if(why)toast(why[0],why[1]||'','tip');
+}
+/* la table s'arrête en pleine partie (hôte parti, connexion perdue) : chacun récupère sa mise */
+function ocAbort(why){
+ if(MG.play&&LC.mp&&!LC.over){LC.over=true;clearTimeout(OC.tmr);lcDraw();lcMsg(why[0]);mgEnd('d')}
+ ocLeave(why);
+}
+function ocGo(){
+ if(!OC.host||OC.pl||MG.play)return;if(OC.ps.length<2)return;if(S.bal<OC.b){toast('Plus assez de coins','Choisis une mise plus petite','tip');return}
+ OC.gid++;OC.sd=(crypto.getRandomValues(new Uint32Array(1))[0]>>>1)||7;OC.aa={};OC.sk={};OC.a=[];OC.cons={};OC.pl=true;ocPub();ocStart();
+}
+function ocStart(){
+ const me=NET.id,g=OC.ps.findIndex(p=>p.id===me);if(g<0)return;
+ if(S.bal<OC.b){toast('Plus assez de coins pour cette partie','Tu quittes la table','tip');ocLeave();ocLob(MG.lres);return}
+ const P=mgP('lc');MG.bet=OC.b;S.bal-=OC.b;P.n++;P.bet+=OC.b;MG.play=true;MG.k='lc';MG.m=OC.ps.length;save();mgBal();
+ $('#lcLob').hidden=true;lcNewMp(g);
+}
+function ocEnd(){clearTimeout(OC.tmr);OC.pl=false;if(OC.host)ocPub()}
+function ocHostTick(){
+ const me=NET.id,gs=ocAll().filter(x=>x.st.r==='g'&&x.st.h===me);let ch=false;
+ if(!OC.pl)for(const x of gs){if(OC.ps.length>=OCN)break;if(OC.ps.some(p=>p.id===x.id))continue;
+  OC.ps.push({id:x.id,n:mtNm(x.st),c:mtCard(x.st.c)});ch=true;SFX.chip();toast(`${mtNm(x.st)} s’assoit à ta table`,'','ok')}
+ OC.ps=OC.ps.filter(p=>{if(p.id===me)return true;const x=gs.find(y=>y.id===p.id);
+  if(x){const n=mtNm(x.st);if(n!==p.n){p.n=n;ch=true}return true}
+  if(OC.pl)return true;ch=true;toast(`${p.n} a quitté la table`,'','tip');return false});
+ if(!OC.pl&&OC.ps.length===1&&!MG.play){const o=ocTabs().find(x=>x.st.ps.length<OCN&&!x.st.pl&&((+x.st.t0||0)<OC.t0||((+x.st.t0||0)===OC.t0&&x.id<me)));
+  if(o){const nm=mtNm(o.st);ocLeave();toast(`${nm} a aussi ouvert une table`,'On t’assoit à la sienne','tip');ocJoin(o.id);return}}
+ if(OC.pl){const aa={[me]:OC.a.slice()};
+  for(const p of OC.ps){if(p.id===me)continue;const st=ocSt(p.id);let L=st&&st.r==='g'&&st.gid===OC.gid&&Array.isArray(st.a)?st.a.slice(0,300).map(String):(OC.aa[p.id]||[]);
+   if((OC.aa[p.id]||[]).length>L.length)L=OC.aa[p.id];if(OC.sk[p.id]!=null)L=L.slice(0,OC.sk[p.id]);aa[p.id]=L}
+  if(JSON.stringify(aa)!==JSON.stringify(OC.aa)){OC.aa=aa;ch=true}}
+ if(ch)ocPub();
+}
+function ocGuestTick(){
+ const hs=ocSt(OC.hid),me=NET.id;
+ if(hs&&hs.r==='h'&&Array.isArray(hs.ps)&&hs.ps.some(p=>p.id===me)){OC.hostSeen=Date.now();OC.hn=mtNm(hs)}
+ else{const fr=NET.fb.on&&NET.fbFresh(NET.fb.P.get(OC.hid));
+  if(Date.now()-OC.hostSeen>(NET.R?6000:fr?3000:15000)){const w=hs?['Tu as quitté la table',`La table de ${OC.hn} t’a retiré`]:['La table est fermée',`${OC.hn} a quitté la table`];
+   if(MG.play&&LC.mp&&!LC.over)ocAbort([w[0],'Ta mise t’est rendue']);else{ocLeave(w);if(MG.k==='lc'&&!MG.play)ocLob(MG.lres)}}return}
+ const ps=hs.ps.filter(p=>p&&typeof p.id==='string').slice(0,OCN).map(p=>({id:p.id,n:mtNm({n:p.n}),c:p.c}));
+ if(!OC.pl&&JSON.stringify(ps)!==JSON.stringify(OC.ps))OC.ps=ps;
+ if(!OC.pl&&MGB.includes(+hs.b))OC.b=+hs.b;
+ if(hs.pl&&(hs.gid|0)>OC.gid&&!MG.play){OC.ps=ps;OC.gid=hs.gid|0;OC.sd=hs.sd|0;OC.b=+hs.b||OC.b;OC.a=[];OC.cons={};OC.pl=true;ocPub();ocStart();return}
+ if((hs.gid|0)>OC.gid&&!hs.pl)OC.gid=hs.gid|0;
+ if(OC.pl&&hs.gid===OC.gid&&MG.play&&LC.mp&&!LC.over){const sk=hs.sk||{};
+  if(sk[me]!=null&&OC.a.length>sk[me]){ocAbort(['Connexion perdue pendant ton tour','Ta mise t’est rendue']);return}
+  for(const id in sk)if((OC.cons[id]|0)>sk[id]){ocAbort(['Connexion perdue','Ta mise t’est rendue']);return}}
+}
+function ocTick(){
+ if(OC.jn&&!OC.on){const st=ocSt(OC.jn);
+  if(st&&st.r==='h'&&Array.isArray(st.ps)&&st.ps.some(p=>p.id===NET.id)){OC.ps=st.ps;if(MGB.includes(+st.b))OC.b=+st.b;ocEnter();return}
+  if(!st||Date.now()-OC.jnAt>20000){OC.jn=null;ocPub();toast('Pas de réponse de la table','Réessaie dans un instant','tip');if(MG.k==='lc'&&!MG.play)ocLob(MG.lres)}
+  return}
+ if(!OC.on)return;
+ if(OC.host)ocHostTick();else ocGuestTick();
+ if(!OC.on)return;
+ if(LC.mp&&!LC.over&&MG.play)ocPull();
+ ocCd();
+ if(MG.k==='lc'&&!MG.play&&!$('#lcLob').hidden&&ocLsig()!==OC.lsig)ocLob(MG.lres);
+}
+function ocNet(){
+ if(OC.on||OC.jn)return ocTick();
+ if(MG.k==='lc'&&LCM.mode==='amis'&&!MG.play&&!$('#lcLob').hidden&&ocLsig()!==OC.lsig)ocLob(MG.lres);
+}
+/* ---------- la partie ---------- */
+const lcR=n=>LC.rng?Math.floor(LC.rng()*n):rnd(n);
+function lcNewMp(me){
+ const n=OC.ps.length;
+ Object.assign(LC,{mp:true,n,me,rng:mb32(OC.sd),disc:[],dir:1,over:false,drawn:null,said:false,busy:false,pend:null,sa:Array(n).fill(false),out:Array(n).fill(false)});
+ LC.deck=lcDeck();LC.hands=Array.from({length:n},()=>[]);
+ LC.L=g=>((g-me)%n+n)%n;LC.G=l=>(l+me)%n;
+ LC.ops=Array.from({length:n-1},(_,i)=>{const p=OC.ps[LC.G(i+1)];return{n:p.n,c:p.c,id:p.id}});
+ for(let k=0;k<7;k++)for(let g=0;g<n;g++)lcPick(LC.L(g));
+ let top;for(;;){top=LC.deck.pop();if(top.v!=='+4')break;LC.deck.splice(lcR(LC.deck.length+1),0,top)}LC.disc.push(top);LC.col=top.c;
+ $('#lcDraw').innerHTML=lcBack();OC.cons={};OC.turnAt=Date.now();lcDraw();SFX.shuffle&&SFX.shuffle();
+ const f=LC.L(0),v=top.v,fn=f===0?'Tu':LC.ops[f-1].n;
+ if(v==='wild'){LC.pend='col';lcGo(f,f===0?'Carte de départ : Joker. Choisis la couleur':`Carte de départ : Joker. ${fn} choisit la couleur`);return}
+ if(v==='skip'){lcGo(lcNext(f),`Carte de départ : Passe. ${f===0?'Tu passes ton tour':fn+' passe son tour'}`);return}
+ if(v==='+2'){lcPick(f);lcPick(f);lcGo(lcNext(f),`Carte de départ : +2. ${f===0?'Tu pioches 2 cartes':fn+' pioche 2 cartes'}`);return}
+ if(v==='rev'){LC.dir=-1;lcGo(lcNext(f),'Carte de départ : Sens. On joue dans l’autre sens');return}
+ lcGo(f,f===0?'':`${fn} commence`);
+}
+function ocMine(a){OC.a.push(a);clearTimeout(OC.tmr);ocPub()}
+function ocMyTurn(){
+ clearTimeout(OC.tmr);OC.turnAt=Date.now();
+ if(LC.pend==='col'){LC.busy=true;lcCtl();lcColor().then(c=>{if(!LC.mp||LC.over||LC.turn!==0)return;ocMine('C'+c);LC.col=c;LC.pend=null;LC.busy=false;lcDraw();lcMsg(`Couleur : ${LCC[c].n} · à toi`);ocMyTurn()});return}
+ OC.tmr=setTimeout(ocTimeout,OCTURN);
+}
+async function ocTimeout(){
+ if(!LC.mp||LC.over||LC.turn!==0||!MG.play)return;
+ if(LC.busy){OC.tmr=setTimeout(ocTimeout,2000);return}
+ if(LC.drawn){toast('Temps écoulé','Tu gardes la carte piochée','tip');lcKeepMe();return}
+ toast('Temps écoulé','Tu pioches une carte','tip');await lcPickMe();
+ if(LC.mp&&LC.drawn&&LC.turn===0){clearTimeout(OC.tmr);OC.tmr=setTimeout(ocTimeout,8000)}
+}
+function lcKeepMe(){if(!LC.drawn||LC.turn!==0||LC.busy)return;if(LC.mp)ocMine('K');LC.drawn=null;lcGo(lcNext(0))}
+/* coup suivant d'un autre joueur : relayé par l'hôte (ou lu chez l'invité par l'hôte) */
+async function ocPull(){
+ if(OC.apl||!LC.mp||LC.over||!MG.play)return;
+ const l=LC.turn;if(l===0||!LC.ops[l-1])return;
+ const who=LC.ops[l-1].id,k=OC.cons[who]|0,hs=OC.host?null:ocSt(OC.hid);
+ const aa=OC.host?OC.aa:hs&&hs.gid===OC.gid?hs.aa||{}:null,sk=OC.host?OC.sk:hs&&hs.gid===OC.gid?hs.sk||{}:{};
+ const A=aa&&Array.isArray(aa[who])?aa[who]:[];
+ let f=null;
+ if(A.length>k){OC.cons[who]=k+1;OC.turnAt=Date.now();f=()=>ocApply(l,String(A[k]))}
+ else if(sk[who]!=null&&k>=sk[who])f=()=>ocOut(l);
+ else if(OC.host&&(!ocSt(who)||Date.now()-OC.turnAt>OCTURN+15000)){OC.sk[who]=k;OC.aa[who]=(OC.aa[who]||[]).slice(0,k);ocPub();f=()=>ocOut(l)}
+ if(!f)return;
+ OC.apl=true;try{await f()}finally{OC.apl=false}
+ return ocPull();
+}
+async function ocApply(l,a){
+ const H=LC.hands[l],nm=LC.ops[l-1].n;
+ if(LC.pend==='col'){const c=a[0]==='C'?+a.slice(1):NaN;if(c>=0&&c<4){LC.col=c;LC.pend=null;lcDraw();lcGo(l,`${nm} choisit : ${LCC[c].n.toLowerCase()}`)}return}
+ if(a==='U'){if(H.length===2)LC.sa[l]=true;return}
+ if(a==='D'){if(LC.drawn)return;const cd=lcPick(l);lcDraw();await lcFly($('#lcDraw'),$(`#lcOps [data-i="${l}"] .pav`),lcBack(),260);
+  if(!cd)return;if(lcOk(cd,H)){LC.drawn=cd;lcMsg(`${nm} a pioché…`);return}
+  lcGo(lcNext(l),`${nm} pioche`);return}
+ if(a==='K'){if(!LC.drawn)return;LC.drawn=null;lcGo(lcNext(l),`${nm} garde sa carte`);return}
+ const m=/^P([0-4])([^,]+),([0-3]?)$/.exec(a);if(!m)return;
+ const c=+m[1],v=m[2];let idx=-1;
+ if(LC.drawn){if(LC.drawn.c===c&&LC.drawn.v===v)idx=H.indexOf(LC.drawn)}else idx=H.findIndex(x=>x.c===c&&x.v===v);
+ if(idx<0||!lcOk(H[idx],H))return;
+ await lcPlay(l,idx,c===4?(m[3]===''?0:+m[3]):undefined);
+}
+/* un joueur parti : ses cartes sortent du jeu et on saute son tour ; le dernier en jeu gagne */
+async function ocOut(l){
+ if(LC.out[l])return;const nm=LC.ops[l-1].n;LC.out[l]=true;LC.hands[l]=[];LC.drawn=null;LC.pend=null;
+ const on=[...Array(LC.n).keys()].filter(i=>!LC.out[i]);
+ if(on.length===1){LC.over=true;lcDraw();if(on[0]===0){lcMsg(`${nm} est parti : tu gagnes la partie`);mgEnd('w')}else{lcMsg(`${LC.ops[on[0]-1].n} gagne la partie`);mgEnd('l')}ocEnd();return}
+ lcGo(lcNext(l),`${nm} a quitté la partie`);
+}
+function ocCd(){
+ if(!LC.mp||LC.over||!MG.play)return;const e=$('#lcStake');if(!e)return;
+ const s=OC.ps.length>1?Math.max(0,Math.ceil((OCTURN-(Date.now()-OC.turnAt))/1000)):0;
+ e.innerHTML=`Mise <b>${fmt(MG.bet)}</b> · pot ${fmt(MG.bet*LC.n)}${s?` · ${s} s`:''}`;
+}
 
 /* ---------------- Courses : 6 chevaux, cotes fixes ----------------
    Chaque cheval a une valeur (sa forme). Le temps d'arrivée = valeur + part de hasard.
@@ -5960,7 +6176,7 @@ const FRCAN=!!FB_CONF&&!(window.claude&&typeof window.claude.use==='function');
 const AMI={on:false,code:'',csig:'',sig:'',seenAt:0,pubAt:0,sentAt:0,err:'',coding:0,pubW:0,sumT:0,sumDone:false,inv:'',
  fr:new Map(),req:new Map(),sent:new Map(),gift:new Map(),defi:new Map(),first:{}};
 let FBX=null,frAN=0;
-const FRG={bjt:'Blackjack entre amis',bj:'Blackjack',am:'Mise à Mort',sl:'Machines à sous',rl:'Roulette',cr:'Envol',lc:'Dernière Carte',q4:'Quatre en ligne',hr:'Courses',cz:'Cascade',gw:'Grande Roue',tk:'Tickets à gratter'};
+const FRG={bjt:'Blackjack entre amis',bj:'Blackjack',am:'Mise à Mort',sl:'Machines à sous',rl:'Roulette',cr:'Envol',lc:'One',one:'One',q4:'Quatre en ligne',hr:'Courses',cz:'Cascade',gw:'Grande Roue',tk:'Tickets à gratter'};
 try{const q=new URLSearchParams(location.search).get('ami');if(q){AMI.inv=String(q).toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);history.replaceState(history.state,'',location.pathname)}}catch(e){}
 const frOK=()=>!!(FBX&&UID&&AMI.on);
 const frCodeF=c=>c?c.slice(0,4)+'-'+c.slice(4):'';
@@ -6887,7 +7103,7 @@ relayout();
 const ro=new ResizeObserver(()=>relayout());ro.observe($('#rim'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
 showMenu();
-const cloudP=cloudInit();NET.sub(q4Net);NET.sub(mtNet);NET.init();
+const cloudP=cloudInit();NET.sub(q4Net);NET.sub(mtNet);NET.sub(ocNet);NET.init();
 if(LVNEW)setTimeout(()=>toast('Nouveau : les niveaux',`Tu es déjà niveau ${lvOf(S.xp).L} · touche ton niveau dans le menu`,'lvl'),900);
 if((S.opt.tut||0)<TUT_V)setTimeout(()=>{if((S.opt.tut||0)<TUT_V&&$('#tut').hidden)openTut()},500);
 PZ.h0=S.st.h;PZ.b0=S.bal;newsCheck();
