@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Petite icône des rappels : un pique blanc (Android la colore en or) -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M12,2.5C9.6,6 4.5,9 4.5,13.2c0,2.5 2,4.3 4.2,4.3c1.2,0 2.2,-0.5 2.8,-1.2c-0.2,2.1 -1,3.5 -2.6,4.7h6.2c-1.6,-1.2 -2.4,-2.6 -2.6,-4.7c0.6,0.7 1.6,1.2 2.8,1.2c2.2,0 4.2,-1.8 4.2,-4.3C19.5,9 14.4,6 12,2.5z"/>
-</vector>
