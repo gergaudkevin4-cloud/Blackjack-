@@ -1,7 +1,7 @@
 {
  "name": "Fortune Foundry",
  "short_name": "Fortune Foundry",
- "description": "Fortune Foundry : plateau de mini-jeux de casino gratuits, sans argent réel. Blackjack, machines à sous, roulette, Envol, Mise à Mort, courses de chevaux, tickets à gratter et plus.",
+ "description": "Fortune Foundry : duels et casino gratuits, sans argent réel. Poker, billard, mots, dés, One… contre des bots, tes amis ou des inconnus, et blackjack, roulette, machines à sous, tickets à gratter.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",

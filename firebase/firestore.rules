@@ -20,10 +20,11 @@ service cloud.firestore {
       allow read: if true;
       allow delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nm','t','sm','ss','best','n','last','bal','ser','jp','sv'])
+        && request.resource.data.keys().hasOnly(['nm','t','sm','ss','best','n','last','bal','ser','jp','sv','du'])
         && request.resource.data.nm is string && request.resource.data.nm.size() <= 16
         && request.resource.data.bal is int && request.resource.data.bal >= 0 && request.resource.data.bal <= 1000000000000
         && request.resource.data.ser is int && request.resource.data.ser <= 10000
+        && (!('du' in request.resource.data) || (request.resource.data.du is int && request.resource.data.du >= 0 && request.resource.data.du <= 100000))
         && request.resource.data.t is int;
     }
 
@@ -98,16 +99,26 @@ service cloud.firestore {
       }
     }
 
-    // ---------- jeu à plusieurs en direct (blackjack entre amis, Quatre en ligne) ----------
-    // Chaque joueur a une seule fiche : son pseudo, l'heure (battement toutes les 15 s) et ses états de jeu en JSON.
-    // Seuls ses amis peuvent la lire, et lui seul peut l'écrire.
+    // ---------- jeu à plusieurs en direct (duels, poker, blackjack entre amis) ----------
+    // Chaque joueur a une seule fiche, que lui seul peut écrire : pseudo, heure (battement toutes les 15 s),
+    // états de jeu en JSON (s), joueurs à qui il s'adresse (to : son hôte, ses invités, l'ami qu'il défie)
+    // et l'heure de sa table si elle est ouverte à tous (o, sinon 0).
+    // Qui peut la lire : lui, ses amis, les joueurs de « to », et tout le monde si sa table est ouverte.
     match /net/{uid} {
-      allow read: if signed() && (me() == uid || friendOf(uid));
+      allow get: if signed() && (me() == uid || friendOf(uid));
+      allow get: if signed() && me() in resource.data.to;
+      allow get: if signed() && resource.data.o > 0;
+      // deux recherches seulement : « ce qui m'est adressé » et « les tables ouvertes »
+      allow list: if signed() && request.query.limit <= 40 && me() in resource.data.to;
+      allow list: if signed() && request.query.limit <= 40 && resource.data.o > 0;
       allow delete: if signed() && me() == uid;
       allow create, update: if signed() && me() == uid
-        && request.resource.data.keys().hasOnly(['nm','t','s'])
+        && request.resource.data.keys().hasOnly(['nm','t','s','to','o'])
         && str(request.resource.data.nm, 16) && request.resource.data.t is int
-        && str(request.resource.data.s, 12000);
+        && str(request.resource.data.s, 14000)
+        && (!('to' in request.resource.data) || (request.resource.data.to is list && request.resource.data.to.size() <= 10))
+        && (!('o' in request.resource.data) || (request.resource.data.o is int && request.resource.data.o >= 0
+          && request.resource.data.o < request.time.toMillis() + 600000));
     }
 
     match /{document=**} {
